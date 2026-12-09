@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白紙打字｜從指法開始，英打、數字、注音一步一步練</title>
+<meta name="description" content="免費線上打字練習：手指位置教學、英打、數字鍵、數字鍵盤、注音鍵位，以及ㄅ半（自己選字）與新注音（自動選字）兩種中打練習。不用下載、不用註冊。">
+<meta name="theme-color" content="#2F6FA8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20x%3D%224%22%20y%3D%2214%22%20width%3D%2240%22%20height%3D%2224%22%20rx%3D%225%22%20fill%3D%22%23fff%22%20stroke%3D%22%2319222E%22%20stroke-width%3D%222.5%22/%3E%3Cpath%20d%3D%22M11%2021h4M19%2021h4M27%2021h4M35%2021h2M11%2027h4M19%2027h4M27%2027h4M15%2032h18%22%20stroke%3D%22%232F6FA8%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23E0592A%22/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#F3F6F9;--card:#fff;--ink:#19222E;--sub:#5D6977;--line:#DCE3EA;
+  --blue:#2F6FA8;--blue-soft:#E3EEF8;--seal:#E0592A;--seal-soft:#FBE6DC;--ok:#2E8B57;--ok-soft:#E1F2E8;--bad:#C0392B;--bad-soft:#FBE3E0;
+  --sans:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Noto Sans Mono",monospace;
+  /* 八根手指的顏色：左手暖色、右手冷色，對稱的手指同色系 */
+  --f0:#F4C7C3;--f1:#F9DDB5;--f2:#F6EDB0;--f3:#CDE8C6;--f4:#C3E4E2;--f5:#C9D9F2;--f6:#DCCDF0;--f7:#F2CBE3;--f8:#E3E6EA;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--blue)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 60px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .in{max-width:980px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.brand{font:800 1.15rem var(--serif);text-decoration:none;color:var(--ink);margin-right:10px}
+.brand small{font:500 .72rem var(--sans);color:var(--sub);margin-left:4px}
+nav a{text-decoration:none;color:var(--sub);font-size:.92rem;padding:4px 10px;border-radius:99px}
+nav a.on{background:var(--blue);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+h1{font:800 1.5rem/1.35 var(--serif);margin:18px 0 6px}
+h2{font:700 1.08rem/1.4 var(--sans);margin:0 0 8px}
+.muted{color:var(--sub)}.small{font-size:.86rem}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;text-decoration:none;color:var(--ink)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.small{padding:4px 12px;font-size:.88rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:inherit;display:block}
+.step:hover{border-color:var(--blue)}
+.step b{display:block;font-size:1.02rem}.step .n{font:800 .78rem var(--sans);color:var(--seal);letter-spacing:.1em}
+.step .p{font-size:.8rem;color:var(--sub);margin-top:6px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.ls{border:1px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;text-align:left}
+.ls:hover{border-color:var(--blue)}.ls.cur{border-color:var(--blue);background:var(--blue-soft)}
+.ls b{display:block;font-size:.92rem}.ls span{font-size:.76rem;color:var(--sub)}
+.stars{color:#E0A030;letter-spacing:1px}
+/* 練習區 */
+.drill{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0;outline:none}
+.drill:focus-visible{border-color:var(--blue)}
+.target{font:500 1.7rem/2.1 var(--mono);letter-spacing:.06em;word-break:break-all;min-height:2.2em}
+.target.zy{font-family:var(--sans);letter-spacing:.02em}
+.target span{border-radius:4px;padding:0 1px}
+.target .done{color:#A8B3BF}.target .cur{background:var(--blue);color:#fff}.target .miss{color:var(--bad);text-decoration:underline}
+.target .sp{display:inline-block;min-width:.6em}
+.zyc{display:inline-flex;flex-direction:column;align-items:center;margin:0 6px 8px;padding:4px 6px;border-radius:8px;line-height:1.2;vertical-align:top}
+.zyc .h{font:500 1.9rem var(--serif)}.zyc .z{font-size:1rem;letter-spacing:.08em}
+.zyc.cur{background:var(--blue-soft)}.zyc.done{opacity:.4}
+.zyc .z i{font-style:normal;border-radius:3px;padding:0 1px}.zyc .z i.on{background:var(--blue);color:#fff}.zyc .z i.ok{color:var(--ok)}
+.hint{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:.92rem;margin-top:8px}
+.fing{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.fing i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.stat{display:flex;gap:18px;flex-wrap:wrap;font-size:.92rem;color:var(--sub)}
+.stat b{color:var(--ink);font-variant-numeric:tabular-nums}
+/* 鍵盤 */
+.kb{--u:44px;--g:5px;display:inline-flex;flex-direction:column;gap:5px;padding:10px;background:#E9EEF3;border-radius:14px;user-select:none;max-width:100%;overflow-x:auto}
+.kr{display:flex;gap:var(--g)}
+.k.sp{background:#DCE2E8;color:#8A96A3;font-weight:500;font-size:.7rem;cursor:default}
+.k{width:var(--u);height:44px;border-radius:8px;border:1px solid rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 .82rem var(--sans);position:relative;line-height:1.1;flex:none}
+.k small{font-size:.62rem;color:#5D6977;font-weight:500}
+.k .zy{font:700 .95rem var(--serif);color:var(--ink)}
+.k.home::after{content:'';position:absolute;bottom:5px;width:10px;height:2px;background:#5D6977;border-radius:2px}
+.k.next{outline:3px solid var(--seal);outline-offset:1px;transform:translateY(-1px);box-shadow:0 4px 10px rgba(224,89,42,.35)}
+.k.hit{filter:brightness(.85)}.k.err{outline:3px solid var(--bad)}
+.k.dim{opacity:.45}
+.f0{background:var(--f0)}.f1{background:var(--f1)}.f2{background:var(--f2)}.f3{background:var(--f3)}.f4{background:var(--f4)}.f5{background:var(--f5)}.f6{background:var(--f6)}.f7{background:var(--f7)}.f8{background:var(--f8)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.78rem;color:var(--sub);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:4px}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.result{border:2px solid var(--ok);background:var(--ok-soft);border-radius:14px;padding:14px 18px;margin:14px 0}
+.result.meh{border-color:#D98E04;background:#FFF5E0}
+.result .big{font:800 1.8rem var(--serif)}
+textarea.ime{width:100%;min-height:120px;font:1.25rem/1.8 var(--sans);padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;resize:vertical}
+textarea.ime:focus{outline:none;border-color:var(--blue)}
+.ctext{font:1.35rem/2 var(--serif);letter-spacing:.04em}
+.ctext span.ok{color:var(--ok)}.ctext span.bad{background:var(--bad-soft);color:var(--bad);border-radius:3px}.ctext span.miss{color:var(--bad);text-decoration:underline wavy}
+.ctext span.extra{background:var(--seal-soft);color:var(--seal);text-decoration:line-through}
+select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.note{background:var(--blue-soft);border-radius:12px;padding:10px 14px;font-size:.9rem}
+.warn{background:#FFF5E0;border:1px solid #F0D7A0;border-radius:12px;padding:10px 14px;font-size:.9rem}
+.foot{margin:30px 0 0;font-size:.8rem;color:var(--sub);line-height:1.8}
+.hidden{display:none!important}
+@media(max-width:700px){.kb{--u:min(21px,calc((100vw - 112px) / 15));--g:2px}.k .zy{font-size:.72rem}.k{height:38px;font-size:.7rem}.k small{display:none}.target{font-size:1.3rem}.kb{padding:5px}.k.sp{font-size:.5rem}.k{border-radius:5px}}
+</style>
+<script>window.goatcounter={path:"白紙打字"}</script>
+<script data-goatcounter="https://keigo733.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="#home">白紙打字<small>by Yellow思考路徑</small></a>
+  <nav id="nav">
+    <a href="#home" data-p="home">首頁</a><a href="#en" data-p="en">指法・英打</a><a href="#num" data-p="num">數字</a><a href="#pad" data-p="pad">數字鍵盤</a><a href="#zy" data-p="zy">注音鍵位</a><a href="#zh" data-p="zh">中打</a><a href="#help" data-p="help">輸入法設定</a>
+  </nav>
+</div></header>
+<main class="wrap" id="view"></main>
+<script>
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const KEY = 'bzdz:v1';
+let S = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+S.l ||= {}; S.k ||= {};   // S.k：每個鍵的紀錄 '模式:code' → {n 次數, e 錯誤, t 累計反應毫秒}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+
+/* ================= 鍵盤：位置、手指、注音（標準注音鍵盤） ================= */
+const FINGER = ['左手小指', '左手無名指', '左手中指', '左手食指', '右手食指', '右手中指', '右手無名指', '右手小指', '大拇指'];
+// [code, 顯示, shift 後, 手指, 注音]
+const ROWS = [
+  [['Backquote', '`', '~', 0], ['Digit1', '1', '!', 0, 'ㄅ'], ['Digit2', '2', '@', 1, 'ㄉ'], ['Digit3', '3', '#', 2, 'ˇ'], ['Digit4', '4', '$', 3, 'ˋ'], ['Digit5', '5', '%', 3, 'ㄓ'], ['Digit6', '6', '^', 4, 'ˊ'], ['Digit7', '7', '&', 4, '˙'], ['Digit8', '8', '*', 5, 'ㄚ'], ['Digit9', '9', '(', 6, 'ㄞ'], ['Digit0', '0', ')', 7, 'ㄢ'], ['Minus', '-', '_', 7, 'ㄦ'], ['Equal', '=', '+', 7]],
+  [['KeyQ', 'Q', '', 0, 'ㄆ'], ['KeyW', 'W', '', 1, 'ㄊ'], ['KeyE', 'E', '', 2, 'ㄍ'], ['KeyR', 'R', '', 3, 'ㄐ'], ['KeyT', 'T', '', 3, 'ㄔ'], ['KeyY', 'Y', '', 4, 'ㄗ'], ['KeyU', 'U', '', 4, 'ㄧ'], ['KeyI', 'I', '', 5, 'ㄛ'], ['KeyO', 'O', '', 6, 'ㄟ'], ['KeyP', 'P', '', 7, 'ㄣ'], ['BracketLeft', '[', '{', 7], ['BracketRight', ']', '}', 7]],
+  [['KeyA', 'A', '', 0, 'ㄇ'], ['KeyS', 'S', '', 1, 'ㄋ'], ['KeyD', 'D', '', 2, 'ㄎ'], ['KeyF', 'F', '', 3, 'ㄑ'], ['KeyG', 'G', '', 3, 'ㄕ'], ['KeyH', 'H', '', 4, 'ㄘ'], ['KeyJ', 'J', '', 4, 'ㄨ'], ['KeyK', 'K', '', 5, 'ㄜ'], ['KeyL', 'L', '', 6, 'ㄠ'], ['Semicolon', ';', ':', 7, 'ㄤ'], ['Quote', "'", '"', 7]],
+  [['ShiftLeft', 'Shift', '', 0], ['KeyZ', 'Z', '', 0, 'ㄈ'], ['KeyX', 'X', '', 1, 'ㄌ'], ['KeyC', 'C', '', 2, 'ㄏ'], ['KeyV', 'V', '', 3, 'ㄒ'], ['KeyB', 'B', '', 3, 'ㄖ'], ['KeyN', 'N', '', 4, 'ㄙ'], ['KeyM', 'M', '', 4, 'ㄩ'], ['Comma', ',', '<', 5, 'ㄝ'], ['Period', '.', '>', 6, 'ㄡ'], ['Slash', '/', '?', 7, 'ㄥ'], ['ShiftRight', 'Shift', '', 7]],
+  [['Space', '空白鍵', '', 8, '一聲']]
+];
+const HOME = new Set(['KeyF', 'KeyJ']);
+const KEYS = {}; ROWS.flat().forEach(([code, lab, sh, f, zy]) => { KEYS[code] = { code, lab, sh, f, zy }; });
+// 字元 → 要按的鍵（含要不要 Shift）
+const CHAR = {};
+for (const k of Object.values(KEYS)) {
+  if (/^Key/.test(k.code)) { CHAR[k.lab.toLowerCase()] = { code: k.code }; CHAR[k.lab] = { code: k.code, shift: true }; }
+  else if (k.code !== 'Space' && !/Shift/.test(k.code)) { CHAR[k.lab] = { code: k.code }; if (k.sh) CHAR[k.sh] = { code: k.code, shift: true }; }
+}
+CHAR[' '] = { code: 'Space' };
+const ZY = {}; Object.values(KEYS).forEach(k => { if (k.zy && k.code !== 'Space') ZY[k.zy] = k.code; });
+ZY['ˉ'] = 'Space';   // 一聲用空白鍵
+const shiftFor = code => KEYS[code].f <= 3 ? 'ShiftRight' : 'ShiftLeft';   // 用另一隻手的 Shift
+
+/* 數字鍵盤：[code, 顯示, 手指]（右手：食指 4、中指 5、無名指 6、小指 7、拇指 8） */
+const PAD = [
+  [['NumLock', 'Num', 4], ['NumpadDivide', '/', 5], ['NumpadMultiply', '*', 6], ['NumpadSubtract', '-', 7]],
+  [['Numpad7', '7', 4], ['Numpad8', '8', 5], ['Numpad9', '9', 6], ['NumpadAdd', '+', 7]],
+  [['Numpad4', '4', 4], ['Numpad5', '5', 5], ['Numpad6', '6', 6]],
+  [['Numpad1', '1', 4], ['Numpad2', '2', 5], ['Numpad3', '3', 6], ['NumpadEnter', 'Enter', 7]],
+  [['Numpad0', '0', 8], ['NumpadDecimal', '.', 6]]
+];
+const PADK = {}; PAD.flat().forEach(([code, lab, f]) => { PADK[lab === 'Enter' ? '\n' : lab] = { code, lab, f }; });
+
+function kbHtml(mode, opts = {}) {
+  if (mode === 'pad') return `<div class="kb">${PAD.map((r, i) => `<div class="kr">${r.map(([code, lab, f]) => `<div class="k f${f}${code === 'Numpad5' ? ' home' : ''}" data-c="${code}" style="${code === 'Numpad0' ? 'width:93px' : ''}">${esc(lab)}</div>`).join('')}</div>`).join('')}</div>`;
+  // 照實體鍵盤的錯位排：Tab、Caps、Shift 比較寬，所以 Q 在 1 和 2 中間的下方
+  const U = n => `width:calc(var(--u)*${n} + var(--g)*${n - 1})`;
+  const sp = (lab, n) => `<div class="k sp" style="${U(n)}">${lab}</div>`;
+  const PRE = [, sp('Tab', 1.5), sp('Caps', 1.75)], POST = [sp('⌫', 2), sp('\\', 1.5), sp('Enter', 2.25)];
+  return `<div class="kb">${ROWS.map((r, ri) => `<div class="kr">${PRE[ri] || ''}${r.map(([code, lab, sh, f, zy]) => {
+    const w = code === 'Space' ? U(6.5) + ';margin:0 auto' : code === 'ShiftLeft' ? U(2.25) : code === 'ShiftRight' ? U(2.75) : '';
+    const dim = opts.only && !opts.only.has(code) && code !== 'Space' && !/Shift/.test(code) ? ' dim' : '';
+    const face = mode === 'zy' && zy ? `<span class="zy">${zy}</span><small>${esc(lab)}</small>` : `${esc(lab)}${sh && !/^Key/.test(code) ? `<small>${esc(sh)}</small>` : ''}`;
+    return `<div class="k f${f}${HOME.has(code) ? ' home' : ''}${dim}" data-c="${code}" style="${w}">${face}</div>`;
+  }).join('')}${POST[ri] || ''}</div>`).join('')}</div>`;
+}
+const legend = () => `<div class="legend">${FINGER.map((n, i) => `<span><i class="f${i}"></i>${n}</span>`).join('')}</div>`;
+
+/* ================= 課程 ================= */
+// 英文常用字（只拿來組練習字串）
+const WORDS = 'a about after again all also always and any are as ask at away back be because been before best big book both but by call can car come could day did do does done down each even every eye fall far fast few find fine first fish for found four free from full gave get girl give go good got great green had hand has have he head help her here high him his home house how idea if in into is it its just keep kind know land last late learn left let life light like line little live long look made make man many may me mean men might more most mother much must my name near need never new next nice night no not now number of off often old on once one only open or other our out over own page paper part people place plan play point put read real red right road room run said same saw say school sea see seem set she should show side small so some soon sound start still stop story study such sure take talk tell than that the their them then there these they thing think this those three time to today together too took tree try turn two under until up us use very walk want was water way we well went were what when where which while white who why will with word work world would write year yes yet you young your'.split(' ');
+const SENT_EN = [
+  'Practice a little every day and your fingers will remember.',
+  'Keep your eyes on the screen, not on the keyboard.',
+  'Accuracy first, and the speed will follow.',
+  'Every key has a home, and every finger has a job.',
+  'Return your fingers to the home row after each word.',
+  'Short breaks help your hands stay relaxed.',
+  'Type the sentence once, check it, then type it again.',
+  'A clean desk and a calm mind make typing easier.',
+  'Slow and steady keystrokes build real speed.',
+  'The quick brown fox jumps over the lazy dog.',
+  'Pack my box with five dozen liquor jugs.',
+  'Slow but steady wins the race.',
+  'Good habits are small things done many times.',
+  'Read the line first, then let your fingers move.'
+];
+const L_EN = [
+  ['fj', 'F 和 J：找到基準鍵', '兩個食指放在有小凸點的 F、J 上'], ['dk', 'D 和 K', '中指'], ['sl', 'S 和 L', '無名指'], ['a;', 'A 和 ;', '小指'],
+  ['gh', 'G 和 H', '食指往內伸'], ['asdfghjkl;', '中排總複習', '整排基準列'], ['ei', 'E 和 I', '中指往上'], ['ru', 'R 和 U', '食指往上'],
+  ['ty', 'T 和 Y', '食指往上往內'], ['wo', 'W 和 O', '無名指往上'], ['qp', 'Q 和 P', '小指往上'], ['qwertyuiop', '上排總複習', ''],
+  ['vm', 'V 和 M', '食指往下'], ['c,', 'C 和 ,', '中指往下'], ['x.', 'X 和 .', '無名指往下'], ['z/', 'Z 和 /', '小指往下'], ['bn', 'B 和 N', '食指往下往內'],
+  ['abcdefghijklmnopqrstuvwxyz', '26 個字母', '全部字母'], ['SHIFT', '大寫：Shift', '用另一隻手的小指按 Shift'], ['WORDS', '常用單字', '真的英文單字'], ['SENT', '完整句子', '含大寫和標點']
+].map(([keys, t, d], i) => ({ id: 'en' + (i + 1), mode: 'en', keys, t, d }));
+const L_NUM = [['47', '4 和 7', '左右食指'], ['38', '3 和 8', '中指'], ['29', '2 和 9', '無名指'], ['10', '1 和 0', '小指'], ['56', '5 和 6', '食指往內'], ['1234567890', '數字總複習', ''], ['NUMREAL', '日期、電話、金額', '實際會打到的數字']]
+  .map(([keys, t, d], i) => ({ id: 'num' + (i + 1), mode: 'num', keys, t, d }));
+const L_PAD = [['456', '4 5 6：基準列', '食指 4、中指 5（有凸點）、無名指 6'], ['789', '7 8 9', '往上'], ['123', '1 2 3', '往下'], ['0.', '0 和 .', '大拇指按 0、無名指按 .'], ['456789123', '九宮格總複習', ''], ['+-\n', '+ - 和 Enter', '小指'], ['PADREAL', '記帳：金額＋Enter', '會計、報表常用']]
+  .map(([keys, t, d], i) => ({ id: 'pad' + (i + 1), mode: 'pad', keys, t, d }));
+const ZY_ROWS = {
+  home: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'],
+  top: ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP'],
+  bottom: ['KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma', 'Period', 'Slash'],
+  num: ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus']
+};
+const L_ZY = [['home', '中排：ㄇㄋㄎㄑㄕㄘㄨㄜㄠㄤ', '手指放在基準列'], ['top', '上排：ㄆㄊㄍㄐㄔㄗㄧㄛㄟㄣ', ''], ['bottom', '下排：ㄈㄌㄏㄒㄖㄙㄩㄝㄡㄥ', ''], ['num', '數字列：ㄅㄉㄓㄚㄞㄢㄦ和聲調', 'ˇ ˋ ˊ ˙ 在數字 3 4 6 7'],
+  ['all', '全部注音', '37 個符號＋聲調'], ['CHARS', '拼字：常用字', '照注音打，一聲按空白鍵']]
+  .map(([keys, t, d], i) => ({ id: 'zy' + (i + 1), mode: 'zy', keys, t, d }));
+// 常用字與注音（一聲用空白鍵；輕聲 ˙ 打在最後）
+const ZYCH = '我ㄨㄛˇ 你ㄋㄧˇ 他ㄊㄚ 的ㄉㄜ˙ 是ㄕˋ 不ㄅㄨˋ 了ㄌㄜ˙ 人ㄖㄣˊ 在ㄗㄞˋ 有ㄧㄡˇ 這ㄓㄜˋ 中ㄓㄨㄥ 大ㄉㄚˋ 來ㄌㄞˊ 上ㄕㄤˋ 國ㄍㄨㄛˊ 個ㄍㄜˋ 到ㄉㄠˋ 說ㄕㄨㄛ 們ㄇㄣ˙ 子ㄗˇ 和ㄏㄜˊ 地ㄉㄧˋ 出ㄔㄨ 道ㄉㄠˋ 也ㄧㄝˇ 時ㄕˊ 年ㄋㄧㄢˊ 就ㄐㄧㄡˋ 要ㄧㄠˋ 下ㄒㄧㄚˋ 以ㄧˇ 生ㄕㄥ 會ㄏㄨㄟˋ 自ㄗˋ 去ㄑㄩˋ 過ㄍㄨㄛˋ 家ㄐㄧㄚ 學ㄒㄩㄝˊ 對ㄉㄨㄟˋ 可ㄎㄜˇ 後ㄏㄡˋ 小ㄒㄧㄠˇ 心ㄒㄧㄣ 多ㄉㄨㄛ 天ㄊㄧㄢ 而ㄦˊ 能ㄋㄥˊ 好ㄏㄠˇ 都ㄉㄡ 然ㄖㄢˊ 沒ㄇㄟˊ 日ㄖˋ 起ㄑㄧˇ 還ㄏㄞˊ 發ㄈㄚ 成ㄔㄥˊ 事ㄕˋ 作ㄗㄨㄛˋ 想ㄒㄧㄤˇ 看ㄎㄢˋ 文ㄨㄣˊ 開ㄎㄞ 手ㄕㄡˇ 用ㄩㄥˋ 行ㄒㄧㄥˊ 方ㄈㄤ 前ㄑㄧㄢˊ 所ㄙㄨㄛˇ 本ㄅㄣˇ 見ㄐㄧㄢˋ 經ㄐㄧㄥ 頭ㄊㄡˊ 面ㄇㄧㄢˋ 公ㄍㄨㄥ 同ㄊㄨㄥˊ 三ㄙㄢ 老ㄌㄠˇ 從ㄘㄨㄥˊ 動ㄉㄨㄥˋ 兩ㄌㄧㄤˇ 長ㄔㄤˊ 民ㄇㄧㄣˊ 樣ㄧㄤˋ 現ㄒㄧㄢˋ 分ㄈㄣ 外ㄨㄞˋ 但ㄉㄢˋ 身ㄕㄣ 些ㄒㄧㄝ 高ㄍㄠ 意ㄧˋ 把ㄅㄚˇ 法ㄈㄚˇ 此ㄘˇ 二ㄦˋ 美ㄇㄟˇ 點ㄉㄧㄢˇ 月ㄩㄝˋ 明ㄇㄧㄥˊ 水ㄕㄨㄟˇ 書ㄕㄨ 考ㄎㄠˇ 讀ㄉㄨˊ 白ㄅㄞˊ 紙ㄓˇ 打ㄉㄚˇ 字ㄗˋ 盤ㄆㄢˊ 練ㄌㄧㄢˋ 習ㄒㄧˊ 快ㄎㄨㄞˋ 吃ㄔ 雨ㄩˇ 風ㄈㄥ 山ㄕㄢ 花ㄏㄨㄚ 草ㄘㄠˇ 魚ㄩˊ 鳥ㄋㄧㄠˇ 貓ㄇㄠ 狗ㄍㄡˇ 車ㄔㄜ 船ㄔㄨㄢˊ 紅ㄏㄨㄥˊ 綠ㄌㄩˋ 黑ㄏㄟ 早ㄗㄠˇ 冷ㄌㄥˇ 熱ㄖㄜˋ 錢ㄑㄧㄢˊ 買ㄇㄞˇ 走ㄗㄡˇ 跑ㄆㄠˇ 坐ㄗㄨㄛˋ 笑ㄒㄧㄠˋ 愛ㄞˋ 怕ㄆㄚˋ 送ㄙㄨㄥˋ 色ㄙㄜˋ 四ㄙˋ 耳ㄦˇ 歐ㄡ 安ㄢ 恩ㄣ 鵝ㄜˊ 阿ㄚ'
+  .split(' ').map(s => ({ h: s[0], z: [...s.slice(1)] }));
+const LESSONS = [...L_EN, ...L_NUM, ...L_PAD, ...L_ZY];
+const lessonOf = id => LESSONS.find(l => l.id === id);
+
+/* 產生練習內容 */
+function makeTarget(l) {
+  if (l.custom) return customTarget(l);
+  const groups = (chars, n = 10, lo = 2, hi = 5) => Array.from({ length: n }, () => Array.from({ length: lo + (Math.random() * (hi - lo + 1) | 0) }, () => pick(chars)).join('')).join(' ');
+  if (l.mode === 'en') {
+    if (l.keys === 'SHIFT') return shuffle(WORDS.filter(w => w.length > 2)).slice(0, 9).map(w => Math.random() < .6 ? w[0].toUpperCase() + w.slice(1) : w).join(' ');
+    if (l.keys === 'WORDS') return shuffle(WORDS).slice(0, 14).join(' ');
+    if (l.keys === 'SENT') return shuffle(SENT_EN).slice(0, 2).join(' ');
+    const idx = L_EN.indexOf(l), learned = new Set(L_EN.slice(0, idx + 1).filter(x => /^[a-z;,.\/]+$/.test(x.keys)).flatMap(x => [...x.keys]));
+    const words = WORDS.filter(w => [...w].every(c => learned.has(c)));
+    const fresh = [...l.keys];
+    if (idx < 5 || words.length < 12) return groups([...fresh, ...fresh, ...learned], 10);   // 新鍵出現機率加倍
+    return shuffle([...shuffle(words).slice(0, 8), ...groups([...fresh, ...fresh, ...learned], 5).split(' ')]).join(' ');
+  }
+  if (l.mode === 'num') {
+    if (l.keys === 'NUMREAL') return Array.from({ length: 6 }, () => pick([
+      () => `${2020 + (Math.random() * 8 | 0)}/${1 + (Math.random() * 12 | 0)}/${1 + (Math.random() * 28 | 0)}`,
+      () => `09${String(Math.random() * 1e8 | 0).padStart(8, '0')}`,
+      () => `${(Math.random() * 99000 + 1000 | 0)}`,
+      () => `${10 + (Math.random() * 89 | 0)}.${Math.random() * 100 | 0}`
+    ])()).join(' ');
+    return groups([...l.keys], 10, 2, 5);
+  }
+  if (l.mode === 'pad') {
+    if (l.keys === 'PADREAL') return Array.from({ length: 7 }, () => `${(Math.random() * 9000 + 10 | 0)}${Math.random() < .5 ? '.' + String(Math.random() * 100 | 0).padStart(2, '0') : ''}\n`).join('');
+    if (l.keys === '+-\n') return Array.from({ length: 8 }, () => `${Math.random() * 999 | 0}${pick(['+', '-'])}${Math.random() * 99 | 0}\n`).join('');
+    return groups([...l.keys], 10, 3, 4).replace(/ /g, '\n');
+  }
+  // 注音：符號練習或拼字
+  if (l.keys === 'CHARS') return shuffle(ZYCH).slice(0, 12);
+  const codes = l.keys === 'all' ? Object.values(ZY_ROWS).flat() : ZY_ROWS[l.keys];
+  return Array.from({ length: 30 }, () => pick(codes));
+}
+
+/* ---------- 單鍵反覆練習、弱點鍵加強 ---------- */
+const charOfCode = (mode, code) => mode === 'pad' ? Object.keys(PADK).find(ch => PADK[ch].code === code) : (KEYS[code] && /^Key/.test(code) ? KEYS[code].lab.toLowerCase() : KEYS[code]?.lab);
+const BASE = { en: ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'], num: ['Digit4', 'Digit7', 'Digit5', 'Digit6'], pad: ['Numpad4', 'Numpad5', 'Numpad6'], zy: ZY_ROWS.home };
+function customTarget(l) {
+  const mode = l.mode, focus = l.custom, base = BASE[mode].filter(c => !focus.includes(c));
+  // 練的鍵出現 6 成以上，其餘用基準列的鍵穿插，手指練「伸出去、再回來」
+  const pool = () => Math.random() < .62 ? pick(focus) : pick(base);
+  if (mode === 'zy') return Array.from({ length: 36 }, pool);
+  const n = mode === 'pad' ? 12 : 11, out = [];
+  for (let i = 0; i < n; i++) out.push(Array.from({ length: 3 + (Math.random() * 3 | 0) }, () => charOfCode(mode, pool())).join(''));
+  if (mode === 'en') {   // 加幾個含這些字母的真單字
+    const letters = focus.map(c => charOfCode('en', c)).filter(c => /[a-z]/.test(c));
+    const ws = shuffle(WORDS.filter(w => letters.some(c => w.includes(c)))).slice(0, 5);
+    return shuffle([...out, ...ws]).join(' ');
+  }
+  return out.join(mode === 'pad' ? '\n' : ' ');
+}
+const keyLabel = (mode, code) => mode === 'zy' ? KEYS[code].zy : mode === 'pad' ? PAD.flat().find(k => k[0] === code)?.[1] : KEYS[code]?.lab;
+function customLesson(mode, codes, why) {
+  return { id: 'custom-' + mode, mode, custom: codes, t: `${why}：${codes.map(c => keyLabel(mode, c)).join(' ')}`, d: '這幾個鍵出現 6 成以上，夾在基準列中間反覆練' };
+}
+/** 弱點鍵：至少按過 8 次，依「錯誤率×3＋平均反應時間」排序 */
+function weakKeys(mode, n = 4) {
+  return Object.entries(S.k).filter(([k, v]) => k.startsWith(mode + ':') && v.n >= 8 && !/Space|Shift/.test(k))
+    .map(([k, v]) => ({ code: k.split(':')[1], score: v.e / v.n * 3 + v.t / v.n / 600, acc: Math.round((1 - v.e / v.n) * 100), ms: Math.round(v.t / v.n) }))
+    .sort((a, b) => b.score - a.score).slice(0, n);
+}
+
+/* ================= 練習引擎 ================= */
+let D = null;   // 目前的練習
+function stepsOf(l, tgt) {
+  // 每一步：{show（顯示）, code（實體鍵）, ch（要打出的字元）, shift}
+  if (l.mode === 'zy') {
+    if (l.keys === 'CHARS') return tgt.flatMap((c, ci) => { const zs = c.z[c.z.length - 1].match(/[ˇˋˊ˙]/) ? c.z : [...c.z, 'ˉ']; return zs.map((z, zi) => ({ code: ZY[z], ci, zi, z })); });
+    return tgt.map(code => ({ code, show: KEYS[code].zy }));
+  }
+  if (l.mode === 'pad') return [...tgt].map(ch => ({ ch, code: PADK[ch === '\n' ? '\n' : ch]?.code }));
+  return [...tgt].map(ch => ({ ch, code: CHAR[ch]?.code, shift: CHAR[ch]?.shift }));
+}
+function startDrill(l) {
+  const tgt = makeTarget(l);
+  D = { l, tgt, steps: stepsOf(l, tgt), i: 0, err: 0, keys: 0, t0: 0, errAt: new Set(), missCodes: {}, last: 0 };
+  drawDrill();
+}
+function drawDrill() {
+  const { l } = D, box = $('#drill');
+  const tg = l.mode === 'zy' && l.keys === 'CHARS'
+    ? `<div class="target zy">${D.tgt.map((c, ci) => `<span class="zyc" data-ci="${ci}"><span class="h">${esc(c.h)}</span><span class="z">${c.z.map((z, zi) => `<i data-zi="${zi}">${z}</i>`).join('')}</span></span>`).join('')}</div>`
+    : `<div class="target${l.mode === 'zy' ? ' zy' : ''}">${D.steps.map((s, i) => `<span data-i="${i}" class="${s.ch === ' ' ? 'sp' : ''}">${s.ch === '\n' ? '↵<br>' : s.ch === ' ' ? '&nbsp;' : esc(s.show ?? s.ch)}</span>`).join('')}</div>`;
+  box.innerHTML = `<div class="row" style="justify-content:space-between"><b>${esc(l.t)}</b><span class="muted small">${esc(l.d || '')}</span></div>
+    ${tg}
+    <div class="hint" id="hint"></div>
+    <div class="stat" id="stat"></div>
+    <div style="margin-top:12px;text-align:center">${kbHtml(l.mode === 'pad' ? 'pad' : l.mode === 'zy' ? 'zy' : 'en', { only: onlyKeys(l) })}</div>
+    ${l.mode === 'pad' ? '' : legend()}
+    <p class="muted small" style="margin:10px 0 0">${l.mode === 'zy' ? '這裡練的是「鍵位」：請先切換成<b>英文輸入</b>（不要開中文輸入法），直接按鍵就好。' : l.mode === 'pad' ? '請使用鍵盤右邊的數字鍵盤，並確認 <b>Num Lock</b> 燈有亮。筆電沒有數字鍵盤可以跳過這一區。' : '請切換成英文輸入。'}眼睛看螢幕，不要看手。按錯不會往前，要按對才會前進。</p>`;
+  box.focus({ preventScroll: true });
+  $$('.k', box).forEach(k => {
+    const code = k.dataset.c;
+    const usable = l.mode === 'zy' ? !!KEYS[code]?.zy && code !== 'Space' : l.mode === 'pad' ? /^Numpad/.test(code) : !!charOfCode(l.mode, code) && !/Space|Shift/.test(code) && (l.mode !== 'num' || /^Digit/.test(code));
+    if (!usable) return;
+    k.style.cursor = 'pointer'; k.title = '點一下：反覆練這個鍵';
+    k.onclick = () => startDrill(customLesson(l.mode, [code], '單鍵反覆練習'));
+  });
+  paint();
+}
+function onlyKeys(l) {
+  if (l.custom) return new Set([...l.custom, ...BASE[l.mode]]);
+  if (l.mode === 'zy') return l.keys === 'all' || l.keys === 'CHARS' ? null : new Set(ZY_ROWS[l.keys]);
+  if (l.mode === 'en' && /^[a-z;,.\/]+$/.test(l.keys)) return new Set([...l.keys].map(c => CHAR[c].code));
+  if (l.mode === 'num' && /^\d+$/.test(l.keys)) return new Set([...l.keys].map(c => CHAR[c].code));
+  return null;
+}
+function paint() {
+  const box = $('#drill'), s = D.steps[D.i];
+  if (D.l.mode === 'zy' && D.l.keys === 'CHARS') {
+    $$('.zyc', box).forEach(el => { const ci = +el.dataset.ci; el.classList.toggle('cur', s && s.ci === ci); el.classList.toggle('done', !s || ci < s.ci); });
+    $$('.zyc i', box).forEach(el => el.classList.remove('on', 'ok'));
+    if (s) { const zs = $$(`.zyc[data-ci="${s.ci}"] i`, box); zs.forEach((el, zi) => { if (zi < s.zi) el.classList.add('ok'); if (zi === s.zi) el.classList.add('on'); }); }
+  } else {
+    $$('.target span', box).forEach(el => { const i = +el.dataset.i; el.classList.toggle('done', i < D.i); el.classList.toggle('cur', i === D.i); el.classList.toggle('miss', D.errAt.has(i) && i < D.i); });
+    $('.target .cur', box)?.scrollIntoView({ block: 'nearest' });
+  }
+  $$('.k', box).forEach(el => el.classList.remove('next'));
+  if (s) {
+    $(`.k[data-c="${s.code}"]`, box)?.classList.add('next');
+    if (s.shift) $(`.k[data-c="${shiftFor(s.code)}"]`, box)?.classList.add('next');
+    const f = D.l.mode === 'pad' ? PADK[s.ch]?.f : KEYS[s.code]?.f;
+    const what = s.z === 'ˉ' ? '一聲：空白鍵' : s.ch === '\n' ? 'Enter' : s.ch === ' ' ? '空白鍵' : D.l.mode === 'zy' ? (s.z || s.show) + '（' + KEYS[s.code].lab + '）' : s.ch;
+    $('#hint', box).innerHTML = `下一個：<b style="font-size:1.2rem">${esc(what)}</b> <span class="fing"><i class="f${f}"></i>${FINGER[f] || ''}</span>${s.shift ? `<span class="fing"><i class="f${KEYS[shiftFor(s.code)].f}"></i>＋另一手小指按 Shift</span>` : ''}`;
+  }
+  const sec = D.t0 ? (Date.now() - D.t0) / 1000 : 0;
+  $('#stat', box).innerHTML = `進度 <b>${D.i}/${D.steps.length}</b>　按錯 <b>${D.err}</b>　正確率 <b>${D.keys ? Math.round((D.keys - D.err) / D.keys * 100) : 100}%</b>　${sec ? `速度 <b>${speed(D.i, sec)}</b>` : ''}`;
+}
+function speed(n, sec) {
+  const m = Math.max(sec, 1) / 60;
+  if (D.l.mode === 'zy') return Math.round((D.l.keys === 'CHARS' ? new Set(D.steps.slice(0, n).map(s => s.ci)).size : n) / m) + (D.l.keys === 'CHARS' ? ' 字/分' : ' 鍵/分');
+  if (D.l.mode === 'en') return Math.round(n / 5 / m) + ' WPM';
+  return Math.round(n / m) + ' 鍵/分';
+}
+const IGNORE = new Set(['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab', 'Escape', 'NumLock']);
+document.addEventListener('keydown', e => {
+  if (!D || D.done || !$('#drill') || document.activeElement?.tagName === 'TEXTAREA' || document.activeElement?.tagName === 'SELECT') return;
+  if (IGNORE.has(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const s = D.steps[D.i]; if (!s) return;
+  e.preventDefault();
+  if (e.key === 'Process' || e.isComposing) { $('#hint').innerHTML = '<span style="color:var(--bad)">偵測到中文輸入法：請切換成英文輸入（Windows 按 Shift，Mac 按 Caps Lock 或 Ctrl+空白鍵）</span>'; return; }
+  if (!D.t0) D.t0 = Date.now();
+  D.keys++;
+  let ok;
+  if (D.l.mode === 'zy') ok = e.code === s.code;
+  else if (D.l.mode === 'pad') {
+    ok = e.code === s.code;   // 用實體鍵位判斷（數字列的 4 不算數字鍵盤的 4）
+    if (ok && /^(End|Home|PageUp|PageDown|Insert|Delete|Arrow|Clear)/.test(e.key)) setTimeout(() => { const h = $('#hint'); if (h) h.insertAdjacentHTML('beforeend', '<span style="color:var(--bad)">　Num Lock 沒開：在其他程式裡會打不出數字，請按一下 Num Lock</span>'); }, 0);
+  } else ok = e.key === s.ch;
+  const el = $(`.k[data-c="${e.code}"]`, $('#drill'));
+  if (el) { el.classList.add(ok ? 'hit' : 'err'); setTimeout(() => el.classList.remove('hit', 'err'), 160); }
+  // 記錄這個鍵：次數、錯誤、反應時間（從上一個正確的鍵算起，最多算 3 秒）
+  const kk = D.l.mode + ':' + s.code, rec = S.k[kk] || (S.k[kk] = { n: 0, e: 0, t: 0 }), now = Date.now();
+  if (!D.errAt.has(D.i)) { rec.n++; if (!ok) rec.e++; if (ok && D.last) rec.t += Math.min(3000, now - D.last); else if (ok) rec.t += 600; }
+  if (ok) { D.i++; D.last = now; } else { D.err++; D.errAt.add(D.i); D.missCodes[s.code] = (D.missCodes[s.code] || 0) + 1; }
+  if (D.i >= D.steps.length) return finish();
+  paint();
+});
+function finish() {
+  D.done = true;
+  const sec = (Date.now() - D.t0) / 1000, acc = Math.round((D.keys - D.err) / D.keys * 100), sp = speed(D.steps.length, sec), v = parseInt(sp);
+  const goal = { en: 25, num: 90, pad: 120, zy: D.l.keys === 'CHARS' ? 25 : 70 }[D.l.mode];
+  const stars = (acc >= 90 ? 1 : 0) + (acc >= 97 ? 1 : 0) + (acc >= 95 && v >= goal ? 1 : 0);
+  const r = S.l[D.l.id] || {}; if (!D.l.custom) S.l[D.l.id] = { best: Math.max(r.best || 0, v), acc: Math.max(r.acc || 0, acc), stars: Math.max(r.stars || 0, stars), n: (r.n || 0) + 1, unit: sp.replace(/^\d+\s*/, '') }; save();
+  save();
+  const box = $('#drill'), next = LESSONS[LESSONS.indexOf(D.l) + 1];
+  const missed = Object.entries(D.missCodes).filter(([c]) => !/Space|Shift/.test(c)).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([c]) => c);
+  box.insertAdjacentHTML('afterbegin', `<div class="result${stars < 2 ? ' meh' : ''}"><div class="big">${sp}・正確率 ${acc}%</div>
+    <div class="stars" style="font-size:1.3rem">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+    <p class="small" style="margin:4px 0 10px">${stars === 3 ? '很棒！可以進下一課了。' : acc < 95 ? '先求準再求快：正確率到 95% 以上，再慢慢加快。' : `正確率很好，再練幾次，速度到 ${goal} ${sp.replace(/^\d+\s*/, '')} 就拿滿三顆星。`}</p>
+    <div class="row"><button class="btn primary" id="again">再練一次（Enter）</button>${missed.length ? `<button class="btn" id="miss">加強剛剛按錯的鍵：${missed.map(c => esc(keyLabel(D.l.mode, c))).join(' ')}</button>` : ''}${!D.l.custom && next && next.mode === D.l.mode && stars >= 2 ? `<button class="btn" id="next">下一課：${esc(next.t)}</button>` : ''}</div>
+    ${!D.l.custom && stars < 2 ? '<p class="small muted" style="margin:8px 0 0">拿到兩顆星（正確率 97% 以上）再進下一課，基礎會比較穩。</p>' : ''}</div>`);
+  $('#miss') && ($('#miss').onclick = () => startDrill(customLesson(D.l.mode, missed, '加強')));
+  $('#again').onclick = () => startDrill(D.l);
+  $('#next') && ($('#next').onclick = () => openLesson(next.id));
+  const onEnter = e => { if (e.key === 'Enter' && D?.done) { document.removeEventListener('keydown', onEnter); startDrill(D.l); } };
+  setTimeout(() => document.addEventListener('keydown', onEnter), 300);
+  drawList(); drawWeak(D.l.mode);
+}
+function openLesson(id) { S.cur = id; save(); const l = lessonOf(id); if (location.hash !== '#' + l.mode) location.hash = l.mode; else { drawList(); startDrill(l); } }
+
+/* ================= 頁面 ================= */
+const PAGES = { home, en: () => lessonPage('en'), num: () => lessonPage('num'), pad: () => lessonPage('pad'), zy: () => lessonPage('zy'), zh, help };
+function route() {
+  D = null;
+  const p = location.hash.replace('#', '') || 'home';
+  $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.p === p));
+  (PAGES[p] || home)(); window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+const starsOf = id => { const r = S.l[id]; return r ? `<span class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(3 - r.stars)}</span>` : ''; };
+const doneCount = ls => ls.filter(l => S.l[l.id]?.stars >= 2).length;
+function home() {
+  const touch = matchMedia('(pointer:coarse)').matches && !matchMedia('(pointer:fine)').matches;
+  $('#view').innerHTML = `<h1>從手指位置開始，一步一步把打字練起來。</h1>
+    <p class="muted">不用下載、不用註冊。每一課都會告訴你「下一個鍵用哪根手指」，眼睛看螢幕、不看鍵盤，慢慢就會變成手指的記憶。</p>
+    ${touch ? '<p class="warn">打字練習需要實體鍵盤。手機、平板請接上藍牙鍵盤，或改用電腦開啟。</p>' : ''}
+    ${today()}
+    <div class="path">
+      <a class="step" href="#en"><span class="n">第一步</span><b>指法・英打</b>從 F、J 基準鍵開始，21 課練到完整句子。<div class="p">已過關 ${doneCount(L_EN)}/${L_EN.length} 課</div></a>
+      <a class="step" href="#num"><span class="n">第二步</span><b>數字列</b>鍵盤上排的 1～0，日期、電話、金額。<div class="p">已過關 ${doneCount(L_NUM)}/${L_NUM.length} 課</div></a>
+      <a class="step" href="#pad"><span class="n">第三步</span><b>數字鍵盤</b>右邊的九宮格，記帳、報表必備。<div class="p">已過關 ${doneCount(L_PAD)}/${L_PAD.length} 課</div></a>
+      <a class="step" href="#zy"><span class="n">第四步</span><b>注音鍵位</b>37 個注音符號和聲調在哪個鍵。<div class="p">已過關 ${doneCount(L_ZY)}/${L_ZY.length} 課</div></a>
+      <a class="step" href="#zh"><span class="n">第五步</span><b>中打</b>用你自己的注音輸入法，分「ㄅ半（自己選字）」和「新注音（自動選字）」兩種練法。<div class="p">${S.zh ? `最佳 ${S.zh.best} 字/分` : '還沒練過'}</div></a>
+    </div>
+    <div class="card"><h2>為什麼要這樣練？</h2><p class="small" style="margin:0">打字快的人不是手指比較快，而是<b>不用想</b>。每個鍵固定用同一根手指、手指回到基準列（F、J 有小凸點）、眼睛不看鍵盤，練到變成反射動作，速度自然就上來了。所以先求準，再求快：正確率 95% 以上，才加快速度。</p></div>
+    ${foot()}`;
+}
+function today() {
+  const nextL = LESSONS.find(l => !(S.l[l.id]?.stars >= 2));
+  const weak = ['en', 'num', 'pad', 'zy'].flatMap(m => weakKeys(m, 3).map(w => ({ ...w, m }))).sort((a, b) => b.score - a.score).slice(0, 3);
+  if (!nextL && !weak.length) return '';
+  return `<div class="card" style="border-left:4px solid var(--seal)"><h2>今天練這些</h2><ol style="margin:0;padding-left:1.3em" class="small">
+    ${nextL ? `<li>${Object.keys(S.l).length ? '接著練' : '從第一課開始'}：<a href="#${nextL.mode}" data-open="${nextL.id}">${esc({ en: '指法・英打', num: '數字列', pad: '數字鍵盤', zy: '注音鍵位' }[nextL.mode])}・${esc(nextL.t)}</a>（拿到兩顆星再往下）</li>` : ''}
+    ${weak.length ? `<li>加強弱點鍵：${weak.map(w => `<b>${esc(keyLabel(w.m, w.code))}</b>`).join('、')}（到各練習頁按「加強這幾個鍵」）</li>` : ''}
+    <li>每天 15 分鐘就好，天天練比一次練兩小時有效。</li></ol></div>`;
+}
+document.addEventListener('click', e => { const a = e.target.closest('[data-open]'); if (a) { S.cur = a.dataset.open; save(); } });
+function lessonPage(mode) {
+  const title = { en: '指法・英打', num: '數字列', pad: '數字鍵盤', zy: '注音鍵位' }[mode];
+  const intro = {
+    en: '雙手食指放在 F、J（摸得到小凸點），其他手指依序放在 A S D 和 K L ;，兩隻大拇指輕放在空白鍵。每打完一個字，手指回到這一排。',
+    num: '數字列離基準列比較遠，手指往上伸之後要記得回來。每根手指負責的數字，跟它下面那排字母是同一行。',
+    pad: '右手食指放在 4、中指放在 5（有小凸點）、無名指放在 6，大拇指負責 0，小指負責 + 和 Enter。',
+    zy: '這一區練的是「哪個注音在哪個鍵」，不需要開中文輸入法。每個注音的位置，就是它頭上那個英文字母或數字的位置。一聲按空白鍵，二三四聲和輕聲在數字 6、3、4、7。'
+  }[mode];
+  $('#view').innerHTML = `<h1>${title}</h1><p class="muted">${intro}</p>
+    <div class="lessons" id="lsl"></div>
+    <div class="card" id="weak" style="padding:12px 16px"></div>
+    <div class="drill" id="drill" tabindex="0"><p class="muted">選一課開始。</p></div>${foot()}`;
+  drawWeak(mode);
+  drawList();
+  const cur = lessonOf(S.cur);
+  const l = cur && cur.mode === mode ? cur : LESSONS.filter(x => x.mode === mode).find(x => !(S.l[x.id]?.stars >= 2)) || LESSONS.find(x => x.mode === mode);
+  S.cur = l.id; drawList(); startDrill(l);
+}
+function drawWeak(mode) {
+  const box = $('#weak'); if (!box) return;
+  const w = weakKeys(mode);
+  box.innerHTML = `<div class="row"><b>反覆練習</b><span class="muted small">點下面鍵盤圖上的任何一個鍵，就會開始只練那個鍵。</span></div>
+    ${w.length ? `<div class="row" style="margin-top:6px"><span class="small">你最弱的鍵：</span>${w.map(x => `<span class="btn small" style="cursor:default">${esc(keyLabel(mode, x.code))} <span class="muted">${x.acc}%・${(x.ms / 1000).toFixed(1)} 秒</span></span>`).join('')}<button class="btn small primary" id="wgo">加強這幾個鍵</button></div>`
+      : '<p class="small muted" style="margin:4px 0 0">多練幾課之後，這裡會自動找出你最常按錯、最慢的鍵，一鍵產生加強練習。</p>'}`;
+  $('#wgo') && ($('#wgo').onclick = () => startDrill(customLesson(mode, w.map(x => x.code), '弱點鍵加強')));
+}
+function drawList() {
+  const box = $('#lsl'); if (!box || !D && !S.cur) return;
+  const mode = (D?.l || lessonOf(S.cur)).mode;
+  const ls = LESSONS.filter(l => l.mode === mode), first = ls.findIndex(l => !(S.l[l.id]?.stars >= 2));
+  box.innerHTML = ls.map((l, i) => `<button type="button" class="ls${l.id === (D?.l.id || S.cur) ? ' cur' : ''}" data-l="${l.id}"${first >= 0 && i > first ? ' style="opacity:.6"' : ''}><span>第 ${i + 1} 課 ${starsOf(l.id)}${i === first ? ' <b style="display:inline;color:var(--seal)">← 建議</b>' : ''}</span><b>${esc(l.t)}</b>${S.l[l.id] ? `<span>最佳 ${S.l[l.id].best} ${esc(S.l[l.id].unit || '')}</span>` : ''}</button>`).join('');
+  $$('.ls', box).forEach(b => b.onclick = () => { S.cur = b.dataset.l; save(); drawList(); startDrill(lessonOf(b.dataset.l)); });
+}
+
+/* ================= 中打：用自己的輸入法 ================= */
+const ZH = {
+  bpm: [   // ㄅ半：一字一字選，練選字穩定
+    { t: '常用單字', s: '的 一 是 不 了 人 我 在 有 他 這 中 大 來 上 國 個 到 說 們 為 子 和 你 地 出 道 也 時 年' },
+    { t: '常用詞', s: '學生 老師 今天 明天 時間 問題 工作 公司 電腦 資料 會議 文件 電話 地址 日期 金額 申請 核定 辦理 檢查' },
+    { t: '短句', s: '今天天氣很好。我們一起去散步。請把門關上。這本書很好看。明天早上八點開會。' }
+  ],
+  auto: [   // 新注音：整句打完再檢查，練抓同音錯字
+    { t: '同音易錯字（一）', s: '我已經在家裡等你了，再等一下就好。他跑得很快，可是作業還沒寫完。以後有問題，可以直接再問我一次。' },
+    { t: '同音易錯字（二）', s: '她說的話很有道理，我們應該照著做。因為下雨的關係，活動延到下週舉行。他做事很仔細，從來沒有出過錯。' },
+    { t: '辦公室常用句', s: '請在明天中午以前，把報告交給承辦人。會議紀錄已經寄給大家，請再確認一次內容。這份文件的期限已到，請盡速辦理。' }
+  ],
+  classic: [   // 古文、詩：作者過世已久，沒有著作權問題
+    { t: '論語・學而', s: '學而時習之，不亦說乎？有朋自遠方來，不亦樂乎？人不知而不慍，不亦君子乎？' },
+    { t: '靜夜思（李白）', s: '床前明月光，疑是地上霜。舉頭望明月，低頭思故鄉。' },
+    { t: '春曉（孟浩然）', s: '春眠不覺曉，處處聞啼鳥。夜來風雨聲，花落知多少。' },
+    { t: '登鸛雀樓（王之渙）', s: '白日依山盡，黃河入海流。欲窮千里目，更上一層樓。' }
+  ],
+  law: [   // 法律條文：依著作權法第 9 條不受著作權保護
+    { t: '憲法第七條', s: '中華民國人民，無分男女、宗教、種族、階級、黨派，在法律上一律平等。' },
+    { t: '民法第一條', s: '民事，法律所未規定者，依習慣；無習慣者，依法理。' },
+    { t: '刑法第一條', s: '行為之處罰，以行為時之法律有明文規定者為限。' }
+  ]
+};
+const ZHSET = { bpm: 'ㄅ半練習', auto: '新注音練習', classic: '古文・詩', law: '法律條文' };
+let Z = null;
+function zh() {
+  const mode = S.zhMode || 'bpm';
+  $('#view').innerHTML = `<h1>中打</h1>
+    <p class="muted">這一區用<b>你自己電腦上的注音輸入法</b>打字，網頁只檢查打出來的字對不對。兩種注音輸入法的差別只有一個：<b>誰來選字</b>。</p>
+    <div class="row" style="margin:10px 0">
+      <button class="btn${mode === 'bpm' ? ' primary' : ''}" data-m="bpm">ㄅ半：自己選字</button>
+      <button class="btn${mode === 'auto' ? ' primary' : ''}" data-m="auto">新注音：自動選字</button>
+      <select id="zset">${Object.entries(ZHSET).map(([k, v]) => `<option value="${k}"${(S.zhSet || (mode === 'bpm' ? 'bpm' : 'auto')) === k ? ' selected' : ''}>${v}</option>`).join('')}</select>
+      <select id="zitem"></select>
+    </div>
+    <p class="note">${mode === 'bpm'
+      ? '<b>ㄅ半模式</b>：每打一個字就自己選字，練的是<b>選字穩定</b>。常用字在候選清單裡的位置是固定的，熟了就是手指記憶。打錯的字會立刻變紅。'
+      : '<b>新注音模式</b>：一路打下去，讓輸入法自動選字，練的是<b>校對</b>。打完<b>先自己檢查、改掉選錯的同音字</b>，再按「交卷」，交卷後才會標出錯字。'}
+      沒有ㄅ半輸入法？看<a href="#help">輸入法設定</a>。</p>
+    <div class="card"><div class="ctext" id="ztarget"></div></div>
+    <textarea class="ime" id="zin" placeholder="把上面的文字打在這裡（請切換成注音輸入法）" autocomplete="off" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:8px"><span class="stat" id="zstat"></span><span style="flex:1"></span>${mode === 'auto' ? '<button class="btn primary" id="zsub">交卷</button>' : ''}<button class="btn" id="zre">重來</button></div>
+    <div id="zres"></div>${foot()}`;
+  $$('[data-m]').forEach(b => b.onclick = () => { S.zhMode = b.dataset.m; S.zhSet = b.dataset.m === 'bpm' ? 'bpm' : 'auto'; S.zhItem = 0; save(); zh(); });
+  const fillItems = () => { const set = $('#zset').value; $('#zitem').innerHTML = ZH[set].map((x, i) => `<option value="${i}"${+S.zhItem === i ? ' selected' : ''}>${esc(x.t)}</option>`).join(''); };
+  $('#zset').onchange = () => { S.zhSet = $('#zset').value; S.zhItem = 0; save(); fillItems(); zStart(); };
+  $('#zitem').onchange = () => { S.zhItem = +$('#zitem').value; save(); zStart(); };
+  $('#zre').onclick = zStart;
+  fillItems(); zStart();
+}
+function zStart() {
+  const set = $('#zset').value, item = ZH[set][+$('#zitem').value || 0], mode = S.zhMode || 'bpm';
+  const target = mode === 'bpm' && set === 'bpm' && item.t === '常用單字' ? item.s.replace(/ /g, '') : item.s.replace(/ /g, set === 'bpm' ? '' : ' ');
+  Z = { target, mode, t0: 0, done: false };
+  $('#ztarget').innerHTML = esc(target); $('#zres').innerHTML = '';
+  const inp = $('#zin'); inp.value = ''; inp.disabled = false; inp.focus();
+  inp.oninput = () => {
+    if (Z.done) return;
+    if (!Z.t0 && inp.value) Z.t0 = Date.now();
+    const v = inp.value.replace(/\s/g, '');
+    if (Z.mode === 'bpm') $('#ztarget').innerHTML = markLive(Z.target, v);
+    const sec = Z.t0 ? (Date.now() - Z.t0) / 1000 : 0;
+    $('#zstat').innerHTML = `已打 <b>${v.length}</b>/${Z.target.replace(/\s/g, '').length} 字${sec > 2 ? `　速度 <b>${Math.round(v.length / (sec / 60))}</b> 字/分` : ''}`;
+    if (Z.mode === 'bpm' && v.length >= Z.target.replace(/\s/g, '').length && !inp.matches(':focus-within composition')) zFinish();
+  };
+  $('#zsub') && ($('#zsub').onclick = zFinish);
+  $('#zstat').innerHTML = '';
+}
+function markLive(target, typed) {
+  let k = 0;
+  return [...target].map(c => { if (/\s/.test(c)) return ' '; const t = typed[k++]; return t === undefined ? esc(c) : `<span class="${t === c ? 'ok' : 'bad'}">${esc(c)}</span>`; }).join('');
+}
+/** 逐字比對（容許漏字、多字）：回傳標好的 HTML 與錯誤數 */
+function diff(a, b) {
+  const A = [...a], B = [...b], n = A.length, m = B.length;
+  const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = 0; i <= n; i++) dp[i][0] = i; for (let j = 0; j <= m; j++) dp[0][j] = j;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (A[i - 1] === B[j - 1] ? 0 : 1));
+  const out = []; let i = n, j = m;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + (A[i - 1] === B[j - 1] ? 0 : 1)) { out.push(A[i - 1] === B[j - 1] ? `<span class="ok">${esc(A[i - 1])}</span>` : `<span class="bad" title="你打成「${esc(B[j - 1])}」">${esc(A[i - 1])}</span>`); i--; j--; }
+    else if (i > 0 && dp[i][j] === dp[i - 1][j] + 1) { out.push(`<span class="miss" title="漏打">${esc(A[i - 1])}</span>`); i--; }
+    else { out.push(`<span class="extra" title="多打">${esc(B[j - 1])}</span>`); j--; }
+  }
+  return { html: out.reverse().join(''), err: dp[n][m] };
+}
+function zFinish() {
+  if (Z.done) return; Z.done = true;
+  const inp = $('#zin'), typed = inp.value.replace(/\s/g, ''), target = Z.target.replace(/\s/g, '');
+  const sec = Math.max(1, (Date.now() - (Z.t0 || Date.now())) / 1000), d = diff(target, typed);
+  const right = Math.max(0, target.length - d.err), spd = Math.round(right / (sec / 60));
+  const best = S.zh?.best || 0; S.zh = { best: Math.max(best, spd) }; save();
+  inp.disabled = true;
+  $('#ztarget').innerHTML = d.html;
+  $('#zres').innerHTML = `<div class="result${d.err ? ' meh' : ''}"><div class="big">${spd} 字/分・錯 ${d.err} 字</div>
+    <p class="small" style="margin:4px 0 10px">${d.err ? (Z.mode === 'auto' ? '紅底的是選錯的字（滑鼠移上去可以看你打成什麼）。新注音最常錯在同音字，交卷前多看一眼就能抓到。' : '紅底的是打錯的字，下劃線是漏打的字。') : '全對！'}${spd > best && best ? '　🎉 新紀錄！' : ''}</p>
+    <button class="btn primary" id="zagain">再打一次</button></div>`;
+  $('#zagain').onclick = zStart;
+}
+function help() {
+  $('#view').innerHTML = `<h1>輸入法設定</h1>
+    <div class="card"><h2>練指法、英打、數字、注音鍵位時</h2><p class="small">請切換成<b>英文輸入</b>，不要開中文輸入法。Windows 一般按 <b>Shift</b> 切換中英；Mac 按 <b>Caps Lock</b> 或 <b>Ctrl＋空白鍵</b>。</p></div>
+    <div class="card"><h2>兩種注音輸入法差在哪？</h2>
+      <p class="small"><b>ㄅ半（傳統注音）</b>：每打一個字就自己選字。節奏固定，熟練後錯字很少。<br><b>新注音（自動選字）</b>：一路打下去，輸入法依照前後文自動選字，但常選錯同音字，要回頭改。</p></div>
+    <div class="card"><h2>Windows 10／11 找不到ㄅ半？</h2>
+      <p class="small">微軟從 Windows 10 起把傳統ㄅ半藏起來了，內建的只有新注音。想練ㄅ半，可以：</p>
+      <ul class="small"><li>直接用<a href="https://openvanilla.github.io/McBopomofoWeb/" target="_blank" rel="noopener">小麥注音網頁版</a>（開放原始碼，切到「傳統注音」模式就是ㄅ半；連過去用的永遠是他們最新的版本）。</li>
+      <li>或安裝免費的 PIME 輸入法，裝的時候勾選「注音」。</li></ul></div>
+    <div class="card"><h2>Mac</h2><p class="small">Mac 內建「注音」是自動選字。想用ㄅ半，可以安裝免費的<a href="https://mcbopomofo.openvanilla.org/" target="_blank" rel="noopener">小麥注音</a>，它同時有「小麥注音（自動選字）」和「傳統注音（ㄅ半）」兩種。</p></div>
+    <div class="card"><h2>練習文章從哪裡來？</h2><p class="small" style="margin:0">指法練習和句子是白紙打字自己寫的；古文、唐詩的作者過世已久；法律條文依著作權法第 9 條不受著作權保護。沒有使用報章雜誌、網路文章或現代作品。</p></div>${foot()}`;
+}
+const foot = () => `<div class="foot">白紙打字是「白紙系列」的一員：<a href="https://keigo733-nn.github.io/">白紙書房・白紙六法・白紙手邊・白紙技檢 →</a><br>
+  練習紀錄只存在這台裝置的瀏覽器裡，不會送到任何地方；網站只計算匿名的瀏覽人數。<br>
+  by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow思考路徑</a>。覺得有用，歡迎<a href="https://www.youtube.com/@YellowDebug?sub_confirmation=1" target="_blank" rel="noopener">訂閱</a>或用「超級感謝」支持。</div>`;
+route();
+</script>
+</body>
+</html>
