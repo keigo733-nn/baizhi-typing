@@ -84,6 +84,11 @@ textarea.ime{width:100%;min-height:120px;font:1.25rem/1.8 var(--sans);padding:12
 textarea.ime:focus{outline:none;border-color:var(--blue)}
 .ctext{font:1.35rem/2 var(--serif);letter-spacing:.04em}
 .ctext span.ok{color:var(--ok)}.ctext span.bad{background:var(--bad-soft);color:var(--bad);border-radius:3px}.ctext span.miss{color:var(--bad);text-decoration:underline wavy}
+.zpair{--zf:1.45rem}
+.zt,.zpair textarea.ime{font:400 var(--zf)/1.9 var(--serif);letter-spacing:.06em;padding:14px 18px;border:1.5px solid var(--line);border-radius:12px;width:100%;box-sizing:border-box;white-space:pre-wrap;word-break:break-all;margin:0}
+.zt{background:#fff;margin-bottom:10px}
+.zhint{margin-top:8px;padding:8px 12px;border-radius:10px;background:#FFF4D6;color:#7A5300;font-weight:600}
+@media(max-width:700px){.zpair{--zf:1.15rem}.zt,.zpair textarea.ime{padding:10px 12px}}
 .ctext span.extra{background:var(--seal-soft);color:var(--seal);text-decoration:line-through}
 select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff}
 .note{background:var(--blue-soft);border-radius:12px;padding:10px 14px;font-size:.9rem}
@@ -496,12 +501,13 @@ function zh() {
       <select id="zitem"></select>
     </div>
     <p class="note">${mode === 'bpm'
-      ? '<b>ㄅ半模式</b>：每打一個字就自己選字，練的是<b>選字穩定</b>。常用字在候選清單裡的位置是固定的，熟了就是手指記憶。打錯的字會立刻變紅。'
-      : '<b>新注音模式</b>：一路打下去，讓輸入法自動選字，練的是<b>校對</b>。打完<b>先自己檢查、改掉選錯的同音字</b>，再按「交卷」，交卷後才會標出錯字。'}
+      ? '<b>ㄅ半模式</b>：每打一個字就自己選字，練的是<b>選字穩定</b>。常用字在候選清單裡的位置是固定的，熟了就是手指記憶。打錯的字會立刻變紅，可以按 Backspace 改；全部打完按 <b>Enter</b> 交卷。'
+      : '<b>新注音模式</b>：一路打下去，讓輸入法自動選字，練的是<b>校對</b>。打完<b>先自己檢查、改掉選錯的同音字</b>，再按 <b>Enter</b> 或「交卷」，交卷後才會標出錯字。'}
       沒有ㄅ半輸入法？看<a href="#help">輸入法設定</a>。</p>
-    <div class="card"><div class="ctext" id="ztarget"></div></div>
-    <textarea class="ime" id="zin" placeholder="把上面的文字打在這裡（請切換成注音輸入法）" autocomplete="off" spellcheck="false"></textarea>
-    <div class="row" style="margin-top:8px"><span class="stat" id="zstat"></span><span style="flex:1"></span>${mode === 'auto' ? '<button class="btn primary" id="zsub">交卷</button>' : ''}<button class="btn" id="zre">重來</button></div>
+    <div class="zpair"><div class="ctext zt" id="ztarget"></div>
+    <textarea class="ime" id="zin" placeholder="把上面的文字打在這裡（請切換成注音輸入法）" autocomplete="off" spellcheck="false"></textarea></div>
+    <div class="zhint" id="zhint" hidden></div>
+    <div class="row" style="margin-top:8px"><span class="stat" id="zstat"></span><span style="flex:1"></span><button class="btn primary" id="zsub">交卷（Enter）</button><button class="btn" id="zre">重來</button></div>
     <div id="zres"></div>${foot()}`;
   $$('[data-m]').forEach(b => b.onclick = () => { S.zhMode = b.dataset.m; S.zhSet = b.dataset.m === 'bpm' ? 'bpm' : 'auto'; S.zhItem = 0; save(); zh(); });
   const fillItems = () => { const set = $('#zset').value; $('#zitem').innerHTML = ZH[set].map((x, i) => `<option value="${i}"${+S.zhItem === i ? ' selected' : ''}>${esc(x.t)}</option>`).join(''); };
@@ -512,7 +518,7 @@ function zh() {
 }
 function zStart() {
   const set = $('#zset').value, item = ZH[set][+$('#zitem').value || 0], mode = S.zhMode || 'bpm';
-  const target = mode === 'bpm' && set === 'bpm' && item.t === '常用單字' ? item.s.replace(/ /g, '') : item.s.replace(/ /g, set === 'bpm' ? '' : ' ');
+  const target = item.s.replace(/ /g, '');   // 不留空白，題目和輸入框才會一字一字對齊
   Z = { target, mode, t0: 0, done: false };
   $('#ztarget').innerHTML = esc(target); $('#zres').innerHTML = '';
   const inp = $('#zin'); inp.value = ''; inp.disabled = false; inp.focus();
@@ -523,9 +529,22 @@ function zStart() {
     if (Z.mode === 'bpm') $('#ztarget').innerHTML = markLive(Z.target, v);
     const sec = Z.t0 ? (Date.now() - Z.t0) / 1000 : 0;
     $('#zstat').innerHTML = `已打 <b>${v.length}</b>/${Z.target.replace(/\s/g, '').length} 字${sec > 2 ? `　速度 <b>${Math.round(v.length / (sec / 60))}</b> 字/分` : ''}`;
-    if (Z.mode === 'bpm' && v.length >= Z.target.replace(/\s/g, '').length && !inp.matches(':focus-within composition')) zFinish();
+    // 不自動結束：打到最後一個字就提示按 Enter 交卷，讓人有機會改錯
+    const total = Z.target.replace(/\s/g, '').length, left = total - v.length, hint = $('#zhint');
+    if (left <= 1) {
+      const wrong = Z.mode === 'bpm' ? [...v].filter((c, i) => c !== Z.target.replace(/\s/g, '')[i]).length : 0;
+      hint.hidden = false;
+      hint.textContent = left === 1 ? '剩最後一個字。打完先看一眼，確定沒問題再按 Enter 交卷。'
+        : (wrong ? `打完了，有 ${wrong} 個紅字。可以按 Backspace 改掉再交卷，或直接按 Enter 交卷。` : '打完了！按 Enter 交卷。');
+    } else hint.hidden = true;
   };
-  $('#zsub') && ($('#zsub').onclick = zFinish);
+  // Enter 交卷（注音輸入法正在組字時按的 Enter 是選字，不算）
+  inp.onkeydown = e => {
+    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || Z.done) return;
+    e.preventDefault(); if (inp.value.trim()) zFinish();
+  };
+  $('#zsub').onclick = () => { if (inp.value.trim()) zFinish(); else inp.focus(); };
+  $('#zhint').hidden = true;
   $('#zstat').innerHTML = '';
 }
 function markLive(target, typed) {
@@ -552,7 +571,7 @@ function zFinish() {
   const sec = Math.max(1, (Date.now() - (Z.t0 || Date.now())) / 1000), d = diff(target, typed);
   const right = Math.max(0, target.length - d.err), spd = Math.round(right / (sec / 60));
   const best = S.zh?.best || 0; S.zh = { best: Math.max(best, spd) }; save();
-  inp.disabled = true;
+  inp.disabled = true; $('#zhint').hidden = true;
   $('#ztarget').innerHTML = d.html;
   $('#zres').innerHTML = `<div class="result${d.err ? ' meh' : ''}"><div class="big">${spd} 字/分・錯 ${d.err} 字</div>
     <p class="small" style="margin:4px 0 10px">${d.err ? (Z.mode === 'auto' ? '紅底的是選錯的字（滑鼠移上去可以看你打成什麼）。新注音最常錯在同音字，交卷前多看一眼就能抓到。' : '紅底的是打錯的字，下劃線是漏打的字。') : '全對！'}${spd > best && best ? '　🎉 新紀錄！' : ''}</p>
