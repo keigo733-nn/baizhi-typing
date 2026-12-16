@@ -224,6 +224,23 @@ details.card summary{cursor:pointer}
 :root[data-big="dark"] .result.meh,:root[data-big="dark"] .warn,:root[data-big="dark"] .zhint{background:#2E2800;color:#FFF;border-color:#FFE24A}
 :root[data-big="dark"] .k.next{box-shadow:0 0 0 3px #FFE24A}
 :root[data-big="dark"] .lg-paper{fill:#FFF}
+/* 圖解 */
+.bhow summary{cursor:pointer;font-size:1.05rem}
+.bhsteps{display:grid;gap:14px;margin-top:12px}
+.bhstep{display:flex;gap:12px;align-items:flex-start}
+.bhn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:var(--on-accent);display:grid;place-items:center;font-weight:800}
+.bhrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.bc.bnum i{display:grid;place-items:center;font:800 .8rem var(--sans);color:var(--ink);border-color:var(--sub)}
+.bhword{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0 6px}
+.bhh{font-size:2rem;font-weight:800;line-height:1.1;text-align:center;min-width:56px}
+.bhh span{display:block;font-size:.8rem;font-weight:500;color:var(--sub);margin-top:2px}
+.bhparts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bhp{text-align:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--field);min-width:76px}
+.bhw{font-weight:700;font-size:.9rem;margin-bottom:6px}
+.bhplus{color:var(--sub);font-size:1.2rem}
+:root[data-big] .bhh{font-size:2.6rem}:root[data-big] .bc.bnum i{font-size:1rem}:root[data-big] .bhp{border-width:2px}
+@media (max-width:560px){.bhword{flex-direction:column;align-items:flex-start;gap:6px}.bhparts{flex-wrap:nowrap;gap:2px}.bhp{min-width:0;padding:6px 6px}.bhw{font-size:.78rem}.bhp .small{font-size:.72rem}.bhplus{font-size:.95rem}.bhstep{gap:8px}}
+.bhkey{margin:12px 0 4px;padding:10px 14px;border-radius:10px;background:var(--blue-soft);border-left:4px solid var(--blue);line-height:1.7}
 </style>
 <script>window.goatcounter={path:"白紙打字"}</script>
 <script data-goatcounter="https://keigo733.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -738,6 +755,25 @@ const BR_HELP = '白紙點字。左手 F、D、S 是第一、二、三點，右�
   + '選單裡：上下方向鍵選課，Enter 開始，V 開關語音。練習時：Enter 重聽題目，H 聽提示，Esc 回到選單。';
 
 /* 頁面 */
+// 圖解：點字怎麼拼（用「天」和「紙」一步一步拆）
+function brHow(closed) {
+  const numCell = `<span class="bc big bnum" aria-hidden="true">${[1, 4, 2, 5, 3, 6].map(n => `<i>${n}</i>`).join('')}</span>`;
+  const part = (c, what) => `<div class="bhp"><div class="bhw">${esc(what)}</div>${brCell(c.d, 'md')}<div class="small">${[...c.d].join(' ')} 點</div><div class="small muted">按 ${[...c.d].map(n => BR_KL[n]).join(' ')}</div></div>`;
+  const word = (h, z, names) => { const cs = brSyl(z); return `<div class="bhword"><div class="bhh">${esc(h)}<span>${esc(z)}</span></div><div class="bhparts">${cs.map((c, i) => (i ? '<b class="bhplus">＋</b>' : '') + part(c, names[i])).join('')}</div></div>`; };
+  return `<details class="card bhow"${closed ? '' : ' open'}><summary><b>點字怎麼拼？三步看懂</b></summary>
+    <p class="bhkey"><b>先記住一件事：點字只記注音，沒有國字。</b>每個注音符號都有自己的點的形狀，視障朋友用指尖摸出哪幾個點凸起來，就知道是哪個注音，再靠前後文知道是哪個字，就像讀一整頁只有注音的課本。點的形狀是規定好的，要像摩斯密碼一樣背起來。</p>
+    <div class="bhsteps">
+      <div class="bhstep"><div class="bhn">1</div><div><b>一方有 6 個點</b><div class="bhrow">${numCell}<div class="small">左排由上到下是 1、2、3 點，右排是 4、5、6 點。<br>哪幾個點凸起來，就代表一個注音符號。</div></div></div></div>
+      <div class="bhstep"><div class="bhn">2</div><div><b>一個字＝聲母＋韻母＋聲調，最多三方</b>
+        ${word('天', 'ㄊㄧㄢ', ['聲母 ㄊ', '韻母 ㄧㄢ', '一聲'])}
+        <div class="small">聲調一定要點，一聲也要（第 3 點）。ㄧㄢ 這種結合韻算一方，不拆開。</div></div></div>
+      <div class="bhstep"><div class="bhn">3</div><div><b>只有聲母的字，中間補一個「空韻」</b>
+        ${word('紙', 'ㄓˇ', ['聲母 ㄓ', '空韻', '三聲'])}
+        <div class="small">ㄓ ㄔ ㄕ ㄖ ㄗ ㄘ ㄙ 單獨成字時都要補空韻（1、5、6 點）。</div></div></div>
+    </div>
+    <p class="small" style="margin:10px 0 0">在鍵盤上：左手 <b>F D S</b> 是 1 2 3 點，右手 <b>J K L</b> 是 4 5 6 點。<b>同時按下、一起放開</b>，就點出一方。從下面第 1 課開始練。</p>
+  </details>`;
+}
 function braillePage(voice) {
   if (voice && !brSet().voice) { brSet().voice = true; save(); }
   B.on = true; B.view = 'learn'; B.d = null; B.free = []; B.ck = null;
@@ -745,6 +781,7 @@ function braillePage(voice) {
   const st = brSet(), sel = (id, label, opts, v) => `<label class="bopt"><span>${label}</span><select id="${id}">${opts.map(([k, t]) => `<option value="${k}"${String(v) === k ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
   $('#view').innerHTML = `<h1>點字：國語點字，用鍵盤當點字機</h1>
     <p class="muted">S D F J K L 六個鍵同時按下、全部放開，就點出一方點字，跟視障朋友用的點字機（Perkins）一樣。明眼人可以看點位圖學；視障朋友打開<b>語音模式</b>，只用鍵盤和聲音就能練。</p>
+    ${brHow(st.voice)}
     <div class="card bsets">
       <div class="row"><button type="button" class="btn${st.voice ? ' primary' : ''}" id="bvoice" aria-pressed="${st.voice}">🔊 語音模式：${st.voice ? '開' : '關'}（V）</button>
       ${sel('bvia', '朗讀方式', [['tts', '網頁自己念'], ['sr', '交給螢幕閱讀器（VoiceOver、NVDA）']], st.via)}
