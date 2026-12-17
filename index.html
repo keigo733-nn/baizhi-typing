@@ -209,6 +209,12 @@ details.card summary{cursor:pointer}
 .bg-btn:hover,.bg-btn[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
 @media (max-width:520px){.bg-btn span{display:none}.bg-btn{padding:3px 8px}}
 @media (max-width:820px){header.top .bg-btn{order:1}}
+.bzbig-row{margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.bzbig-row b{display:block;font-size:.9rem;margin-bottom:6px}
+.bzbig-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bzbig-opts button{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px 4px;font:inherit;font-size:.85rem;cursor:pointer}
+.bzbig-opts button[aria-checked=true]{border-color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue);color:var(--blue);font-weight:700}
+:root[data-big] .bzbig-opts button{border-width:2px;font-size:1rem}
 :root[data-big]{font-size:125%}
 :root[data-big] body{font-size:1.1rem;line-height:1.75;background-image:none!important}
 :root[data-big] body::before{display:none!important}
@@ -333,10 +339,9 @@ try{var bg=localStorage.getItem("bz-big");if(bg==="dark"||bg==="light")document.
   <nav id="nav">
     <a href="#home" data-p="home">首頁</a><a href="#en" data-p="en">指法・英打</a><a href="#num" data-p="num">數字</a><a href="#pad" data-p="pad">數字鍵盤</a><a href="#zy" data-p="zy">注音鍵位</a><a href="#zh" data-p="zh">中打</a><a href="#cj" data-p="cj">倉頡</a><a href="#tz" data-p="tz">同按注音</a><a href="#br" data-p="br">點字</a><a href="#help" data-p="help">輸入法設定</a>
   </nav>
-  <button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色">🎨<span>配色</span></button>
-  <button class="bg-btn" id="bgBtn" type="button" aria-pressed="false" title="大字高對比：字放大、黑底黃字">👁<span>大字</span></button>
+  <button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色、大字畫面">🎨<span>配色</span></button>
 </div></header>
-<div class="skpop" id="skPop" hidden role="dialog" aria-label="配色"></div>
+<div class="skpop" id="skPop" hidden role="dialog" aria-label="配色與大字"></div>
 <main class="wrap" id="view"></main>
 <script>
 'use strict';
@@ -1699,7 +1704,7 @@ function home() {
       <a class="step" href="#tz"><span class="n">另外</span><b>同按注音</b>一個字的注音一起按，附鍵盤體檢。<div class="p">已過關 ${L_TZ.filter(l => S.tz.l[l.id]?.stars >= 2).length}/${L_TZ.length} 課</div></a>
       <a class="step" href="#br"><span class="n">另外</span><b>點字</b>S D F J K L 六鍵當點字機，學國語點字；視障朋友可以開語音模式。<div class="p">已過關 ${L_BR.filter(l => S.br.l[l.id]?.stars >= 2).length}/${L_BR.length} 課</div></a>
     </div>
-    <p class="note">看不清楚？按右上角 <b>👁 大字</b> 換成大字高對比畫面。視障朋友可以用 <a href="#brv">點字語音模式</a>，全程只用鍵盤和聲音。</p>
+    <p class="note">看不清楚？按右上角 <b>🎨 配色</b>，在「大字畫面」選黑底黃字或白底黑字。視障朋友可以用 <a href="#brv">點字語音模式</a>，全程只用鍵盤和聲音。</p>
     <div class="card"><h2>為什麼要這樣練？</h2><p class="small" style="margin:0">打字快的人不是手指比較快，而是<b>不用想</b>。每個鍵固定用同一根手指、手指回到基準列（F、J 有小凸點）、眼睛不看鍵盤，練到變成反射動作，速度自然就上來了。所以先求準，再求快：正確率 95% 以上，才加快速度。</p></div>
     ${foot()}`;
 }
@@ -1880,7 +1885,7 @@ const foot = () => `<div class="foot">白紙打字是「白紙系列」的一員
 route();
 </script>
 <script>
-/* 大字高對比：記在這台裝置（localStorage 的 bz-big：dark 黑底黃字、light 白底黑字），右上角 👁 開關 */
+/* 大字高對比：記在這台裝置（localStorage 的 bz-big：dark 黑底黃字、light 白底黑字），右上角 🎨 配色選單裡的「大字畫面」開關 */
 (function () {
   var K = 'bz-big', r = document.documentElement, b = document.getElementById('bgBtn');
   function get() { try { var v = localStorage.getItem(K); return v === 'dark' || v === 'light' ? v : ''; } catch (e) { return ''; } }
@@ -1925,7 +1930,9 @@ route();
     if (k === 'morning') delete r.dataset.skin; else r.dataset.skin = k;
     if (meta) meta.content = TC[k] || m0;
     if (pop) pop.querySelectorAll('.skin').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-k') === s)); });
+    bigMark();
   }
+  function bigMark() { var v = window.BZ_BIG ? BZ_BIG.get() : ''; if (pop) pop.querySelectorAll('.bzbig-opts button').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-big') === v)); }); }
   function set(k) {
     try {
       var cur = localStorage.getItem(K);
@@ -1936,7 +1943,9 @@ route();
     apply();
   }
   function sw(c) { return '<span class="sw" style="background:' + c[0] + '"><i style="left:7px;width:38%;background:' + c[1] + '"></i><i style="left:calc(38% + 12px);width:22%;background:' + c[2] + '"></i><i style="right:7px;width:12%;background:' + c[3] + '"></i></span>'; }
-  pop.innerHTML = '<div class="skpop-h"><b>配色</b><button type="button" class="skpop-x" aria-label="關閉">✕</button></div>' +
+  pop.innerHTML = '<div class="skpop-h"><b>配色・大字</b><button type="button" class="skpop-x" aria-label="關閉">✕</button></div>' +
+    '<div class="bzbig-row"><b>👁 大字畫面</b><div class="bzbig-opts" role="radiogroup" aria-label="大字畫面">' +
+    [['', '一般'], ['dark', '黑底黃字'], ['light', '白底黑字']].map(function (o) { return '<button type="button" role="radio" data-big="' + o[0] + '" aria-checked="false">' + o[1] + '</button>'; }).join('') + '</div></div>' +
     '<p>跟白紙六法的「風格」同一套，選了會記在這台裝置，六法也會跟著換。</p><p class="sk-holi" hidden></p>' +
     '<div class="skins" role="radiogroup" aria-label="配色">' + SKINS.map(function (x) {
       return '<button type="button" class="skin" role="radio" data-k="' + x.id + '" aria-checked="false">' + sw(x.sw) + '<b>' + x.name + '</b><small>' + x.desc + '</small></button>';
@@ -1944,17 +1953,18 @@ route();
   function open(v) {
     if (v) { var hd = document.querySelector('header.top'), br = btn.getBoundingClientRect(); pop.style.setProperty('--skt', ((hd ? hd.getBoundingClientRect().bottom : 52) + 8) + 'px'); pop.style.right = Math.max(12, Math.round(innerWidth - br.right)) + 'px'; }
     pop.hidden = !v; btn.setAttribute('aria-expanded', String(v));
-    if (v) { var c = pop.querySelector('.skin[aria-checked=true]'); if (c) c.focus(); }
+    if (v) { bigMark(); var c = pop.querySelector('.skin[aria-checked=true]'); if (c) c.focus(); }
   }
   btn.onclick = function (e) { e.stopPropagation(); open(pop.hidden); };
   pop.onclick = function (e) {
     e.stopPropagation();
     var b = e.target.closest('.skin'); if (b) set(b.getAttribute('data-k'));
+    var g = e.target.closest('.bzbig-opts button'); if (g && window.BZ_BIG) { BZ_BIG.set(g.getAttribute('data-big')); bigMark(); }
     if (e.target.closest('.skpop-x')) { open(false); btn.focus(); }
   };
   document.addEventListener('click', function () { if (!pop.hidden) open(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { open(false); btn.focus(); } }, true);
-  addEventListener('storage', function (e) { if (e.key === K || e.key === BZ_HOLI.key) apply(); });
+  addEventListener('storage', function (e) { if (e.key === K || e.key === BZ_HOLI.key) apply(); if (e.key === 'bz-big') bigMark(); });
   setInterval(apply, 10 * 60 * 1000);   // 開著過夜也會照日期換
   apply();
 })();
