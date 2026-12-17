@@ -288,6 +288,25 @@ kbd{display:inline-block;min-width:1.5em;padding:0 5px;border:1px solid var(--li
 :root[data-big="dark"] .cji.cur,:root[data-big="dark"] .tzi.cur{background:#2E2800;border-color:#FFE24A}
 :root[data-big="dark"] .k.held{background:#FFE24A;color:#000}:root[data-big="dark"] .k.held .zy{color:#000}
 @media(max-width:700px){.cji,.tzi,.cjsep{font-size:1.2rem}.cjbig{font-size:2.1rem}}
+/* 文章練習 */
+.art-tabs{margin:10px 0 4px}
+h2.art-g{font-size:.95rem;margin:16px 0 8px;color:var(--sub)}
+.art-run{margin-top:18px}
+.art-opts{margin:10px 0;gap:16px}
+.art-opts label{display:inline-flex;align-items:center;gap:6px}
+.art-t{max-height:min(42vh,420px);overflow-y:auto;position:relative}
+.art-t.en{letter-spacing:.01em;word-break:normal;overflow-wrap:break-word}
+.art-t span.cur{background:var(--blue-soft);box-shadow:inset 0 -3px 0 var(--blue);border-radius:3px}
+.art-t span.dn{color:var(--sub)}
+.art-t span.dim{opacity:.4}
+.art-t span.todo{opacity:.45}
+.art-t.en span.bad{text-decoration:underline}
+.art-in{font:inherit;width:100%;box-sizing:border-box;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);margin-bottom:8px}
+textarea.art-own{min-height:160px}
+.art-ownrow{display:flex;flex-direction:column;gap:6px}
+.art-ownrow .btn{align-self:flex-start}
+#artStat{display:inline-flex;gap:14px;flex-wrap:wrap}
+nav a{white-space:nowrap;display:inline-block}
 </style>
 <script>window.goatcounter={path:"白紙打字"}</script>
 <script data-goatcounter="https://keigo733.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -337,7 +356,7 @@ try{var bg=localStorage.getItem("bz-big");if(bg==="dark"||bg==="light")document.
 <header class="top"><div class="in">
   <a class="brand" href="#home"><span class="blogo" aria-hidden="true"><svg width="28" height="28" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" class="lg-bg"/><path d="M9 7h12l6 6v18H9z" class="lg-paper"/><path d="M21 7v6h6" class="lg-fold"/><path d="M13 16h8M13 20h5" class="lg-line" stroke-width="2" stroke-linecap="round" opacity=".8"/><g transform="rotate(-7 26 27)"><rect x="17" y="21" width="17" height="12" rx="2" class="lg-seal"/><g fill="#fff"><rect x="19.3" y="23.3" width="2.6" height="2.4" rx=".5"/><rect x="22.9" y="23.3" width="2.6" height="2.4" rx=".5"/><rect x="26.5" y="23.3" width="2.6" height="2.4" rx=".5"/><rect x="30.1" y="23.3" width="2.2" height="2.4" rx=".5"/><rect x="21.5" y="28.2" width="9" height="2.4" rx=".5"/></g></g></svg></span>白紙打字<small>by Yellow</small></a>
   <nav id="nav">
-    <a href="#home" data-p="home">首頁</a><a href="#en" data-p="en">指法・英打</a><a href="#num" data-p="num">數字</a><a href="#pad" data-p="pad">數字鍵盤</a><a href="#zy" data-p="zy">注音鍵位</a><a href="#zh" data-p="zh">中打</a><a href="#cj" data-p="cj">倉頡</a><a href="#tz" data-p="tz">同按注音</a><a href="#br" data-p="br">點字</a><a href="#help" data-p="help">輸入法設定</a>
+    <a href="#home" data-p="home">首頁</a><a href="#en" data-p="en">指法・英打</a><a href="#num" data-p="num">數字</a><a href="#pad" data-p="pad">數字鍵盤</a><a href="#zy" data-p="zy">注音鍵位</a><a href="#zh" data-p="zh">中打</a><a href="#art" data-p="art">文章</a><a href="#cj" data-p="cj">倉頡</a><a href="#tz" data-p="tz">同按注音</a><a href="#br" data-p="br">點字</a><a href="#help" data-p="help">輸入法設定</a>
   </nav>
   <button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色、大字畫面">🎨<span>配色</span></button>
 </div></header>
@@ -1677,10 +1696,354 @@ document.addEventListener('keyup', e => {
 });
 window.addEventListener('blur', () => { if (TZS.on) tzReset(); });
 
+/* ================= 文章練習：文章庫 =================
+   白紙原創：白紙打字自己寫的（公文、會議紀錄裡的機關、人名都是虛構的）。
+   古文：作者過世已久，屬公共領域；字句依維基文庫，用字依臺灣課本常見寫法。
+   法條：依著作權法第 9 條不受著作權保護；條文依全國法規資料庫。
+   英文：伊索寓言（Townsend 1867 年英譯）、林肯蓋茲堡演說（1863），都屬公共領域。 */
+const ART = [
+  // ---------- 中文・白紙原創 ----------
+  { id: 'z-acc', lang: 'zh', g: '白紙短文', t: '先求準，再求快', a: '白紙原創', s:
+`很多人練打字，一開始就想打得很快，結果錯字一大堆，回頭修改的時間比打字還多。其實打字和讀書一樣，基礎穩了，速度自然會上來。
+練習的時候，先把正確率放在第一位。看清楚每一個字，手指照著固定的位置走，不要偷看鍵盤。等到正確率穩定在九成五以上，再慢慢加快節奏。
+每天練十五分鐘，比週末一次練兩個小時更有效。手指的記憶需要時間累積，今天覺得卡卡的地方，過幾天再打，就會順很多。` },
+  { id: 'z-work', lang: 'zh', g: '白紙短文', t: '給第一天上班的你', a: '白紙原創', s:
+`第一天上班，難免緊張。你不用一開始就什麼都會，主管和同事也知道你需要時間熟悉環境。
+先把三件事做好：記住同事的名字和負責的業務、弄清楚自己手上工作的截止日期、遇到不懂的事情就開口問。問問題不丟臉，做錯了再補救才麻煩。
+下班前花五分鐘，把今天學到的事情寫下來，例如系統怎麼操作、文件放在哪裡、要找誰簽核。這份筆記會在你最忙的時候幫上大忙。` },
+  { id: 'z-typhoon', lang: 'zh', g: '白紙短文', t: '颱風來之前', a: '白紙原創', s:
+`氣象署發布颱風警報之後，先別急著搶購泡麵。打開冰箱看一看，把容易壞的食物先煮來吃，再準備兩三天份的飲用水和乾糧。
+接著檢查家裡的門窗，陽台上的花盆和雜物要搬進屋內，排水孔的落葉也要清乾淨。手機、行動電源和手電筒記得充飽電，萬一停電才不會手忙腳亂。
+最後，留意縣市政府公布的停班停課消息，不要一直轉傳來路不明的訊息。颱風天待在家裡最安全，真的需要出門，也要避開河邊和山區。` },
+  { id: 'z-letter', lang: 'zh', g: '白紙短文', t: '一封感謝信', a: '白紙原創', s:
+`李老師您好：
+謝謝您這半年來的指導。剛開始準備考試的時候，我每天都覺得時間不夠用，讀了後面就忘了前面。是您教我把每天的進度寫下來，讀完一章就用自己的話整理重點，我才慢慢找到自己的節奏。
+這次成績公布，我終於上榜了。看到榜單的那一刻，第一個想到的就是您。等我報到安頓好，一定再回去看您。
+敬祝
+教安
+學生小明敬上` },
+  { id: 'z-gongwen', lang: 'zh', g: '白紙短文', t: '公文範例：函', a: '白紙原創（機關、活動是虛構的）', s:
+`白紙市立圖書館　函
+受文者：白紙市各級學校
+主旨：本館辦理「寒假閱讀護照」活動，請惠予轉知所屬學生踴躍參加，請查照。
+說明：
+一、為鼓勵學生利用寒假培養閱讀習慣，本館於本年一月二十日至二月二十八日辦理本活動。
+二、學生於活動期間借閱圖書滿十本，即可憑閱讀護照至各分館服務台兌換紀念書籤一份，數量有限，換完為止。
+三、活動簡章及報名表請至本館網站下載。
+正本：白紙市各級學校
+副本：本館各分館` },
+  { id: 'z-minutes', lang: 'zh', g: '白紙短文', t: '會議紀錄範例', a: '白紙原創（人名是虛構的）', s:
+`白紙讀書會第十二次會議紀錄
+時間：星期六上午十點
+地點：社區活動中心二樓會議室
+主席：王小明　紀錄：陳美玲
+出席人員：林志強、黃雅婷、張家豪、李佳穎
+討論事項：
+一、下個月的共讀書目。
+決議：由成員從兩本書中投票選出，得票多的為下個月共讀書目，由林志強負責整理投票結果。
+二、讀書會場地費用分攤方式。
+決議：每次活動的場地費由出席成員平均分攤，由黃雅婷負責收款並記帳。
+臨時動議：無。
+散會：上午十一點半。` },
+  // ---------- 中文・古文 ----------
+  { id: 'c-lushi', lang: 'zh', g: '古文', t: '陋室銘', a: '唐・劉禹錫', s:
+`山不在高，有仙則名。水不在深，有龍則靈。斯是陋室，惟吾德馨。苔痕上階綠，草色入簾青。談笑有鴻儒，往來無白丁。可以調素琴，閱金經。無絲竹之亂耳，無案牘之勞形。南陽諸葛廬，西蜀子雲亭。孔子云：何陋之有？` },
+  { id: 'c-lian', lang: 'zh', g: '古文', t: '愛蓮說', a: '北宋・周敦頤', s:
+`水陸草木之花，可愛者甚蕃。晉陶淵明獨愛菊。自李唐來，世人盛愛牡丹。予獨愛蓮之出淤泥而不染，濯清漣而不妖，中通外直，不蔓不枝，香遠益清，亭亭淨植，可遠觀而不可褻玩焉。
+予謂菊，花之隱逸者也；牡丹，花之富貴者也；蓮，花之君子者也。噫！菊之愛，陶後鮮有聞。蓮之愛，同予者何人？牡丹之愛，宜乎眾矣。` },
+  { id: 'c-datong', lang: 'zh', g: '古文', t: '禮運大同', a: '禮記・禮運', s:
+`大道之行也，天下為公，選賢與能，講信修睦。故人不獨親其親，不獨子其子，使老有所終，壯有所用，幼有所長，矜寡孤獨廢疾者，皆有所養。男有分，女有歸。貨惡其棄於地也，不必藏於己；力惡其不出於身也，不必為己。是故謀閉而不興，盜竊亂賊而不作，故外戶而不閉，是謂大同。` },
+  { id: 'c-taohua', lang: 'zh', g: '古文', t: '桃花源記', a: '東晉・陶淵明', s:
+`晉太元中，武陵人捕魚為業。緣溪行，忘路之遠近。忽逢桃花林，夾岸數百步，中無雜樹，芳草鮮美，落英繽紛。漁人甚異之。復前行，欲窮其林。
+林盡水源，便得一山，山有小口，彷彿若有光。便捨船，從口入。初極狹，纔通人。復行數十步，豁然開朗。土地平曠，屋舍儼然。有良田、美池、桑竹之屬。阡陌交通，雞犬相聞。其中往來種作，男女衣著，悉如外人。黃髮垂髫，並怡然自樂。
+見漁人，乃大驚，問所從來，具答之。便要還家，為設酒殺雞作食。村中聞有此人，咸來問訊。自云先世避秦時亂，率妻子邑人來此絕境，不復出焉，遂與外人間隔。問今是何世，乃不知有漢，無論魏晉。此人一一為具言所聞，皆歎惋。餘人各復延至其家，皆出酒食。停數日，辭去。此中人語云：「不足為外人道也。」
+既出，得其船，便扶向路，處處誌之。及郡下，詣太守，說如此。太守即遣人隨其往，尋向所誌，遂迷，不復得路。南陽劉子驥，高尚士也。聞之，欣然規往。未果，尋病終。後遂無問津者。` },
+  { id: 'c-shishuo', lang: 'zh', g: '古文', t: '師說', a: '唐・韓愈', s:
+`古之學者必有師。師者，所以傳道受業解惑也。人非生而知之者，孰能無惑？惑而不從師，其為惑也終不解矣。
+生乎吾前，其聞道也固先乎吾，吾從而師之；生乎吾後，其聞道也亦先乎吾，吾從而師之。吾師道也，夫庸知其年之先後生於吾乎？是故無貴、無賤、無長、無少，道之所存，師之所存也。
+嗟乎！師道之不傳也久矣！欲人之無惑也難矣！古之聖人，其出人也遠矣，猶且從師而問焉；今之眾人，其下聖人也亦遠矣，而恥學於師。是故聖益聖，愚益愚，聖人之所以為聖，愚人之所以為愚，其皆出於此乎！
+愛其子，擇師而教之，於其身也則恥師焉，惑矣！彼童子之師，授之書而習其句讀者，非吾所謂傳其道、解其惑者也。句讀之不知，惑之不解，或師焉，或不焉，小學而大遺，吾未見其明也。
+巫、醫、樂師、百工之人，不恥相師；士大夫之族，曰師、曰弟子云者，則群聚而笑之。問之，則曰：「彼與彼年相若也，道相似也。位卑則足羞，官盛則近諛。」嗚呼！師道之不復可知矣。巫、醫、樂師、百工之人，君子不齒，今其智乃反不能及，其可怪也歟！
+聖人無常師：孔子師郯子、萇弘、師襄、老聃。郯子之徒，其賢不及孔子。孔子曰：「三人行，則必有我師。」是故弟子不必不如師，師不必賢於弟子，聞道有先後，術業有專攻，如是而已。
+李氏子蟠，年十七，好古文，六藝經傳，皆通習之，不拘於時，學於余。余嘉其能行古道，作《師說》以貽之。` },
+  { id: 'c-yueyang', lang: 'zh', g: '古文', t: '岳陽樓記', a: '北宋・范仲淹', s:
+`慶曆四年春，滕子京謫守巴陵郡。越明年，政通人和，百廢具興，乃重修岳陽樓，增其舊制，刻唐賢今人詩賦於其上；屬予作文以記之。
+予觀夫巴陵勝狀，在洞庭一湖。銜遠山，吞長江，浩浩湯湯，橫無際涯；朝暉夕陰，氣象萬千；此則岳陽樓之大觀也，前人之述備矣。然則北通巫峽，南極瀟湘，遷客騷人，多會於此，覽物之情，得無異乎？
+若夫霪雨霏霏，連月不開；陰風怒號，濁浪排空；日星隱曜，山嶽潛形；商旅不行，檣傾楫摧；薄暮冥冥，虎嘯猿啼。登斯樓也，則有去國懷鄉，憂讒畏譏，滿目蕭然，感極而悲者矣。
+至若春和景明，波瀾不驚，上下天光，一碧萬頃；沙鷗翔集，錦鱗游泳，岸芷汀蘭，郁郁青青。而或長煙一空，皓月千里，浮光躍金，靜影沉璧，漁歌互答，此樂何極。登斯樓也，則有心曠神怡，寵辱偕忘，把酒臨風，其喜洋洋者矣。
+嗟夫！予嘗求古仁人之心，或異二者之為，何哉？不以物喜，不以己悲。居廟堂之高，則憂其民；處江湖之遠，則憂其君。是進亦憂，退亦憂；然則何時而樂耶？其必曰「先天下之憂而憂，後天下之樂而樂」歟！噫！微斯人，吾誰與歸？
+時六年九月十五日。` },
+  { id: 'c-chushi', lang: 'zh', g: '古文', t: '出師表', a: '三國・諸葛亮', s:
+`臣亮言：先帝創業未半而中道崩殂，今天下三分，益州疲敝，此誠危急存亡之秋也。然侍衛之臣不懈於內，忠志之士忘身於外者，蓋追先帝之殊遇，欲報之於陛下也。
+誠宜開張聖聽，以光先帝遺德，恢弘志士之氣，不宜妄自菲薄，引喻失義，以塞忠諫之路也。
+宮中府中，俱為一體，陟罰臧否，不宜異同。若有作姦犯科及為忠善者，宜付有司論其刑賞，以昭陛下平明之治，不宜偏私，使內外異法也。
+侍中、侍郎郭攸之、費禕、董允等，此皆良實，志慮忠純，是以先帝簡拔以遺陛下。愚以為宮中之事，事無大小，悉以咨之，然後施行，必能裨補闕漏，有所廣益。
+將軍向寵，性行淑均，曉暢軍事，試用於昔日，先帝稱之曰能，是以眾議舉寵為督。愚以為營中之事，悉以咨之，必能使行陣和穆，優劣得所。
+親賢臣，遠小人，此先漢所以興隆也；親小人，遠賢臣，此後漢所以傾頹也。先帝在時，每與臣論此事，未嘗不歎息痛恨於桓、靈也。侍中、尚書、長史、參軍，此悉貞亮死節之臣也，願陛下親之信之，則漢室之隆，可計日而待也。
+臣本布衣，躬耕於南陽，苟全性命於亂世，不求聞達於諸侯。先帝不以臣卑鄙，猥自枉屈，三顧臣於草廬之中，諮臣以當世之事，由是感激，遂許先帝以驅馳。後值傾覆，受任於敗軍之際，奉命於危難之間，爾來二十有一年矣。先帝知臣謹慎，故臨崩寄臣以大事也。受命以來，夙夜憂歎，恐託付不效，以傷先帝之明，故五月渡瀘，深入不毛。今南方已定，兵甲已足，當獎率三軍，北定中原，庶竭駑鈍，攘除姦凶，興復漢室，還於舊都。此臣所以報先帝而忠陛下之職分也。至於斟酌損益，進盡忠言，則攸之、禕、允之任也。
+願陛下託臣以討賊興復之效，不效，則治臣之罪，以告先帝之靈；若無興德之言，則責攸之、禕、允等之慢，以彰其咎。陛下亦宜自課，以諮諏善道，察納雅言。深追先帝遺詔，臣不勝受恩感激。
+今當遠離，臨表涕泣，不知所云。` },
+  // ---------- 中文・法條 ----------
+  { id: 'l-xian1', lang: 'zh', g: '法條', t: '憲法：前言、總綱', a: '中華民國憲法', s:
+`中華民國國民大會受全體國民之付託，依據孫中山先生創立中華民國之遺教，為鞏固國權，保障民權，奠定社會安寧，增進人民福利，制定本憲法，頒行全國，永矢咸遵。
+第一條　中華民國基於三民主義，為民有民治民享之民主共和國。
+第二條　中華民國之主權屬於國民全體。
+第三條　具有中華民國國籍者為中華民國國民。
+第四條　中華民國領土依其固有之疆域，非經國民大會之決議，不得變更之。
+第五條　中華民國各民族一律平等。
+第六條　中華民國國旗定為紅地，左上角青天白日。` },
+  { id: 'l-xian2', lang: 'zh', g: '法條', t: '憲法：人民之權利（節選）', a: '中華民國憲法第 7、9～14 條', s:
+`第七條　中華民國人民，無分男女、宗教、種族、階級、黨派，在法律上一律平等。
+第九條　人民除現役軍人外，不受軍事審判。
+第十條　人民有居住及遷徙之自由。
+第十一條　人民有言論、講學、著作及出版之自由。
+第十二條　人民有秘密通訊之自由。
+第十三條　人民有信仰宗教之自由。
+第十四條　人民有集會及結社之自由。` },
+  { id: 'l-min', lang: 'zh', g: '法條', t: '民法總則（節選）', a: '民法第 1、2、11～13 條', s:
+`第一條　民事，法律所未規定者，依習慣；無習慣者，依法理。
+第二條　民事所適用之習慣，以不背於公共秩序或善良風俗者為限。
+第十一條　二人以上同時遇難，不能證明其死亡之先後時，推定其為同時死亡。
+第十二條　滿十八歲為成年。
+第十三條　未滿七歲之未成年人，無行為能力。
+滿七歲以上之未成年人，有限制行為能力。` },
+  // ---------- English ----------
+  { id: 'e-pangram', lang: 'en', g: 'Warm-up', t: 'Pangrams', a: 'Every letter, A to Z', s:
+`The quick brown fox jumps over the lazy dog.
+Sphinx of black quartz, judge my vow.
+How vexingly quick daft zebras jump!
+The five boxing wizards jump quickly.` },
+  { id: 'e-practice', lang: 'en', g: 'Warm-up', t: 'Practice Makes Progress', a: 'Baizhi original', s:
+`Typing is a skill, not a talent. Nobody is born knowing where the letters are. We learn them one key at a time, the same way we learn to ride a bike or play a song.
+Keep your eyes on the screen and let your fingers find the keys. When you make a mistake, slow down a little. Speed comes from accuracy, not the other way around.
+Ten minutes a day is enough. Small steps, taken every day, will carry you further than one big push on the weekend.` },
+  { id: 'e-email', lang: 'en', g: 'Warm-up', t: 'A Short Email', a: 'Baizhi original', s:
+`Hi Amy,
+Thank you for sending the report so quickly. I have read it, and the numbers look good to me. Could you add a short summary at the top before we share it with the team on Friday?
+Also, the meeting room on the third floor is booked for Thursday afternoon, so let's meet in the small room next to the kitchen instead.
+Thanks again,
+Ben` },
+  { id: 'e-ants', lang: 'en', g: "Aesop's Fables", t: 'The Ants and the Grasshopper', a: 'Aesop, tr. G. F. Townsend (1867)', s:
+`The Ants were spending a fine winter's day drying grain collected in the summertime. A Grasshopper, perishing with famine, passed by and earnestly begged for a little food. The Ants inquired of him, "Why did you not treasure up food during the summer?" He replied, "I had not leisure enough. I passed the days in singing." They then said in derision: "If you were foolish enough to sing all the summer, you must dance supperless to bed in the winter."` },
+  { id: 'e-grapes', lang: 'en', g: "Aesop's Fables", t: 'The Fox and the Grapes', a: 'Aesop, tr. G. F. Townsend (1867)', s:
+`A famished Fox saw some clusters of ripe black grapes hanging from a trellised vine. She resorted to all her tricks to get at them, but wearied herself in vain, for she could not reach them. At last she turned away, hiding her disappointment and saying: "The Grapes are sour, and not ripe as I thought."` },
+  { id: 'e-wolf', lang: 'en', g: "Aesop's Fables", t: "The Shepherd's Boy and the Wolf", a: 'Aesop, tr. G. F. Townsend (1867)', s:
+`A Shepherd-boy, who watched a flock of sheep near a village, brought out the villagers three or four times by crying out, "Wolf! Wolf!" and when his neighbors came to help him, laughed at them for their pains. The Wolf, however, did truly come at last. The Shepherd-boy, now really alarmed, shouted in an agony of terror: "Pray, do come and help me; the Wolf is killing the sheep;" but no one paid any heed to his cries, nor rendered any assistance. The Wolf, having no cause of fear, at his leisure lacerated or destroyed the whole flock.
+There is no believing a liar, even when he speaks the truth.` },
+  { id: 'e-gettysburg', lang: 'en', g: 'Speech', t: 'The Gettysburg Address', a: 'Abraham Lincoln (1863)', s:
+`Four score and seven years ago our fathers brought forth, on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.
+Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure. We are met on a great battle-field of that war. We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live. It is altogether fitting and proper that we should do this.
+But, in a larger sense, we can not dedicate - we can not consecrate - we can not hallow - this ground. The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract. The world will little note, nor long remember what we say here, but it can never forget what they did here.
+It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced. It is rather for us to be here dedicated to the great task remaining before us - that from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion - that we here highly resolve that these dead shall not have died in vain - that this nation, under God, shall have a new birth of freedom - and that government of the people, by the people, for the people, shall not perish from the earth.` }
+];
+
+/* ================= 文章練習 ================= */
+S.art ||= {}; S.art.rec ||= {}; S.art.own ||= []; S.art.opt ||= { time: 0, np: false, live: true };
+const ART_PUNCT = /[\p{P}\p{S}]/u;
+// 比對時把全形、半形標點和彎引號看成同一個（輸入法設定不同，打出來的標點可能不一樣）
+const ART_FOLD = { '，': ',', '；': ';', '：': ':', '？': '?', '！': '!', '（': '(', '）': ')', '“': '"', '”': '"', '‘': "'", '’': "'", '—': '-', '–': '-', '－': '-', '　': ' ' };
+const artFold = c => ART_FOLD[c] || c;
+let AR = null;   // 目前這一回：{ it, lang, toks, tgt, t0, done, timer, comp }
+function artLeave() { if (AR?.timer) clearInterval(AR.timer); AR = null; }
+const artAll = () => [...ART, ...S.art.own];
+const artGet = id => artAll().find(a => a.id === id);
+const artLen = a => artBuild(a, false).tgt.length;
+/** 把文章拆成一格一格：k 是第幾個要打的字（-1 = 不用打，只顯示） */
+function artBuild(it, np) {
+  const toks = []; let tgt = '';
+  if (it.lang === 'en') {
+    const s = it.s.trim().replace(/[ \t]+/g, ' ').replace(/ *\n+ */g, '\n');
+    for (const ch of s) {
+      if (ch === '\n') { toks.push({ c: ' ', k: tgt.length }); tgt += ' '; toks.push({ br: 1 }); }
+      else { toks.push({ c: ch, k: tgt.length }); tgt += ch; }
+    }
+  } else {
+    for (const ch of it.s.trim()) {
+      if (ch === '\n') toks.push({ br: 1 });
+      else if (/\s/.test(ch)) toks.push({ c: ' ', k: -1, sp: 1 });
+      else if (np && ART_PUNCT.test(ch)) toks.push({ c: ch, k: -1, dim: 1 });
+      else { toks.push({ c: ch, k: tgt.length }); tgt += ch; }
+    }
+  }
+  return { toks, tgt: [...tgt] };
+}
+function artTyped(v) {
+  if (AR.lang === 'en') return [...v.replace(/\s+/g, ' ').replace(/^ /, '')];
+  let s = v.replace(/\s/g, ''); if (AR.np) s = [...s].filter(c => !ART_PUNCT.test(c)).join('');
+  return [...s];
+}
+/** 逐字對齊（可漏字、多字）：回傳每個目標字的狀態和錯誤數 */
+function artAlign(A, B) {
+  const n = A.length, m = B.length, eq = (a, b) => artFold(a) === artFold(b);
+  const dp = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1));
+  for (let i = 0; i <= n; i++) dp[i][0] = i; for (let j = 0; j <= m; j++) dp[0][j] = j;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (eq(A[i - 1], B[j - 1]) ? 0 : 1));
+  const st = new Array(n), got = new Array(n); let i = n, j = m, extra = 0;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && dp[i][j] === dp[i - 1][j - 1] + (eq(A[i - 1], B[j - 1]) ? 0 : 1)) { st[i - 1] = eq(A[i - 1], B[j - 1]) ? 'ok' : 'bad'; got[i - 1] = B[j - 1]; i--; j--; }
+    else if (i > 0 && dp[i][j] === dp[i - 1][j] + 1) { st[i - 1] = 'miss'; i--; }
+    else { extra++; j--; }
+  }
+  return { st, got, err: dp[n][m], extra };
+}
+function art() {
+  const tab = S.art.tab || 'zh';
+  const o = S.art.opt;
+  $('#view').innerHTML = `<h1>文章練習</h1>
+    <p class="muted">挑一篇文章從頭打到尾，看看自己的速度和正確率。中文用<b>你自己的輸入法</b>（注音、倉頡、嘸蝦米都可以），英文請切到英文輸入。</p>
+    <div class="row art-tabs" role="tablist">
+      <button class="btn${tab === 'zh' ? ' primary' : ''}" data-tab="zh">中文文章</button>
+      <button class="btn${tab === 'en' ? ' primary' : ''}" data-tab="en">English</button>
+      <button class="btn${tab === 'own' ? ' primary' : ''}" data-tab="own">貼上自己的文章</button>
+    </div>
+    <div id="artList"></div>
+    <div id="artRun"></div>${foot()}`;
+  $$('[data-tab]').forEach(b => b.onclick = () => { S.art.tab = b.dataset.tab; save(); art(); });
+  artList();
+  const cur = artGet(S.art.cur);
+  const pick = cur && (tab === 'own' ? cur.own : cur.lang === tab && !cur.own) ? cur : tab === 'own' ? S.art.own[0] : ART.find(a => a.lang === tab);
+  if (pick) artStart(pick); else $('#artRun').innerHTML = '';
+}
+function artList() {
+  const tab = S.art.tab || 'zh', box = $('#artList');
+  const card = a => { const r = S.art.rec[a.id], len = artLen(a), u = a.lang === 'en' ? 'WPM' : '字/分';
+    return `<button type="button" class="ls${a.id === AR?.it.id ? ' cur' : ''}" data-art="${esc(a.id)}"><b>${esc(a.t)}</b><span>${esc(a.a || '')}${a.a ? '・' : ''}${len} ${a.lang === 'en' ? '字元' : '字'}</span>${r ? `<span>最佳 ${r.best} ${u}・正確率 ${r.acc}%</span>` : ''}</button>`; };
+  if (tab === 'own') {
+    box.innerHTML = `<div class="card"><h2>貼上自己的文章</h2>
+      <p class="small muted" style="margin-top:0">把想練的文字貼進來（講義、公文、自己寫的筆記都可以，最多 3000 字）。文章只存在這台裝置的瀏覽器裡，不會上傳。</p>
+      <input id="ownT" class="art-in" placeholder="標題（可以不填）" maxlength="40">
+      <textarea id="ownS" class="ime art-own" placeholder="在這裡貼上文章"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn primary" id="ownGo">開始練這篇</button><span class="small muted" id="ownMsg"></span></div></div>
+      ${S.art.own.length ? `<div class="lessons">${S.art.own.map(a => `<div class="art-ownrow">${card(a)}<button type="button" class="btn small" data-del="${esc(a.id)}" aria-label="刪除「${esc(a.t)}」">刪除</button></div>`).join('')}</div>` : ''}`;
+    $('#ownGo').onclick = () => {
+      const s = $('#ownS').value.replace(/\r/g, '').trim();
+      if (!s) { $('#ownMsg').textContent = '先貼上一段文字。'; return; }
+      if (s.length > 3000) { $('#ownMsg').textContent = `太長了（${s.length} 字），請分成幾段，每段 3000 字以內。`; return; }
+      const zh = /[\u3400-\u9fff\u3100-\u312f]/.test(s);
+      const a = { id: 'own-' + Date.now().toString(36), own: 1, lang: zh ? 'zh' : 'en', t: $('#ownT').value.trim() || s.replace(/\s+/g, ' ').slice(0, 12) + (s.length > 12 ? '…' : ''), a: '自己的文章', s };
+      S.art.own.unshift(a); S.art.own = S.art.own.slice(0, 10); S.art.cur = a.id; save(); art();
+    };
+    $$('[data-del]', box).forEach(b => b.onclick = () => {
+      if (!confirm('刪除這篇文章和它的紀錄？')) return;
+      const id = b.dataset.del; S.art.own = S.art.own.filter(a => a.id !== id); delete S.art.rec[id];
+      if (S.art.cur === id) S.art.cur = null; save(); art();
+    });
+  } else {
+    const list = ART.filter(a => a.lang === tab), groups = [...new Set(list.map(a => a.g))];
+    box.innerHTML = groups.map(g => `<h2 class="art-g">${esc(g)}</h2><div class="lessons">${list.filter(a => a.g === g).map(card).join('')}</div>`).join('');
+  }
+  $$('[data-art]', box).forEach(b => b.onclick = () => { const a = artGet(b.dataset.art); S.art.cur = a.id; save(); artStart(a); $('#artRun').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+}
+function artStart(it) {
+  artLeave();
+  const o = S.art.opt, en = it.lang === 'en', np = !en && o.np;
+  const { toks, tgt } = artBuild(it, np);
+  AR = { it, lang: it.lang, np, toks, tgt, t0: 0, done: false, timer: 0, comp: false, limit: (+o.time || 0) * 60 };
+  $$('#artList .ls').forEach(b => b.classList.toggle('cur', b.dataset.art === it.id));
+  $('#artRun').innerHTML = `<div class="card art-run">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(it.t)} <span class="small muted" style="font-weight:400">${esc(it.a || '')}</span></h2></div>
+    <div class="row art-opts">
+      <label class="small">時間 <select id="artTime">${[[0, '不限時'], [1, '1 分鐘'], [3, '3 分鐘'], [5, '5 分鐘'], [10, '10 分鐘']].map(([v, t]) => `<option value="${v}"${+o.time === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
+      ${en ? '' : `<label class="small"><input type="checkbox" id="artNp"${o.np ? ' checked' : ''}> 標點不用打</label>`}
+      <label class="small"><input type="checkbox" id="artLive"${o.live ? ' checked' : ''}> 邊打邊標出錯字</label>
+    </div>
+    <div class="zpair"><div class="zt ctext art-t${en ? ' en' : ''}" id="artT" aria-label="要打的文章"></div>
+    <textarea class="ime" id="artIn" placeholder="${en ? 'Type here (English input)' : '把上面的文章打在這裡（請切換成中文輸入法）'}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></div>
+    <div class="zhint" id="artHint" hidden></div>
+    <div class="row" style="margin-top:8px"><span class="stat" id="artStat"></span><span style="flex:1"></span><button class="btn primary" id="artSub">交卷</button><button class="btn" id="artRe">重來</button></div>
+    <div id="artRes"></div></div>`;
+  $('#artTime').onchange = e => { o.time = +e.target.value; save(); artStart(it); };
+  $('#artNp') && ($('#artNp').onchange = e => { o.np = e.target.checked; save(); artStart(it); });
+  $('#artLive').onchange = e => { o.live = e.target.checked; save(); artDraw(); };
+  $('#artRe').onclick = () => artStart(it);
+  const inp = $('#artIn');
+  inp.addEventListener('compositionstart', () => { AR.comp = true; });
+  inp.addEventListener('compositionend', () => { AR.comp = false; artInput(); });
+  inp.oninput = () => { if (!AR.comp) artInput(); };
+  inp.onpaste = e => { e.preventDefault(); artHint('這裡不能貼上，要自己打喔。'); };
+  inp.onkeydown = e => {
+    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || AR.done) return;
+    e.preventDefault();
+    if (artTyped(inp.value).length >= AR.tgt.length) return artFinish();
+    if (AR.lang === 'en' && !/\s$/.test(inp.value)) { inp.setRangeText(' ', inp.selectionStart, inp.selectionEnd, 'end'); artInput(); }
+  };
+  $('#artSub').onclick = () => { if (artTyped(inp.value).length) artFinish(); else inp.focus(); };
+  artDraw(); artStat();
+  inp.focus({ preventScroll: true });
+}
+function artHint(t) { const h = $('#artHint'); if (!h) return; h.hidden = !t; h.textContent = t || ''; }
+function artInput() {
+  if (!AR || AR.done) return;
+  const typed = artTyped($('#artIn').value);
+  if (!AR.t0 && typed.length) {
+    AR.t0 = Date.now();
+    AR.timer = setInterval(() => { if (!AR || AR.done) return; artStat(); if (AR.limit && (Date.now() - AR.t0) / 1000 >= AR.limit) artFinish(true); }, 250);
+  }
+  artDraw(typed); artStat(typed);
+  const left = AR.tgt.length - typed.length;
+  artHint(left <= 0 ? '打完了！看一眼紅字，確定沒問題就按 Enter 或「交卷」。' : '');
+}
+function artDraw(typed) {
+  if (!AR) return; typed ||= artTyped($('#artIn').value);
+  const live = S.art.opt.live && !AR.done, cur = typed.length;
+  $('#artT').innerHTML = AR.toks.map(t => {
+    if (t.br) return '<br>';
+    if (t.k < 0) return `<span class="${t.sp ? 'sp' : 'dim'}">${esc(t.c)}</span>`;
+    let cls = t.k === cur ? 'cur' : '';
+    if (t.k < cur) cls = live ? (artFold(typed[t.k]) === artFold(t.c) ? 'ok' : 'bad') : 'dn';
+    return cls ? `<span class="${cls}">${esc(t.c)}</span>` : esc(t.c);
+  }).join('');
+  const box = $('#artT'), c = $('.cur', box);
+  if (c) { const top = c.offsetTop - box.offsetTop; if (top < box.scrollTop + 10 || top > box.scrollTop + box.clientHeight * .6) box.scrollTop = Math.max(0, top - box.clientHeight / 3); }
+}
+const artClock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+function artStat(typed) {
+  if (!AR) return; typed ||= artTyped($('#artIn').value);
+  const sec = AR.t0 ? (Date.now() - AR.t0) / 1000 : 0, en = AR.lang === 'en';
+  const n = typed.length, spd = sec > 3 ? Math.round(en ? n / 5 / (sec / 60) : n / (sec / 60)) : 0;
+  $('#artStat').innerHTML = `已打 <b>${n}</b>/${AR.tgt.length} ${en ? '字元' : '字'}${spd ? `<span>速度 <b>${spd}</b> ${en ? 'WPM' : '字/分'}</span>` : ''}${AR.limit ? `<span>剩 <b>${artClock(Math.max(0, AR.limit - sec))}</b></span>` : sec ? `<span>用時 <b>${artClock(sec)}</b></span>` : ''}`;
+}
+function artFinish(timeUp) {
+  if (!AR || AR.done) return; AR.done = true; clearInterval(AR.timer);
+  const inp = $('#artIn'), typed = artTyped(inp.value), en = AR.lang === 'en';
+  inp.disabled = true; artHint('');
+  const sec = Math.max(1, Math.min(AR.limit || Infinity, (Date.now() - (AR.t0 || Date.now())) / 1000));
+  // 沒打完：只和打到的那一段比
+  const full = typed.length >= AR.tgt.length, cmp = full ? AR.tgt : AR.tgt.slice(0, typed.length);
+  const d = artAlign(cmp, typed);
+  const right = d.st.filter(s => s === 'ok').length, wrong = cmp.length - right + d.extra;
+  const acc = Math.round(right / Math.max(1, typed.length, cmp.length) * 1000) / 10;
+  const spd = Math.round(en ? right / 5 / (sec / 60) : right / (sec / 60));
+  const rec = S.art.rec[AR.it.id], isNew = !rec || spd > rec.best;
+  if (isNew) S.art.rec[AR.it.id] = { best: spd, acc }; save();
+  $('#artT').innerHTML = AR.toks.map(t => {
+    if (t.br) return '<br>';
+    if (t.k < 0) return `<span class="${t.sp ? 'sp' : 'dim'}">${esc(t.c)}</span>`;
+    const s = t.k < cmp.length ? d.st[t.k] : '';
+    if (!s) return `<span class="todo">${esc(t.c)}</span>`;
+    return `<span class="${s}"${s === 'bad' ? ` title="你打成「${esc(d.got[t.k])}」"` : s === 'miss' ? ' title="漏打"' : ''}>${esc(t.c)}</span>`;
+  }).join('');
+  $('#artT').scrollTop = 0;
+  const u = en ? 'WPM' : '字/分';
+  const tip = acc < 95 ? '正確率還沒到 95%：先放慢一點，把字打對，速度會自己跟上來。' : spd < (en ? 35 : 40) ? '正確率很穩，可以試著加快節奏，或改用限時模式挑戰。' : '又快又準！可以換一篇長一點的文章，或用 5 分鐘限時測驗看看。';
+  $('#artRes').innerHTML = `<div class="result${acc < 95 ? ' meh' : ''}"><div class="big">${spd} ${u}・正確率 ${acc}%</div>
+    <p class="small" style="margin:4px 0 6px">${timeUp ? '時間到。' : ''}打了 ${typed.length} ${en ? '字元' : '字'}${full ? '（整篇打完）' : `，全文 ${AR.tgt.length} ${en ? '字元' : '字'}`}，錯 ${wrong} 個，用時 ${artClock(sec)}。${isNew && rec ? '　🎉 這篇的新紀錄！' : ''}</p>
+    <p class="small" style="margin:0 0 10px">${d.st.some(s => s !== 'ok') || d.extra ? '紅底是打錯的字（滑鼠移上去看你打成什麼），波浪底線是漏打的字。' : ''}${tip}</p>
+    <div class="row"><button class="btn primary" id="artAgain">再打一次</button>${artNext() ? `<button class="btn" id="artNext">下一篇：${esc(artNext().t)}</button>` : ''}</div></div>`;
+  $('#artAgain').onclick = () => artStart(AR.it);
+  $('#artNext') && ($('#artNext').onclick = () => { const a = artNext(); S.art.cur = a.id; save(); artStart(a); });
+  artList();
+}
+function artNext() {
+  if (!AR) return null;
+  const list = AR.it.own ? S.art.own : ART.filter(a => a.lang === AR.lang), i = list.findIndex(a => a.id === AR.it.id);
+  return list[i + 1] || null;
+}
+
 /* ================= 頁面 ================= */
-const PAGES = { home, en: () => lessonPage('en'), num: () => lessonPage('num'), pad: () => lessonPage('pad'), zy: () => lessonPage('zy'), zh, help, cj: cjPage, tz: tzPage, br: () => braillePage(false), brv: () => braillePage(true) };
+const PAGES = { home, en: () => lessonPage('en'), num: () => lessonPage('num'), pad: () => lessonPage('pad'), zy: () => lessonPage('zy'), zh, art, help, cj: cjPage, tz: tzPage, br: () => braillePage(false), brv: () => braillePage(true) };
 function route() {
-  D = null; brLeave(); cjLeave(); tzLeave();
+  D = null; brLeave(); cjLeave(); tzLeave(); artLeave();
   const p = location.hash.replace('#', '') || 'home';
   $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.p === p));
   (PAGES[p] || home)(); window.scrollTo(0, 0);
@@ -1700,6 +2063,7 @@ function home() {
       <a class="step" href="#pad"><span class="n">第三步</span><b>數字鍵盤</b>右邊的九宮格，記帳、報表必備。<div class="p">已過關 ${doneCount(L_PAD)}/${L_PAD.length} 課</div></a>
       <a class="step" href="#zy"><span class="n">第四步</span><b>注音鍵位</b>37 個注音符號和聲調在哪個鍵。<div class="p">已過關 ${doneCount(L_ZY)}/${L_ZY.length} 課</div></a>
       <a class="step" href="#zh"><span class="n">第五步</span><b>中打</b>用你自己的注音輸入法，分「ㄅ半（自己選字）」和「新注音（自動選字）」兩種練法。<div class="p">${S.zh ? `最佳 ${S.zh.best} 字/分` : '還沒練過'}</div></a>
+      <a class="step" href="#art"><span class="n">第六步</span><b>文章練習</b>古文、法條、公文、英文短文，整篇打完看速度和正確率，也可以貼上自己的文章。<div class="p">${Object.keys(S.art.rec).length ? `已練 ${Object.keys(S.art.rec).length} 篇` : '還沒練過'}</div></a>
       <a class="step" href="#cj"><span class="n">另外</span><b>倉頡</b>不用會念，看字形打字：24 個字根、鍵位，再一步一步練拆字。<div class="p">已過關 ${L_CJ.filter(l => S.cj.l[l.id]?.stars >= 2).length}/${L_CJ.length} 課</div></a>
       <a class="step" href="#tz"><span class="n">另外</span><b>同按注音</b>一個字的注音一起按，附鍵盤體檢。<div class="p">已過關 ${L_TZ.filter(l => S.tz.l[l.id]?.stars >= 2).length}/${L_TZ.length} 課</div></a>
       <a class="step" href="#br"><span class="n">另外</span><b>點字</b>S D F J K L 六鍵當點字機，學國語點字；視障朋友可以開語音模式。<div class="p">已過關 ${L_BR.filter(l => S.br.l[l.id]?.stars >= 2).length}/${L_BR.length} 課</div></a>
@@ -1877,7 +2241,7 @@ function help() {
       <li>或安裝免費的 PIME 輸入法，裝的時候勾選「注音」。</li></ul></div>
     <div class="card"><h2>Mac</h2><p class="small">Mac 內建「注音」是自動選字。想用ㄅ半，可以安裝免費的<a href="https://github.com/openvanilla/McBopomofo/releases/latest" target="_blank" rel="noopener">小麥注音</a>（點進去是官方下載頁，下載名稱有 Installer 的 zip 檔；需要 macOS 13 以上），它同時有「小麥注音（自動選字）」和「傳統注音（ㄅ半）」兩種。</p></div>
     <div class="card"><h2>倉頡</h2><p class="small">Windows 和 Mac 都有內建倉頡輸入法，到系統的輸入法設定加入「倉頡」就能用。<a href="#cj">倉頡練習</a>是在英文輸入下模擬倉頡，練好字根和拆字，再切到電腦的倉頡輸入法打字。</p></div>
-    <div class="card"><h2>練習文章從哪裡來？</h2><p class="small" style="margin:0">指法練習和句子是白紙打字自己寫的；古文、唐詩的作者過世已久；法律條文依著作權法第 9 條不受著作權保護。沒有使用報章雜誌、網路文章或現代作品。<br>倉頡字碼取自 Unicode 聯盟的 Unihan 資料庫（Unicode License v3）；倉頡輸入法由朱邦復先生發明，他在 1982 年放棄專利。同按注音的讀音參考<a href="https://github.com/openvanilla/McBopomofo" target="_blank" rel="noopener">小麥注音</a>的詞庫（MIT 授權）。</p></div>${foot()}`;
+    <div class="card"><h2>練習文章從哪裡來？</h2><p class="small" style="margin:0">指法練習、句子和「白紙短文」是白紙打字自己寫的（公文、會議紀錄裡的機關和人名都是虛構的）；古文、唐詩的作者過世已久，字句依維基文庫；法律條文依著作權法第 9 條不受著作權保護，條文依全國法規資料庫；英文的伊索寓言（Townsend 1867 年英譯）和林肯蓋茲堡演說都屬公共領域。沒有使用報章雜誌、網路文章或現代作品。<br>倉頡字碼取自 Unicode 聯盟的 Unihan 資料庫（Unicode License v3）；倉頡輸入法由朱邦復先生發明，他在 1982 年放棄專利。同按注音的讀音參考<a href="https://github.com/openvanilla/McBopomofo" target="_blank" rel="noopener">小麥注音</a>的詞庫（MIT 授權）。</p></div>${foot()}`;
 }
 const foot = () => `<div class="foot">白紙打字是「白紙系列」的一員：<a href="https://keigo733-nn.github.io/">白紙書房・白紙六法・白紙手邊・白紙技檢 →</a><br>
   練習紀錄只存在這台裝置的瀏覽器裡，不會送到任何地方；網站只計算匿名的瀏覽人數。<br>
