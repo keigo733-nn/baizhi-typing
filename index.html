@@ -29,9 +29,9 @@
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:var(--blue)}
-.wrap{max-width:980px;margin:0 auto;padding:0 18px 60px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 60px}
 header.top{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.top .in{max-width:980px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+header.top .in{max-width:1320px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .brand{font:800 1.15rem var(--serif);text-decoration:none;color:var(--ink);margin-right:10px;display:inline-flex;align-items:center;gap:8px}
 .blogo{display:inline-flex;flex:none;margin-right:2px}.blogo svg{display:block;border-radius:7px}
 .brand small{font:500 .72rem var(--sans);color:var(--sub);margin-left:4px}
@@ -103,6 +103,7 @@ select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--l
 .note{background:var(--blue-soft);border-radius:12px;padding:10px 14px;font-size:.9rem}
 .warn{background:#FFF5E0;border:1px solid #F0D7A0;border-radius:12px;padding:10px 14px;font-size:.9rem}
 .foot{margin:30px 0 0;font-size:.8rem;color:var(--sub);line-height:1.8}
+.log-day h2{font-size:1rem;margin:0 0 6px}.log-day ul{margin:0;padding-left:1.3em;line-height:1.8}
 .hidden{display:none!important}
 @media(max-width:700px){.kb{--u:min(21px,calc((100vw - 112px) / 15));--g:2px}.k .zy{font-size:.72rem}.k{height:38px;font-size:.7rem}.k small{display:none}.target{font-size:1.3rem}.kb{padding:5px}.k.sp{font-size:.5rem}.k{border-radius:5px}}
 
@@ -218,7 +219,7 @@ details.card summary{cursor:pointer}
 :root[data-big]{font-size:125%}
 :root[data-big] body{font-size:1.1rem;line-height:1.75;background-image:none!important}
 :root[data-big] body::before{display:none!important}
-:root[data-big] .wrap,:root[data-big] header.top .in{max-width:1180px}
+:root[data-big] .wrap{max-width:1180px}:root[data-big] header.top .in{max-width:1320px}
 :root[data-big] .small,:root[data-big] .muted,:root[data-big] .stat,:root[data-big] .foot{font-size:1.05rem}
 :root[data-big] .ls span{font-size:.85rem}:root[data-big] .ls b{font-size:1.05rem}
 :root[data-big] .target{font-size:2.5rem;line-height:2.2}
@@ -319,6 +320,42 @@ textarea.art-own{min-height:160px}
 .art-ownrow{display:flex;flex-direction:column;gap:6px}
 .art-ownrow .btn{align-self:flex-start}
 nav a{white-space:nowrap;display:inline-block}
+/* 原文行和打字行用同一個字型、標點一律全形寬，上下才會一個字對一個字（Mac 的蘋方會把「」，擠成半格） */
+.art-src,.art-ri{font-family:var(--sans);font-weight:400;font-kerning:none;font-variant-ligatures:none;text-spacing-trim:space-all;font-feature-settings:"halt" 0,"palt" 0,"chws" 0,"kern" 0}
+.art-rows:not(.en) .art-src,.art-rows:not(.en) .art-ri{font-variant-east-asian:full-width}
+/* 英文逐行用等寬字（放在上面那條 sans 之後，才不會被蓋掉） */
+.art-rows.en .art-src,.art-rows.en .art-ri{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace}
+/* 技能檢定模式：上面整篇原文、每行固定字數；下面一個輸入框 */
+.ex-wrap{--exf:min(19px,max(10px,calc((100vw - 64px) / 33)));display:flex;gap:20px;align-items:flex-start;margin-top:4px}
+.ex-wrap.en{--exf:min(16px,max(10px,calc((100vw - 60px) / 40)))}
+.ex-main{flex:none;max-width:100%;overflow-x:auto}
+.ex-wrap .ex-src,.ex-wrap .ex-in{font:400 var(--exf)/1.9 var(--sans);font-kerning:none;font-variant-east-asian:full-width;font-feature-settings:"halt" 0,"palt" 0,"chws" 0;box-sizing:content-box;width:32em;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.ex-wrap.en .ex-src,.ex-wrap.en .ex-in{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;width:64ch}
+.ex-wrap .ex-src{width:calc(32em + 20px);scrollbar-gutter:stable;height:14.5lh;max-height:55vh;overflow-y:auto;white-space:nowrap;scroll-behavior:smooth}
+.ex-ln{display:flex;border-radius:4px}
+.ex-ln.on{background:color-mix(in oklab,var(--blue) 8%,transparent)}
+.ex-c{display:inline-block;width:1em;text-align:center;flex:none}
+.ex-wrap.en .ex-c{width:1ch}
+.ex-ind{display:inline-block;width:2em;flex:none}
+.ex-wrap.en .ex-ind{width:4ch}
+.ex-br{display:inline-block;width:.6em;flex:none}
+.ex-c.ok{color:var(--ink)}
+.ex-c.bad{background:#F6C9C4;color:#8A1C12;border-radius:3px}
+.ex-ind.bad,.ex-br.bad{outline:2px solid #C0392B;outline-offset:-2px;border-radius:3px}
+.ex-wrap .ex-in{display:block;margin-top:10px;height:9lh;width:calc(32em + 20px);scrollbar-gutter:stable;resize:vertical;tab-size:2em;-moz-tab-size:2em;white-space:pre-wrap;overflow-wrap:anywhere;outline:none}
+.ex-wrap.en .ex-in{tab-size:4ch;-moz-tab-size:4ch}.ex-wrap.en .ex-src,.ex-wrap.en .ex-in{width:calc(64ch + 20px)}
+.ex-in:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in oklab,var(--blue) 18%,transparent)}
+.ex-in::placeholder{color:var(--sub)}
+.ex-side{flex:1;min-width:200px;max-width:320px;position:sticky;top:10px}
+.ex-time{font-size:1.15rem;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--paper);font-variant-numeric:tabular-nums}
+.ex-cnt{margin:6px 0 8px;color:var(--sub)}
+.ex-btns{gap:6px;flex-wrap:wrap}
+.ex-help{margin-top:10px;line-height:1.7}
+.ex-help p{margin:4px 0}
+.ex-help kbd{font:.85em var(--mono,monospace);padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--card)}
+@media (max-width:980px){.ex-wrap{flex-direction:column-reverse}.ex-side{position:static;max-width:none;width:100%}}
+:root[data-big] .ex-wrap{--exf:min(26px,max(12px,calc((100vw - 60px) / 33)))}
+@media (max-width:520px){.ex-wrap{--exf:max(9px,calc((100vw - 84px) / 32))}.ex-wrap .ex-src,.ex-wrap .ex-in{padding:6px 5px;width:32em;scrollbar-gutter:auto}}
 </style>
 <script>window.goatcounter={path:"白紙打字"}</script>
 <script data-goatcounter="https://keigo733.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -1920,6 +1957,121 @@ const ART = [
 一人同時不得有兩住所。
 第二十一條　無行為能力人及限制行為能力人，以其法定代理人之住所為住所。` },
   // ---------- English ----------
+  { id: 'z-morning', lang: 'zh', g: '白紙原創', t: '一座城市的早晨', a: '白紙原創', s:
+`清晨五點半，城市還沒有完全醒來。街燈一盞一盞地亮著，路面因為昨夜的小雨而顯得有些濕潤。巷口的早餐店最早開門，老闆把鐵門拉起一半，裡面的燈光就從縫隙裡透了出來。他先把爐火點上，再把前一晚準備好的麵糊從冰箱裡拿出來。蛋餅、蘿蔔糕、鐵板麵，每一樣東西都有固定的位置，就像他二十多年來每天早上做的一樣。
+第一批客人通常是要上早班的人。穿著制服的保全、騎著機車送貨的司機，還有準備去市場批菜的阿姨。他們不需要看菜單，一走進來就喊出自己要的東西，老闆也不用寫單，手上的鍋鏟從來沒有停過。有時候客人只說一句「老樣子」，他就知道是一份蛋餅加一杯中杯冰奶茶，奶茶要少冰。
+天色慢慢亮起來的時候，公園裡也熱鬧了。幾位年長的鄰居在榕樹下打太極拳，動作緩慢而整齊。旁邊的步道上，有人快走，有人慢跑，也有人牽著狗散步。一位穿著運動服的先生每天都會繞公園跑五圈，跑完之後坐在固定的長椅上喝水，看著遠方的山。他說，這半個小時是他一天當中最安靜的時候，什麼事都不用想，只要專心呼吸就好。
+六點半以後，公車站開始排起隊伍。學生背著書包，一邊等車一邊低頭看手機上的單字卡；上班族手裡拿著咖啡，偶爾抬頭看看站牌上的到站時間。公車一到，大家很有秩序地上車，沒有人推擠。司機向每一位刷卡的乘客點頭，有時候還會提醒老人家坐穩了再開車。
+學校附近則是另一番景象。家長騎著機車，後座載著還有點想睡的孩子。校門口的導護志工穿著黃色背心，舉著旗子指揮交通。孩子們跳下車，跟爸爸媽媽揮手說再見，然後跑進校門。有的孩子會回頭再看一眼，有的已經和同學聊了起來。站在門口的老師叫得出每一個孩子的名字，看到誰沒有精神，就會多問一句：「昨天睡得好嗎？」
+七點多，市場裡的攤位幾乎都擺好了。賣菜的阿伯把青菜一把一把排整齊，灑上一點水，讓葉子看起來更新鮮。魚攤的老闆娘大聲招呼客人，告訴大家今天哪一種魚最肥美。水果攤上堆滿了當季的橘子和芭樂，空氣中混合著各種味道，熱鬧卻不讓人覺得雜亂。來買菜的多半是熟客，彼此打招呼、聊家常，有時候老闆還會多送一根蔥或幾顆辣椒。
+八點左右，捷運站湧入了大量的人潮。月台上的人們排成整齊的隊伍，列車進站時，車門一打開，下車的人先出來，上車的人再魚貫而入。車廂裡很安靜，有人閉著眼睛休息，有人戴著耳機聽音樂，也有人拿著一本書，趁著短短的車程多讀幾頁。每個人都要去不同的地方，卻在這個時刻共享著同一節車廂。
+到了九點，辦公大樓的燈幾乎全都亮了。電梯裡擠滿了剛到公司的人，大家互相說聲早安。有人一坐下就打開電腦回信，有人先去茶水間泡一杯茶，再慢慢進入工作的狀態。窗外的陽光照進來，整座城市已經完全清醒，開始了新的一天。
+這些畫面每天都在重複，看起來平凡，卻讓人感到安心。早餐店的鍋鏟聲、公園裡的腳步聲、公車進站的提示聲，還有市場裡的叫賣聲，組成了一座城市最真實的樣子。也許我們很少停下來注意它們，但正是這些日常，撐起了每一個人的生活。
+傍晚的時候，這些人又會沿著相反的方向回家。早餐店早已拉下鐵門，老闆在家裡準備明天要用的材料；公園裡換成了下課的孩子在溜滑梯；公車和捷運再次擠滿了人，只是大家臉上多了一點疲憊，也多了一點放鬆。等到夜深了，街燈再次一盞一盞地亮起來，城市慢慢安靜下來，準備迎接下一個同樣平凡、卻又不太一樣的早晨。` },
+  { id: 'z-study', lang: 'zh', g: '白紙原創', t: '拿一張白紙複習', a: '白紙原創', s:
+`很多人準備考試的時候，最常做的事情就是把課本和筆記一遍又一遍地看。看了三遍、五遍，覺得內容都很眼熟，好像已經懂了。可是一到考場，題目換了一個問法，腦袋卻一片空白。這並不是因為不夠努力，而是因為「看得懂」和「想得起來」是兩件不一樣的事。
+看書的時候，資訊是從書本流進腦袋裡；考試的時候，資訊卻必須從腦袋裡自己跑出來。如果平常只練習前者，到了考場要做後者，當然會覺得困難。所以，真正有效的複習，應該要多練習把東西從腦袋裡拿出來，而不是一直往裡面放。
+有一個很簡單的方法，可以幫助我們做到這件事，就是拿一張白紙。讀完一個段落或一個章節之後，先把書闔起來，在白紙上寫下你記得的所有東西。可以是重點、關鍵字，也可以是一張簡單的架構圖。寫得亂沒有關係，寫不完整也沒有關係，重要的是過程中那種努力回想的感覺。研究學習的學者發現，正是這種「有點吃力」的回想，最能讓記憶變得牢固。
+寫完之後，再把書打開來對照。用另一種顏色的筆，把漏掉的地方補上去，把寫錯的地方改過來。這些用不同顏色標出來的地方，就是你目前最需要加強的部分。下一次複習的時候，不必從頭到尾再看一遍，只要針對這些地方多花一點時間就好。這樣一來，讀書的時間會用在真正需要的地方，效率自然就提高了。
+除了回想，複習的時間安排也很重要。很多人習慣把同一個科目集中在幾天內讀完，然後就放著不管，等到考前再拿出來。可是記憶是會隨著時間慢慢淡去的，如果中間完全沒有複習，到了考前幾乎等於重新讀一次。比較好的做法，是把複習分散開來。今天讀過的內容，明天先用白紙回想一次，過三天再回想一次，過一個星期再回想一次。每一次回想，都會讓記憶更穩固，而且需要的時間會越來越短。
+另外，考古題是非常重要的資源。考古題可以告訴我們，這個考試喜歡考什麼、會怎麼考，以及需要寫到多詳細。很多人把考古題留到最後才寫，覺得要先把書讀完才有資格練習。其實，越早接觸考古題越好。在讀書的初期就先看過幾年的題目，讀書的時候就會知道哪些地方要特別注意，哪些地方只要知道大概就好。
+寫考古題的時候，最好模擬真正考試的情況。設定時間，不看書也不查資料，寫完之後再對答案。答錯的題目不要只是看一下正確答案就算了，而是要想清楚自己為什麼會錯。是觀念不清楚？是題目看錯了？還是時間不夠？把錯誤的原因寫在一本專門的筆記本上，久了就會發現，自己常犯的錯誤其實就那幾種。只要針對這些弱點去改善，分數就會穩定地往上走。
+如果是需要寫申論題的科目，練習寫完整的答案更是不能少。腦袋裡知道答案，和能夠在有限的時間內把答案清楚地寫出來，中間還有很大的距離。建議每個星期至少挑幾題，完整地寫一次，寫完之後再比對參考答案或請別人幫忙看。慢慢地，你會知道一題大概要寫多少字、要分幾個段落，考試的時候就不會手忙腳亂。
+當然，讀書計畫也要符合自己的生活。上班族和全職考生能用的時間不一樣，有家庭要照顧的人和單身的人也不一樣。與其訂一個看起來很漂亮、卻每天都做不到的計畫，不如訂一個比較保守、但每天都能完成的計畫。每天完成一點點，比偶爾衝刺一整天更能累積成果。如果某一天狀況不好，只讀了十五分鐘也沒關係，重要的是不要讓自己完全中斷。
+最後，請記得照顧自己的身體。睡眠不足的時候，記憶力和專注力都會明顯下降，熬夜讀書往往是事倍功半。適度的運動、規律的飲食，還有偶爾讓自己放鬆一下，都是長期準備考試不可缺少的一部分。準備考試是一段很長的路，能夠穩穩地走到最後的人，通常不是一開始衝得最快的人，而是每天都願意再往前走一小步的人。
+用這種方式讀書，一開始可能會覺得比較慢、比較累，因為每一次回想都需要動腦。但這種累，正是大腦在認真工作的證明。只要持續下去，你會發現自己越來越不怕被問問題，也越來越有把握。到了考試那一天，你會感謝那些拿著白紙努力回想的日子。` },
+  { id: 'z-firstyear', lang: 'zh', g: '白紙原創', t: '新進公務人員的第一年', a: '白紙原創', s:
+`小林考上公務人員之後，被分發到一個區公所的民政課。報到那天，他特地提早半個小時到，站在辦公室門口，心裡既期待又緊張。課長帶著他認識每一位同事，告訴他負責的業務，最後指著靠窗的一張辦公桌說：「這是你的位子，前一位同事調走了，有些資料還放在抽屜裡，你可以先看看。」
+第一個星期，小林幾乎都在看資料。他把前任同事留下來的卷宗一份一份翻開，試著了解每一件案子是怎麼處理的。有很多名詞他在考試的時候讀過，可是真正看到公文的時候，才發現實際的作業比書上寫的複雜得多。一件看起來很簡單的申請案，可能要會辦好幾個單位，還要注意法定的處理期限。他把不懂的地方記在筆記本上，等到同事有空的時候再去請教。
+坐在他旁邊的陳姐，在區公所工作了十幾年，對各種業務都非常熟悉。小林剛開始問問題的時候，總是覺得不好意思，怕打擾別人。陳姐卻笑著說：「剛來的時候誰都不會，問清楚總比做錯好。」她不只告訴小林答案，還會說明為什麼要這樣做，以及以前發生過什麼狀況。慢慢地，小林發現，很多規定背後都有它的道理，了解原因之後，記起來也容易多了。
+第一個月，小林最常做的事情是處理民眾的來電和臨櫃申請。有的民眾很客氣，有的則因為等太久或資料不齊而顯得不耐煩。有一次，一位老先生拿著一疊文件來辦事，因為少了一份證明，沒有辦法當場辦好，當下就生氣了起來。小林先請老先生坐下，倒了一杯水，再慢慢說明還缺少什麼文件，以及可以到哪裡申請。最後，他把需要準備的東西寫在一張紙上交給老先生。兩天後，老先生帶著齊全的資料回來，臨走前還特別跟他說了一聲謝謝。那一刻，小林覺得自己的工作真的幫上了別人的忙。
+除了面對民眾，寫公文也是小林必須學會的功課。他第一次寫的簽稿，被課長用紅筆改了好幾個地方。有些是用語不夠精確，有些是說明的順序不清楚，還有一些是忘了附上相關的法令依據。課長告訴他：「公文最重要的是讓看的人一看就懂，知道你要做什麼、為什麼要這樣做，以及需要誰來決定。」從那天起，小林每次寫完公文，都會先從頭到尾讀一遍，想像自己是第一次看到這份公文的人，確認內容清楚之後才送出去。
+到了第三個月，區公所要舉辦一場社區活動，小林被分配負責報名和場地的工作。這是他第一次負責一件比較大的事情，從擬定計畫、聯絡廠商、製作報名表，到活動當天的現場安排，每一個環節都要考慮清楚。他把所有工作列成一張表，寫上負責的人和完成的日期，每天下班前檢查一次進度。活動前一天，他發現報名的人數比預期多了很多，臨時和同事一起想辦法增加座位，又重新調整了動線。活動當天雖然忙得連午餐都來不及吃，但看到參加的民眾都很開心，他覺得一切的辛苦都值得。
+半年過去，小林已經能夠獨立處理大部分的業務。他開始整理一份屬於自己的工作手冊，把常見的問題、處理流程和需要注意的地方都寫下來。他想，如果有一天自己也調到別的單位，接手的人至少不用像他剛來的時候一樣，什麼都要從頭摸索。陳姐看到這份手冊，笑著說他比自己當年還認真。
+當然，工作上也不是每一天都順利。有時候案子太多，下班時間到了還做不完；有時候遇到法令沒有明確規定的情況，不知道該怎麼處理才好；也有時候，明明已經很努力了，還是被民眾誤會。遇到這些時候，小林會先停下來，把事情的來龍去脈想清楚，必要的時候就請教主管或同事。他漸漸明白，公務人員的工作不只是照著規定做事，更重要的是在規定的範圍內，盡可能替民眾找到解決的方法。
+一年很快就過去了。年終的時候，課長請大家寫下這一年最大的收穫。小林想了很久，最後寫下了這樣一段話：「剛來的時候，我以為只要把法規讀熟就能把工作做好。一年下來，我發現更重要的是願意問、願意聽，也願意站在別人的角度想。考試讓我得到這份工作，但真正讓我學會這份工作的，是身邊每一位願意教我的同事，還有每一位讓我學到東西的民眾。」
+寫完之後，他把筆記本翻到新的一頁，寫上明年想要學會的事情。窗外的天色已經暗了，辦公室裡還亮著幾盞燈。他收好桌上的資料，關掉電腦，和還在加班的同事道了聲辛苦，然後走出區公所。冬天的晚風有點冷，可是他的心裡很踏實，因為他知道，明天還有很多事情等著他去做，而他已經準備好了。` },
+  { id: 'l-xian3', lang: 'zh', g: '法條', t: '憲法：總統、行政', a: '中華民國憲法第 35～61 條', s:
+`第三十五條　總統為國家元首，對外代表中華民國。
+第三十六條　總統統率全國陸海空軍。
+第三十七條　總統依法公布法律，發布命令，須經行政院院長之副署，或行政院院長及有關部會首長之副署。
+第三十八條　總統依本憲法之規定，行使締結條約及宣戰媾和之權。
+第三十九條　總統依法宣布戒嚴，但須經立法院之通過或追認。立法院認為必要時，得決議移請總統解嚴。
+第四十條　總統依法行使大赦、特赦、減刑及復權之權。
+第四十一條　總統依法任免文武官員。
+第四十二條　總統依法授與榮典。
+第四十三條　國家遇有天然災害、癘疫，或國家財政經濟上有重大變故，須為急速處分時，總統於立法院休會期間，得經行政院會議之決議，依緊急命令法，發布緊急命令，為必要之處置。但須於發布命令後一個月內提交立法院追認。如立法院不同意時，該緊急命令立即失效。
+第四十四條　總統對於院與院間之爭執，除本憲法有規定者外，得召集有關各院院長會商解決之。
+第四十五條　中華民國國民年滿四十歲者得被選為總統副總統。
+第四十六條　總統副總統之選舉，以法律定之。
+第四十七條　總統副總統之任期為六年，連選得連任一次。
+第四十八條　總統應於就職時宣誓，誓詞如左：
+「余謹以至誠，向全國人民宣誓，余必遵守憲法，盡忠職務，增進人民福利，保衛國家，無負國民付託。如違誓言，願受國家嚴厲之制裁。謹誓」
+第四十九條　總統缺位時，由副總統繼任，至總統任期屆滿為止。總統副總統均缺位時，由行政院院長代行其職權，並依本憲法第三十條之規定，召集國民大會臨時會，補選總統副總統，其任期以補足原任總統未滿之任期為止。總統因故不能視事時，由副總統代行其職權。總統副總統均不能視事時，由行政院院長代行其職權。
+第五十條　總統於任滿之日解職，如屆期次任總統尚未選出，或選出後總統副總統均未就職時，由行政院院長代行總統職權。
+第五十一條　行政院院長代行總統職權時，其期限不得逾三個月。
+第五十二條　總統除犯內亂或外患罪外，非經罷免或解職，不受刑事上之訴究。
+第五十三條　行政院為國家最高行政機關。
+第五十四條　行政院設院長副院長各一人，各部會首長若干人，及不管部會之政務委員若干人。
+第五十五條　行政院院長由總統提名，經立法院同意任命之。
+立法院休會期間，行政院院長辭職或出缺時，由行政院副院長代理其職務，但總統須於四十日內咨請立法院召集會議，提出行政院院長人選徵求同意。行政院院長職務，在總統所提行政院院長人選未經立法院同意前，由行政院副院長暫行代理。
+第五十六條　行政院副院長，各部會首長及不管部會之政務委員，由行政院院長提請總統任命之。
+第五十七條　行政院依左列規定，對立法院負責：
+一　行政院有向立法院提出施政方針及施政報告之責。立法委員在開會時，有向行政院院長及行政院各部會首長質詢之權。
+二　立法院對於行政院之重要政策不贊同時，得以決議移請行政院變更之。行政院對於立法院之決議，得經總統之核可，移請立法院覆議。覆議時，如經出席立法委員三分之二維持原決議，行政院院長應即接受該決議或辭職。
+三　行政院對於立法院決議之法律案、預算案、條約案，如認為有窒礙難行時，得經總統之核可，於該決議案送達行政院十日內，移請立法院覆議。覆議時，如經出席立法委員三分之二維持原案，行政院院長應即接受該決議或辭職。
+第五十八條　行政院設行政院會議，由行政院院長，副院長，各部會首長及不管部會之政務委員組織之，以院長為主席。
+行政院院長，各部會首長，須將應行提出於立法院之法律案、預算案、戒嚴案、大赦案、宣戰案、媾和案、條約案及其他重要事項，或涉及各部會共同關係之事項，提出於行政院會議議決之。
+第五十九條　行政院於會計年度開始三個月前，應將下年度預算案提出於立法院。
+第六十條　行政院於會計年度結束後四個月內，應提出決算於監察院。
+第六十一條　行政院之組織，以法律定之。` },
+  { id: 'l-xian4', lang: 'zh', g: '法條', t: '憲法：基本國策', a: '中華民國憲法第 137～169 條', s:
+`第一百三十七條　中華民國之國防，以保衛國家安全，維護世界和平為目的。
+國防之組織，以法律定之。
+第一百三十八條　全國陸海空軍，須超出個人、地域及黨派關係以外，效忠國家，愛護人民。
+第一百三十九條　任何黨派及個人不得以武裝力量為政爭之工具。
+第一百四十條　現役軍人不得兼任文官。
+第一百四十一條　中華民國之外交，應本獨立自主之精神，平等互惠之原則，敦睦邦交，尊重條約及聯合國憲章，以保護僑民權益，促進國際合作，提倡國際正義，確保世界和平。
+第一百四十二條　國民經濟應以民生主義為基本原則，實施平均地權，節制資本，以謀國計民生之均足。
+第一百四十三條　中華民國領土內之土地屬於國民全體。人民依法取得之土地所有權，應受法律之保障與限制。私有土地應照價納稅，政府並得照價收買。
+附著於土地之礦，及經濟上可供公眾利用之天然力，屬於國家所有，不因人民取得土地所有權而受影響。
+土地價值非因施以勞力資本而增加者，應由國家徵收土地增值稅，歸人民共享之。
+國家對於土地之分配與整理，應以扶植自耕農及自行使用土地人為原則，並規定其適當經營之面積。
+第一百四十四條　公用事業及其他有獨佔性之企業，以公營為原則，其經法律許可者，得由國民經營之。
+第一百四十五條　國家對於私人財富及私營事業，認為有妨害國計民生之平衡發展者，應以法律限制之。
+合作事業應受國家之獎勵與扶助。
+國民生產事業及對外貿易，應受國家之獎勵、指導及保護。
+第一百四十六條　國家應運用科學技術，以興修水利，增進地力，改善農業環境，規劃土地利用，開發農業資源，促成農業之工業化。
+第一百四十七條　中央為謀省與省間之經濟平衡發展，對於貧瘠之省，應酌予補助。
+省為謀縣與縣間之經濟平衡發展，對於貧瘠之縣，應酌予補助。
+第一百四十八條　中華民國領域內，一切貨物應許自由流通。
+第一百四十九條　金融機構，應依法受國家之管理。
+第一百五十條　國家應普設平民金融機構，以救濟失業。
+第一百五十一條　國家對於僑居國外之國民，應扶助並保護其經濟事業之發展。
+第一百五十二條　人民具有工作能力者，國家應予以適當之工作機會。
+第一百五十三條　國家為改良勞工及農民之生活，增進其生產技能，應制定保護勞工及農民之法律，實施保護勞工及農民之政策。
+婦女兒童從事勞動者，應按其年齡及身體狀態，予以特別之保護。
+第一百五十四條　勞資雙方應本協調合作原則，發展生產事業。勞資糾紛之調解與仲裁，以法律定之。
+第一百五十五條　國家為謀社會福利，應實施社會保險制度。人民之老弱殘廢，無力生活，及受非常災害者，國家應予以適當之扶助與救濟。
+第一百五十六條　國家為奠定民族生存發展之基礎，應保護母性，並實施婦女兒童福利政策。
+第一百五十七條　國家為增進民族健康，應普遍推行衛生保健事業及公醫制度。
+第一百五十八條　教育文化，應發展國民之民族精神、自治精神、國民道德、健全體格、科學及生活智能。
+第一百五十九條　國民受教育之機會，一律平等。
+第一百六十條　六歲至十二歲之學齡兒童，一律受基本教育，免納學費。其貧苦者，由政府供給書籍。
+已逾學齡未受基本教育之國民，一律受補習教育，免納學費，其書籍亦由政府供給。
+第一百六十一條　各級政府應廣設獎學金名額，以扶助學行俱優無力升學之學生。
+第一百六十二條　全國公私立之教育文化機關，依法律受國家之監督。
+第一百六十三條　國家應注重各地區教育之均衡發展，並推行社會教育，以提高一般國民之文化水準，邊遠及貧瘠地區之教育文化經費，由國庫補助之。其重要之教育文化事業，得由中央辦理或補助之。
+第一百六十四條　教育、科學、文化之經費，在中央不得少於其預算總額百分之十五，在省不得少於其預算總額百分之二十五，在市縣不得少於其預算總額百分之三十五。其依法設置之教育文化基金及產業，應予以保障。
+第一百六十五條　國家應保障教育、科學、藝術工作者之生活，並依國民經濟之進展，隨時提高其待遇。
+第一百六十六條　國家應獎勵科學之發明與創造，並保護有關歷史文化藝術之古蹟古物。
+第一百六十七條　國家對於左列事業或個人，予以獎勵或補助：
+一　國內私人經營之教育事業成績優良者。
+二　僑居國外國民之教育事業成績優良者。
+三　於學術或技術有發明者。
+四　從事教育久於其職而成績優良者。
+第一百六十八條　國家對於邊疆地區各民族之地位，應予以合法之保障，並於其地方自治事業，特別予以扶植。
+第一百六十九條　國家對於邊疆地區各民族之教育、文化、交通、水利、衛生及其他經濟、社會事業，應積極舉辦，並扶助其發展，對於土地使用，應依其氣候、土壤性質，及人民生活習慣之所宜，予以保障及發展。` },
   { id: 'e-pangram', lang: 'en', g: 'Warm-up', t: 'Pangrams', a: 'Every letter, A to Z', s:
 `The quick brown fox jumps over the lazy dog.
 Sphinx of black quartz, judge my vow.
@@ -1959,10 +2111,68 @@ There is no believing a liar, even when he speaks the truth.` },
 Now we are engaged in a great civil war, testing whether that nation, or any nation so conceived and so dedicated, can long endure. We are met on a great battle-field of that war. We have come to dedicate a portion of that field, as a final resting place for those who here gave their lives that that nation might live. It is altogether fitting and proper that we should do this.
 But, in a larger sense, we can not dedicate - we can not consecrate - we can not hallow - this ground. The brave men, living and dead, who struggled here, have consecrated it, far above our poor power to add or detract. The world will little note, nor long remember what we say here, but it can never forget what they did here.
 It is for us the living, rather, to be dedicated here to the unfinished work which they who fought here have thus far so nobly advanced. It is rather for us to be here dedicated to the great task remaining before us - that from these honored dead we take increased devotion to that cause for which they gave the last full measure of devotion - that we here highly resolve that these dead shall not have died in vain - that this nation, under God, shall have a new birth of freedom - and that government of the people, by the people, for the people, shall not perish from the earth.` },
+  { id: 'e-coffee', lang: 'en', g: 'Everyday', t: 'At the Coffee Shop', a: 'Baizhi original', s:
+`Can I get a medium latte with oat milk, please? No sugar, but could you add one extra shot? Oh, and a blueberry muffin, if you still have any. It's for here, not to go. Thanks! I'll pay by card.` },
+  { id: 'e-note', lang: 'en', g: 'Everyday', t: 'A Notice to Neighbors', a: 'Baizhi original', s:
+`Dear neighbors,
+The water will be turned off on Friday from nine in the morning until about three in the afternoon while the pipes on the fourth floor are repaired. Please fill a few bottles the night before. We are sorry for the trouble, and thank you for your patience.
+Building Office` },
+  { id: 'e-weather', lang: 'en', g: 'Everyday', t: 'Weather Report', a: 'Baizhi original', s:
+`Good morning! Today will start cool and cloudy, with a light wind from the north. By noon the clouds will clear, and the afternoon should be sunny and mild, with a high of twenty-two degrees. Tonight will be clear and cold, so you may want a jacket if you are going out after dinner.` },
+  { id: 'e-meeting', lang: 'en', g: 'Everyday', t: 'Meeting Notes', a: 'Baizhi original', s:
+`Hi everyone,
+Here is a quick summary of today's meeting so that we are all on the same page.
+First, the new booking system will go live on the first of next month. Before then, each team needs to test it with at least five real bookings and report any problems to Grace by the twentieth.
+Second, the office will be closed on the afternoon of the twenty-fourth for the year-end party. Please make sure that any urgent work is finished by noon that day.
+Third, we agreed to try a shorter weekly meeting. From next week, it will start at nine thirty and end at ten, and each team will have five minutes to share updates.
+If I missed anything, please reply to this email and I will add it to the notes.
+Thanks,
+Kevin` },
+  { id: 'e-commute', lang: 'en', g: 'Everyday', t: 'The Bus Ride', a: 'Baizhi original', s:
+`Every weekday, Daniel takes the seven forty bus to work. The ride takes about thirty-five minutes, and for a long time he spent it scrolling through his phone without really reading anything.
+One morning, the battery on his phone was dead, so he looked out of the window instead. He noticed a small bakery that opened at six, a park where old men practiced tai chi, and a school where children waved at the bus every day.
+After that, he started to use the ride differently. On Mondays and Wednesdays, he listens to an English podcast. On Tuesdays and Thursdays, he reads a few pages of a paper book. On Fridays, he simply looks out of the window and lets his mind rest.
+He says the bus ride is now his favorite part of the day. It is the only time when nobody needs anything from him.` },
+  { id: 'e-recipe', lang: 'en', g: 'Everyday', t: 'Tomato and Egg Stir-Fry', a: 'Baizhi original', s:
+`This simple tomato and egg stir-fry takes about fifteen minutes and is a favorite in many homes.
+You will need three eggs, two ripe tomatoes, one green onion, a pinch of salt, half a teaspoon of sugar, and two tablespoons of cooking oil.
+First, cut the tomatoes into small pieces and chop the green onion. Beat the eggs in a bowl with a little salt.
+Heat one tablespoon of oil in a pan over medium heat. Pour in the eggs and stir gently until they are just set, then move them to a plate.
+Add the rest of the oil to the pan and cook the tomatoes for three to four minutes, until they become soft and juicy. Add the sugar and a little more salt.
+Return the eggs to the pan, mix everything together, and sprinkle the green onion on top. Serve it hot with a bowl of rice.` },
+  { id: 'e-letter', lang: 'en', g: 'Everyday', t: 'A Letter to Grandma', a: 'Baizhi original', s:
+`Dear Grandma,
+Thank you so much for the scarf you sent for my birthday. It is soft and warm, and the color is perfect. I wore it to school on the first cold morning of the year, and two of my friends asked where I bought it. I told them my grandmother made it, and they were very impressed.
+School has been busy this term. I joined the typing club, and we practice every Wednesday after class. At first I could only type about twenty words a minute, but now I can type almost forty. Our teacher says that if I keep practicing, I can reach sixty by the summer.
+Mom and Dad are both well. Dad has started cooking dinner on Sundays, and last week he made your tomato and egg recipe. It was good, but not as good as yours.
+We are planning to visit you during the New Year holiday. I am already looking forward to your dumplings and to hearing your stories about when you were young.
+Please take care of yourself, and wear your own scarf when you go out in the morning.
+With love,
+Mia` },
+  { id: 'e-town', lang: 'en', g: "Aesop's Fables", t: 'The Town Mouse and the Country Mouse', a: 'Aesop, tr. G. F. Townsend (1867)', s:
+`A COUNTRY MOUSE invited a Town Mouse, an intimate friend, to pay him a visit and partake of his country fare. As they were on the bare plowlands, eating there wheat-stocks and roots pulled up from the hedgerow, the Town Mouse said to his friend, "You live here the life of the ants, while in my house is the horn of plenty. I am surrounded by every luxury, and if you will come with me, as I wish you would, you shall have an ample share of my dainties." The Country Mouse was easily persuaded, and returned to town with his friend. On his arrival, the Town Mouse placed before him bread, barley, beans, dried figs, honey, raisins, and, last of all, brought a dainty piece of cheese from a basket. The Country Mouse, being much delighted at the sight of such good cheer, expressed his satisfaction in warm terms and lamented his own hard fate. Just as they were beginning to eat, someone opened the door, and they both ran off squeaking, as fast as they could, to a hole so narrow that two could only find room in it by squeezing. They had scarcely begun their repast again when someone else entered to take something out of a cupboard, whereupon the two Mice, more frightened than before, ran away and hid themselves.
+At last the Country Mouse, almost famished, said to his friend: "Although you have prepared for me so dainty a feast, I must leave you to enjoy it by yourself. It is surrounded by too many dangers to please me. I prefer my bare plowlands and roots from the hedgerow, where I can live in safety, and without fear."` },
+  { id: 'e-review', lang: 'en', g: 'Study', t: 'How to Review for an Exam', a: 'Baizhi original', s:
+`Many students read their notes again and again before an exam, but reading is not the same as remembering. The most useful thing you can do is to close the book and try to recall what you have just studied.
+Start by reading one section carefully. Then put your notes away and write down everything you can remember on a blank sheet of paper: the main ideas, the key terms, and any examples. Do not worry if your answer is messy or incomplete. The effort of pulling the information out of your memory is exactly what makes it stick.
+When you have finished, open your notes again and compare. Use a different colored pen to add what you missed or got wrong. These gaps show you where to spend your time next. If a point was easy to recall, you can review it less often. If it was hard, come back to it tomorrow, and again in a few days.
+It also helps to spread your study over several days instead of doing it all at once. One hour a day for five days will usually beat five hours the night before. Each time you return to the material and recall it, the memory becomes stronger and easier to reach.
+Finally, practice with real questions. Past exam papers show you what kind of questions are asked and how much detail is expected. Time yourself, mark your answers honestly, and write down why you made each mistake. After a few rounds, you will notice the same kinds of errors becoming less common.
+Learning this way can feel slower and harder at first. That is normal. The feeling of difficulty is a sign that your brain is doing real work, and the results will show on the day of the exam.` },
+  { id: 'e-interview', lang: 'en', g: 'Everyday', t: 'A Job Interview', a: 'Baizhi original', s:
+`Interviewer: Thank you for coming in today. Could you start by telling us a little about yourself?
+Candidate: Of course. I graduated with a degree in business two years ago, and since then I have been working as an assistant at a small trading company. My main job is to handle orders from overseas customers, so I write a lot of emails in English and keep track of shipping dates.
+Interviewer: Why are you interested in this position?
+Candidate: I enjoy working with customers, and I would like to grow in a larger team. I read on your website that you are opening new offices in Southeast Asia next year. I think my experience with overseas orders would be useful there.
+Interviewer: Can you tell us about a time when something went wrong at work, and how you handled it?
+Candidate: Last spring, a customer received the wrong product because of a mistake in our system. He was very upset. I called him the same day, apologized, and arranged for the correct items to be sent by express at no extra cost. Then I worked with our warehouse to add a second check before each shipment. Since then, we have not had the same problem again, and that customer still orders from us every month.
+Interviewer: What would you say is one of your weaknesses?
+Candidate: I used to find it hard to say no when people asked me for help, even when I was busy. I have learned to look at my schedule first and to be honest about when I can finish something. It has made my work more reliable.
+Interviewer: Thank you. Do you have any questions for us?
+Candidate: Yes. What does a typical first month look like for someone in this role?` },
 ];
-
 /* ================= 文章練習 ================= */
-S.art ||= {}; S.art.rec ||= {}; S.art.own ||= []; S.art.opt ||= { time: 0, np: false, live: true };
+S.art ||= {}; S.art.rec ||= {}; S.art.own ||= []; S.art.opt ||= { time: 0, np: false, live: true }; S.art.opt.mode ||= 'row'; S.art.opt.etime ||= 10;
 const ART_PUNCT = /[\p{P}\p{S}]/u;
 // 比對時把全形、半形標點和彎引號看成同一個（輸入法設定不同，打出來的標點可能不一樣）
 const ART_FOLD = { '，': ',', '；': ';', '：': ':', '？': '?', '！': '!', '（': '(', '）': ')', '“': '"', '”': '"', '‘': "'", '’': "'", '—': '-', '–': '-', '－': '-', '　': ' ' };
@@ -2008,7 +2218,7 @@ function artAlign(A, B) {
 }
 // 依字數分組：中文算字（含標點），英文算單字
 const ART_BANDS = {
-  zh: [[0, 350, '200 字左右'], [350, 800, '500 字左右'], [800, 1e9, '800 字以上']],
+  zh: [[0, 350, '200 字左右'], [350, 800, '500 字左右'], [800, 1200, '800～1,200 字'], [1200, 1e9, '1,200 字以上：夠打滿 10 分鐘測驗']],
   en: [[0, 100, '短篇：100 個英文字以內'], [100, 250, '中篇：100～250 個英文字'], [250, 1e9, '長篇：250 個英文字以上']]
 };
 const artWords = a => a.s.trim().split(/\s+/).length;
@@ -2107,14 +2317,20 @@ function artRowTyped(v) {
   return [...s];
 }
 const artCounts = c => !/\s/.test(c) && !(AR.np && ART_PUNCT.test(c));
+function artModeRow(o) {
+  return `<label class="small">模式 <select id="artMode"><option value="row"${o.mode !== 'exam' ? ' selected' : ''}>逐行對齊練習</option><option value="exam"${o.mode === 'exam' ? ' selected' : ''}>技能檢定模式</option></select></label>`;
+}
+function artModeBind(it) { $('#artMode').onchange = e => { S.art.opt.mode = e.target.value; save(); artStart(it); }; }
 function artStart(it) {
   artStop();
   const o = S.art.opt, en = it.lang === 'en', np = !en && o.np;
+  if (o.mode === 'exam') return artExam(it);
   AR = { it, lang: it.lang, np, rows: [], ins: [], cur: 0, t0: 0, done: false, timer: 0, comp: false, limit: (+o.time || 0) * 60 };
   $$('#artList .ls').forEach(b => b.classList.toggle('cur', b.dataset.art === it.id));
   $('#artRun').innerHTML = `<div class="card art-run">
     <h2 style="margin:0">${esc(it.t)} <span class="small muted" style="font-weight:400">${esc(it.a || '')}</span></h2>
     <div class="row art-opts">
+      ${artModeRow(o)}
       <label class="small">時間 <select id="artTime">${[[0, '不限時'], [1, '1 分鐘'], [3, '3 分鐘'], [5, '5 分鐘'], [10, '10 分鐘']].map(([v, t]) => `<option value="${v}"${+o.time === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
       ${en ? '' : `<label class="small"><input type="checkbox" id="artNp"${o.np ? ' checked' : ''}> 標點不用打</label>`}
       <label class="small"><input type="checkbox" id="artLive"${o.live ? ' checked' : ''}> 邊打邊標出錯字</label>
@@ -2123,6 +2339,7 @@ function artStart(it) {
     <p class="small muted art-tip">${en ? '一行打完按空白鍵會自動跳下一行。' : '一行打滿會自動跳下一行。'}打錯可以按 ↑ ↓ 回到前後行修改，最後一行打完按 Enter 交卷。</p>
     <div class="art-rows${en ? ' en' : ''}" id="artRows" aria-label="要打的文章，每一行底下打一行"></div>
     <div id="artRes"></div></div>`;
+  artModeBind(it);
   $('#artTime').onchange = e => { o.time = +e.target.value; save(); artStart(it); };
   $('#artNp') && ($('#artNp').onchange = e => { o.np = e.target.checked; save(); artStart(it); });
   $('#artLive').onchange = e => { o.live = e.target.checked; save(); AR.rows.forEach((_, i) => artDrawRow(i)); };
@@ -2291,8 +2508,150 @@ function artNext() {
   return list[i + 1] || null;
 }
 
+/* ---------- 技能檢定模式：上面整篇原文（每行固定字數），下面一個輸入框；照順序一個字一個字比，不自動對齊 ---------- */
+const ART_EXW = { zh: 32, en: 64 };   // 一行幾個字（中文照考選部打字測驗：每列 32 字）
+function artExLines(it) {
+  const en = it.lang === 'en', W = ART_EXW[en ? 'en' : 'zh'], IND = en ? 4 : 2;
+  const paras = it.s.trim().replace(/\r/g, '').split(/\n+/).map(p => en ? p.trim().replace(/\s+/g, ' ') : p.trim().replace(/[ \t]+/g, '')).filter(Boolean);
+  const lines = [];   // { p: 第幾段, first: 段首行, last: 段尾行, c: [字] }
+  paras.forEach((p, pi) => {
+    let L = [];
+    if (en) {
+      let cur = '', w = W - IND;
+      for (const word of p.split(' ')) {
+        if (cur && (cur + ' ' + word).length > w) { L.push(cur); cur = word; w = W; } else cur = cur ? cur + ' ' + word : word;
+      }
+      if (cur) L.push(cur);
+      L = L.map(x => [...x]);
+    } else {
+      const ch = [...p]; let i = 0, w = W - IND;
+      while (i < ch.length) { L.push(ch.slice(i, i + w)); i += w; w = W; }
+    }
+    L.forEach((c, li) => lines.push({ p: pi, first: li === 0, last: li === L.length - 1, c }));
+  });
+  // 要打的完整內容：段首 Tab、每行行尾 Enter（最後一段最後一行不用）
+  const E = [], map = [];   // map[k] = 第 k 個要打的東西對應 { l: 行, j: 字(-1 = 縮排, -2 = 換行) }
+  lines.forEach((ln, l) => {
+    if (ln.first) { E.push('\t'); map.push({ l, j: -1 }); }
+    ln.c.forEach((c, j) => { E.push(c); map.push({ l, j }); });
+    if (l < lines.length - 1) { E.push('\n'); map.push({ l, j: -2 }); }
+  });
+  return { lines, E, map, W, IND, en };
+}
+function artExam(it) {
+  const o = S.art.opt, X = artExLines(it), en = X.en;
+  AR = { it, lang: it.lang, exam: X, t0: 0, done: false, timer: 0, comp: false, limit: (+o.etime || 10) * 60 };
+  $$('#artList .ls').forEach(b => b.classList.toggle('cur', b.dataset.art === it.id));
+  const chars = X.E.filter(c => c !== '\t' && c !== '\n').length;
+  $('#artRun').innerHTML = `<div class="card art-run">
+    <h2 style="margin:0">${esc(it.t)} <span class="small muted" style="font-weight:400">${esc(it.a || '')}</span></h2>
+    <div class="row art-opts">
+      ${artModeRow(o)}
+      <label class="small">時間 <select id="artETime">${[3, 5, 10].map(v => `<option value="${v}"${+o.etime === v ? ' selected' : ''}>${v} 分鐘</option>`).join('')}</select></label>
+      <span class="small muted">全文 ${chars} ${en ? '字元' : '字'}</span>
+    </div>
+    <div class="ex-wrap${en ? ' en' : ''}">
+      <div class="ex-main">
+        <div class="ex-src" id="exSrc" aria-label="試題原文">${X.lines.map((ln, l) => `<div class="ex-ln" id="exl${l}">${ln.first ? `<span class="ex-ind"></span>` : ''}${ln.c.map((c, j) => `<span class="ex-c" id="exc${l}_${j}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}<span class="ex-br" id="exb${l}"></span></div>`).join('')}</div>
+        <textarea class="ex-in ime" id="exIn" placeholder="請在這裡輸入，按下 Tab 鍵後開始計時。" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="在這裡輸入"></textarea>
+      </div>
+      <aside class="ex-side">
+        <div class="ex-time">剩餘時間：<b id="exClock">${artClock(AR.limit)}</b></div>
+        <div class="ex-cnt small" id="exCnt">還沒開始</div>
+        <div class="row ex-btns"><button class="btn small" id="exTab" title="手機沒有 Tab 鍵時用這個">⇥ 縮排（Tab）</button><button class="btn primary small" id="exSub">交卷</button><button class="btn small" id="exRe">重來</button></div>
+        <div class="small ex-help"><b>使用說明</b>
+          <p>段落開頭的縮排請按 <kbd>Tab</kbd> 鍵，按下 Tab 就開始計時。</p>
+          <p>除了每段最後一行，原文每行最後一個字都對齊；打完一行要自己按 <kbd>Enter</kbd> 換行。</p>
+          <p>系統照順序一個字一個字比，漏打或多打一個字（包括 Tab、Enter），後面的字都會被算錯。</p>
+          <p class="muted">考選部的打字實地測驗是 10 分鐘、每列 32 字，每段開頭空兩格。</p>
+        </div>
+      </aside>
+    </div>
+    <div id="artRes"></div></div>`;
+  $('#artETime').onchange = e => { o.etime = +e.target.value; save(); artStart(it); };
+  artModeBind(it);
+  const ta = $('#exIn');
+  const insTab = () => {
+    if (AR.done) return;
+    const a = ta.selectionStart, b = ta.selectionEnd;
+    ta.value = ta.value.slice(0, a) + '\t' + ta.value.slice(b); ta.setSelectionRange(a + 1, a + 1);
+    artExGo(); artExInput();
+  };
+  ta.addEventListener('compositionstart', () => { AR.comp = true; });
+  ta.addEventListener('compositionend', () => { AR.comp = false; artExInput(); });
+  ta.oninput = () => { if (!AR.comp) artExInput(); };
+  ta.onkeydown = e => { if (e.key === 'Tab' && !e.isComposing && e.keyCode !== 229 && !e.shiftKey) { e.preventDefault(); insTab(); } };
+  ta.onpaste = e => { e.preventDefault(); $('#exCnt').textContent = '這裡不能貼上，要自己打喔。'; };
+  $('#exTab').onclick = () => { ta.focus(); insTab(); };
+  $('#exSub').onclick = () => { if (ta.value.trim()) artExFinish(); else ta.focus(); };
+  $('#exRe').onclick = () => artStart(it);
+  ta.focus({ preventScroll: true });
+}
+function artExGo() {   // 開始計時
+  if (AR.t0 || AR.done) return;
+  AR.t0 = Date.now();
+  AR.timer = setInterval(() => {
+    const left = AR.limit - (Date.now() - AR.t0) / 1000;
+    $('#exClock').textContent = artClock(Math.max(0, left));
+    if (left <= 0) artExFinish(true);
+  }, 250);
+}
+function artExTyped() {
+  // 行首的空白（兩個全形空白或四個半形空白）當成 Tab；英文行尾多打的空白不算
+  let v = $('#exIn').value.replace(/\r/g, '').replace(/(^|\n)(?:　　|    |  )(?=\S)/g, '$1\t');
+  if (AR.lang === 'en') v = v.replace(/ +\n/g, '\n');
+  return [...v];
+}
+function artExInput() {
+  if (!AR || AR.done) return;
+  const T = artExTyped(), X = AR.exam;
+  if (T.length) artExGo();
+  const n = T.filter(c => c !== '\t' && c !== '\n').length;
+  $('#exCnt').textContent = `已打 ${n} ${AR.lang === 'en' ? '字元' : '字'}`;
+  // 原文框跟著捲到正在打的那一行
+  const k = Math.min(T.length, X.E.length - 1), l = X.map[k]?.l ?? 0;
+  if (l !== AR.exl) {
+    $('#exl' + AR.exl)?.classList.remove('on'); AR.exl = l;
+    const el = $('#exl' + l), box = $('#exSrc'); el?.classList.add('on');
+    if (el) box.scrollTop = Math.max(0, el.offsetTop - box.offsetTop - box.clientHeight / 3);
+  }
+  if (T.length >= X.E.length && !AR.comp) artExFinish();
+}
+function artExFinish(timeUp) {
+  if (!AR || AR.done) return; AR.done = true; clearInterval(AR.timer);
+  const X = AR.exam, en = AR.lang === 'en', T = artExTyped(), ta = $('#exIn');
+  ta.disabled = true; ta.blur();
+  const sec = Math.max(1, Math.min(AR.limit, (Date.now() - (AR.t0 || Date.now())) / 1000));
+  let right = 0, typedN = 0, wrongCtl = 0;
+  const vis = c => c !== '\t' && c !== '\n';
+  T.forEach((c, i) => {
+    const e = X.E[i], ok = e !== undefined && artFold(c) === artFold(e), m = X.map[i];
+    if (vis(c)) typedN++;
+    if (e !== undefined && vis(e) && ok) right++;
+    if (!m) return;
+    if (m.j >= 0) { const s = $(`#exc${m.l}_${m.j}`); s.classList.add(ok ? 'ok' : 'bad'); if (!ok) s.title = c === '\n' ? '這裡按了 Enter' : c === '\t' ? '這裡按了 Tab' : `你打成「${c}」`; }
+    else if (!ok) { wrongCtl++; const s = m.j === -1 ? $(`#exl${m.l} .ex-ind`) : $('#exb' + m.l); s?.classList.add('bad'); if (s) s.title = m.j === -1 ? '這裡要按 Tab' : '這裡要按 Enter 換行'; }
+  });
+  const wrong = typedN - right, acc = Math.round(right / Math.max(1, typedN) * 1000) / 10;
+  const spd = Math.round(en ? right / 5 / (sec / 60) : right / (sec / 60));
+  const rec = S.art.rec[AR.it.id], isNew = !rec || spd > rec.best;
+  if (isNew) S.art.rec[AR.it.id] = { best: spd, acc }; save();
+  // 考選部五等電腦打字的算法：每分鐘 30 字 60 分，多 1 字加 0.4 分，少 1 字扣 2 分（這裡用「每分鐘打對的字數」來算，只供參考）
+  const score = Math.max(0, Math.min(100, Math.round((spd >= 30 ? 60 + (spd - 30) * 0.4 : 60 - (30 - spd) * 2) * 10) / 10));
+  const firstBad = T.findIndex((c, i) => X.E[i] === undefined || artFold(c) !== artFold(X.E[i]));
+  const fb = firstBad >= 0 && X.map[firstBad] ? X.map[firstBad].l + 1 : 0;
+  $('#artRes').innerHTML = `<div class="result${acc < 95 ? ' meh' : ''}"><div class="big">${spd} ${en ? 'WPM' : '字/分'}・正確率 ${acc}%</div>
+    <p class="small" style="margin:4px 0 6px">${timeUp ? '時間到。' : ''}打了 ${typedN} ${en ? '字元' : '字'}，打對 ${right}，錯 ${wrong} 個，用時 ${artClock(sec)}。${isNew && rec ? '　🎉 這篇的新紀錄！' : ''}</p>
+    ${en ? '' : `<p class="small" style="margin:0 0 6px">照考選部打字測驗的算法（每分鐘 30 字 60 分，多 1 字加 0.4 分），參考分數 <b>${score}</b> 分。實際考試錯字另外扣分，以考試公告為準。</p>`}
+    <p class="small" style="margin:0 0 10px">${fb ? `從第 ${fb} 行開始出現第一個錯。原文裡紅底是打錯的字（滑鼠移上去看你打成什麼）${wrongCtl ? '，行首或行尾的紅框是少按或多按了 Tab、Enter' : ''}。` : '全部打對！'}</p>
+    <div class="row"><button class="btn primary" id="artAgain">再考一次</button>${artNext() ? `<button class="btn" id="artNext">下一篇：${esc(artNext().t)}</button>` : ''}</div></div>`;
+  $('#artAgain').onclick = () => artStart(AR.it);
+  $('#artNext') && ($('#artNext').onclick = () => { const a = artNext(); S.art.cur = a.id; save(); artStart(a); });
+  artList();
+  $('#artRes').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
 /* ================= 頁面 ================= */
-const PAGES = { home, en: () => lessonPage('en'), num: () => lessonPage('num'), pad: () => lessonPage('pad'), zy: () => lessonPage('zy'), zh, art, help, cj: cjPage, tz: tzPage, br: () => braillePage(false), brv: () => braillePage(true) };
+const PAGES = { home, en: () => lessonPage('en'), num: () => lessonPage('num'), pad: () => lessonPage('pad'), zy: () => lessonPage('zy'), zh, art, help, log: logPage, cj: cjPage, tz: tzPage, br: () => braillePage(false), brv: () => braillePage(true) };
 function route() {
   D = null; brLeave(); cjLeave(); tzLeave(); artLeave();
   const p = location.hash.replace('#', '') || 'home';
@@ -2494,7 +2853,36 @@ function help() {
     <div class="card"><h2>倉頡</h2><p class="small">Windows 和 Mac 都有內建倉頡輸入法，到系統的輸入法設定加入「倉頡」就能用。<a href="#cj">倉頡練習</a>是在英文輸入下模擬倉頡，練好字根和拆字，再切到電腦的倉頡輸入法打字。</p></div>
     <div class="card"><h2>練習文章從哪裡來？</h2><p class="small" style="margin:0">指法練習、句子和標「白紙原創」「Baizhi original」的文章是白紙打字自己寫的（公文、會議紀錄裡的機關和人名都是虛構的）；古文、唐詩的作者過世已久，字句依維基文庫；法律條文依著作權法第 9 條不受著作權保護，條文依全國法規資料庫；英文的伊索寓言（Townsend 1867 年英譯）和林肯蓋茲堡演說都屬公共領域。沒有使用報章雜誌、網路文章或現代作品。<br>倉頡字碼取自 Unicode 聯盟的 Unihan 資料庫（Unicode License v3）；倉頡輸入法由朱邦復先生發明，他在 1982 年放棄專利。同按注音的讀音參考<a href="https://github.com/openvanilla/McBopomofo" target="_blank" rel="noopener">小麥注音</a>的詞庫（MIT 授權）。</p></div>${foot()}`;
 }
-const foot = () => `<div class="foot">白紙打字是「白紙系列」的一員：<a href="https://keigo733-nn.github.io/">白紙書房・白紙六法・白紙手邊・白紙技檢 →</a><br>
+
+/* ================= 更新紀錄 ================= */
+const LOG = [
+  ['2026/12/18', ['文章練習加「技能檢定模式」：照考試的樣子整篇每行 32 字，按 Tab 開始倒數（3、5、10 分鐘），每行打完自己按 Enter，交卷後看速度、正確率和從第幾行開始打錯',
+    '中文多了 6 篇 1,200 字以上的長文，夠打滿 10 分鐘的測驗；英文文章多了 10 篇',
+    '修好上下引號「」會對不齊的問題',
+    '電腦上頁面加寬，🎨 配色按鈕不會再掉到第二行',
+    '新增這頁更新紀錄']],
+  ['2026/12/18', ['文章練習第二版：文章分 200 字、500 字、800 字以上；原文一行、下面打一行對齊著打，打到哪自動捲到哪',
+    'Google 搜尋結果的標題和簡介加上文章練習、中文打字速度測試']],
+  ['2026/12/18', ['新增文章練習：23 篇中英文章（古文、法條、公文、英文），可以限時、略過標點、貼上自己的文章，看速度和正確率']],
+  ['2026/12/17', ['「大字畫面」併進 🎨 配色選單，頂端只留一個配色按鈕']],
+  ['2026/12/16', ['新增倉頡練習（13 課）和同按注音練習（10 課）',
+    '新增國語點字練習（15 課），附語音模式給視障朋友全程用鍵盤和聲音練，以及大字高對比畫面',
+    '點字頁加上「點字怎麼拼？三步看懂」圖解',
+    'Mac 的小麥注音連結改到官方下載頁']],
+  ['2026/12/15', ['新增 🎨 配色選單，跟白紙六法同一套 7 種風格；聖誕節和農曆新年期間自動換成節日風格',
+    'LOGO 會跟著配色換顏色']],
+  ['2026/12/10', ['白紙打字上線：指法・英打、數字列、數字鍵盤、注音鍵位、中打',
+    '中打的題目和輸入框對齊，打完按 Enter 交卷',
+    'LOGO 換成白紙系列一致的樣式，可以加到手機主畫面']]
+];
+function logPage() {
+  const days = [];
+  LOG.forEach(([d, items]) => { const last = days[days.length - 1]; last && last.d === d ? last.items.push(...items) : days.push({ d, items: [...items] }); });
+  $('#view').innerHTML = `<h1>更新紀錄</h1><p class="muted">白紙打字每次改了什麼，新的在最上面。</p>
+    ${days.map(x => `<div class="card log-day"><h2>${esc(x.d)}</h2><ul class="small">${x.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}
+    ${foot()}`;
+}
+const foot = () => `<div class="foot">白紙打字是「白紙系列」的一員：<a href="https://keigo733-nn.github.io/">白紙書房・白紙六法・白紙手邊・白紙技檢 →</a>　・　<a href="#log">更新紀錄（${LOG[0][0].slice(5)}）</a><br>
   練習紀錄只存在這台裝置的瀏覽器裡，不會送到任何地方；網站只計算匿名的瀏覽人數。<br>
   by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow思考路徑</a>。覺得有用，歡迎<a href="https://www.youtube.com/@YellowDebug?sub_confirmation=1" target="_blank" rel="noopener">訂閱</a>或用「超級感謝」支持。</div>`;
 route();
