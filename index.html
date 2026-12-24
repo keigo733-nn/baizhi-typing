@@ -2250,7 +2250,7 @@ function artList() {
     return `<button type="button" class="ls${a.id === AR?.it.id ? ' cur' : ''}" data-art="${esc(a.id)}"><b>${esc(a.t)}</b><span>${meta}</span>${r ? `<span>最佳 ${r.best} ${u}・正確率 ${r.acc}%</span>` : ''}</button>`; };
   if (tab === 'own') {
     box.innerHTML = `<div class="card"><h2>貼上自己的文章</h2>
-      <p class="small muted" style="margin-top:0">把想練的文字貼進來（講義、公文、自己寫的筆記都可以，最多 3000 字）。文章只存在這台裝置的瀏覽器裡，不會上傳。</p>
+      <p class="small muted" style="margin-top:0">把想練的文字貼進來（講義、公文、自己寫的筆記都可以，最多 3000 字）。文章只存在這台裝置的瀏覽器裡，不會上傳。準備國考的話，也可以在<a href="https://keigo733-nn.github.io/study-system/#laws" target="_blank" rel="noopener">白紙六法</a>的法條頁按「練打字」，整條帶過來練。</p>
       <input id="ownT" class="art-in" placeholder="標題（可以不填）" maxlength="40">
       <textarea id="ownS" class="ime art-own" placeholder="在這裡貼上文章"></textarea>
       <div class="row" style="margin-top:8px"><button class="btn primary" id="ownGo">開始練這篇</button><span class="small muted" id="ownMsg"></span></div></div>
@@ -2652,11 +2652,27 @@ function artExFinish(timeUp) {
 }
 /* ================= 頁面 ================= */
 const PAGES = { home, en: () => lessonPage('en'), num: () => lessonPage('num'), pad: () => lessonPage('pad'), zy: () => lessonPage('zy'), zh, art, help, log: logPage, cj: cjPage, tz: tzPage, br: () => braillePage(false), brv: () => braillePage(true) };
+/** 從白紙六法的法條頁按「練打字」過來：#art?t=標題&s=內文。收進「自己的文章」，直接翻到那一篇。
+    內文只在網址的 # 後面，瀏覽器不會送到任何伺服器；收好就把網址清乾淨 */
+function artLink() {
+  const m = /^#art\?(.+)$/.exec(location.hash); if (!m) return false;
+  const q = new URLSearchParams(m[1]), s = (q.get('s') || '').replace(/\r/g, '').trim().slice(0, 3000), own = S.art.own;
+  history.replaceState(null, '', '#art'); if (!s) return false;
+  let a = own.find(x => x.s === s);
+  if (!a) {
+    const zh = /[\u3400-\u9fff\u3100-\u312f]/.test(s);
+    a = { id: 'own-' + Date.now().toString(36), own: 1, from: 'liufa', lang: zh ? 'zh' : 'en', t: (q.get('t') || '').trim().slice(0, 40) || s.slice(0, 12), a: '從白紙六法帶過來', s };
+    own.unshift(a);
+    while (own.length > 10) { let i = own.length - 1; while (i > 0 && !own[i].from) i--; own.splice(i || own.length - 1, 1); }   // 滿 10 篇：先拿掉舊的帶過來的，自己貼的留著
+  }
+  S.art.cur = a.id; S.art.tab = 'own'; save(); return true;
+}
 function route() {
   D = null; brLeave(); cjLeave(); tzLeave(); artLeave();
-  const p = location.hash.replace('#', '') || 'home';
+  const linked = artLink(), p = location.hash.replace('#', '') || 'home';
   $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.p === p));
   (PAGES[p] || home)(); window.scrollTo(0, 0);
+  if (linked) setTimeout(() => $('#artRun')?.scrollIntoView({ block: 'start' }), 80);
 }
 addEventListener('hashchange', route);
 const starsOf = id => { const r = S.l[id]; return r ? `<span class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(3 - r.stars)}</span>` : ''; };
@@ -2857,6 +2873,7 @@ function help() {
 
 /* ================= 更新紀錄 ================= */
 const LOG = [
+  ['2026/12/24', ['和白紙六法接起來：在六法的法條頁按「⌨ 練打字」，那一條會帶過來當文章，直接開始打']],
   ['2026/12/18', ['新增打字遊戲：「紙片雨」在字掉到底前打掉它（英文單字、注音符號、中文字打注音），「打字賽跑」和三個電腦對手比誰先打完（中文、英文），最高分記在這台裝置']],
   ['2026/12/18', ['文章練習加「技能檢定模式」：照考試的樣子整篇每行 32 字，按 Tab 開始倒數（3、5、10 分鐘），每行打完自己按 Enter，交卷後看速度、正確率和從第幾行開始打錯',
     '中文多了 6 篇 1,200 字以上的長文，夠打滿 10 分鐘的測驗；英文文章多了 10 篇',
