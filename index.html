@@ -30,7 +30,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans)
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:var(--blue)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px 60px}
-header.top{position:sticky;top:0;z-index:5;background:color-mix(in oklab,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:5;background:var(--paper);background:color-mix(in oklab,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .in{max-width:1320px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .brand{font:800 1.15rem var(--serif);text-decoration:none;color:var(--ink);margin-right:10px;display:inline-flex;align-items:center;gap:8px}
 .blogo{display:inline-flex;flex:none;margin-right:2px}.blogo svg{display:block;border-radius:7px}
@@ -62,7 +62,7 @@ h2{font:700 1.08rem/1.4 var(--sans);margin:0 0 8px}
 .target.zy{font-family:var(--sans);letter-spacing:.02em}
 .target span{border-radius:4px;padding:0 1px}
 .target .done{color:var(--done,#A8B3BF)}.target .cur{background:var(--blue);color:var(--on-accent)}.target .miss{color:var(--bad);text-decoration:underline}
-.target .sp{display:inline-block;min-width:.6em}
+.target .sp{display:inline-block;min-width:.6em}.target .nl{margin-right:.8em}
 .zyc{display:inline-flex;flex-direction:column;align-items:center;margin:0 6px 8px;padding:4px 6px;border-radius:8px;line-height:1.2;vertical-align:top}
 .zyc .h{font:500 1.9rem var(--serif)}.zyc .z{font-size:1rem;letter-spacing:.08em}
 .zyc.cur{background:var(--blue-soft)}.zyc.done{opacity:.4}
@@ -75,7 +75,7 @@ h2{font:700 1.08rem/1.4 var(--sans);margin:0 0 8px}
 /* 鍵盤 */
 .kb{--u:44px;--g:5px;display:inline-flex;flex-direction:column;gap:5px;padding:10px;background:var(--kb,#E9EEF3);border-radius:14px;user-select:none;max-width:100%;overflow-x:auto}
 .kr{display:flex;gap:var(--g)}
-.k.sp{background:var(--ksp,#DCE2E8);color:#8A96A3;font-weight:500;font-size:.7rem;cursor:default}
+.k.sp{background:var(--ksp,#DCE2E8);color:var(--sub);font-weight:500;font-size:.7rem;cursor:default}
 .k{width:var(--u);height:44px;border-radius:8px;border:1px solid rgba(0,0,0,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 .82rem var(--sans);position:relative;line-height:1.1;flex:none;color:#19222E}
 .k small{font-size:.62rem;color:#5D6977;font-weight:500}
 .k .zy{font:700 .95rem var(--serif);color:#19222E}
@@ -105,6 +105,9 @@ select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--l
 .foot{margin:30px 0 0;font-size:.8rem;color:var(--sub);line-height:1.8}
 .log-day h2{font-size:1rem;margin:0 0 6px}.log-day ul{margin:0;padding-left:1.3em;line-height:1.8}
 .hidden{display:none!important}
+.bznote{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:680px;margin:0 auto;display:flex;gap:10px;align-items:center;background:var(--card);color:var(--ink);border:2px solid var(--bad);border-radius:12px;padding:10px 14px;font-size:.92rem;line-height:1.6;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.bznote[hidden]{display:none}.bznote span{flex:1}.bznote .btn{flex:none}
+@media(max-width:700px){header.top{position:static}}
 @media(max-width:700px){.kb{--u:min(21px,calc((100vw - 112px) / 15));--g:2px}.k .zy{font-size:.72rem}.k{height:38px;font-size:.7rem}.k small{display:none}.target{font-size:1.3rem}.kb{padding:5px}.k.sp{font-size:.5rem}.k{border-radius:5px}}
 
 /* ===== 配色：跟白紙六法「風格」同一套名字和顏色；記在這台裝置（localStorage 的 skin，六法也會跟著換） ===== */
@@ -238,6 +241,9 @@ details.card summary{cursor:pointer}
 :root[data-big="dark"] .result.meh,:root[data-big="dark"] .warn,:root[data-big="dark"] .zhint{background:#2E2800;color:#FFF;border-color:#FFE24A}
 :root[data-big="dark"] .k.next{box-shadow:0 0 0 3px #FFE24A}
 :root[data-big="dark"] .lg-paper{fill:#FFF}
+:root[data-big="light"] .result.meh,:root[data-big="light"] .warn,:root[data-big="light"] .zhint{background:#FFF5D6;color:#000;border-color:#7A5300}
+:root[data-big="light"] .stars{color:#8A5A00}
+:root[data-big] .k.dim{opacity:.75}:root[data-big] .ls{opacity:1!important}
 /* 圖解 */
 .bhow summary{cursor:pointer;font-size:1.05rem}
 .bhsteps{display:grid;gap:14px;margin-top:12px}
@@ -416,9 +422,76 @@ try{var bg=localStorage.getItem("bz-big");if(bg==="dark"||bg==="light")document.
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'bzdz:v1';
-let S = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+/* 紀錄的存法：同時開兩個分頁時，存之前先看另一頁有沒有存過新的，有就把兩邊合在一起（不然後存的會把先存的整份蓋掉）；存不進去會說。遊戲（game.js）也用這一套 */
+const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+function bzStore(key) {
+  const J = JSON.stringify, copy = v => v === undefined ? undefined : JSON.parse(J(v));
+  const read = () => { try { const v = JSON.parse(localStorage.getItem(key)); return isObj(v) ? v : null; } catch (e) { return null; } };
+  const data = read() || {}; let base = copy(data);   // base：上一次讀到或存進去的樣子，用來分辨哪些是這一頁改的
+  function merge(b, m, d, path) {   // b 上次的、m 這一頁的、d 另一頁存的
+    if (J(m) === J(d) && J(m) === J(b)) return m;
+    const k = path.split('/').pop();
+    if (isObj(m) && isObj(d)) {
+      if (/^\/(art\/rec|rain)\/[^/]+$/.test(path)) return (d.best || 0) > (m.best || 0) ? d : m;   // 最佳紀錄：正確率、關卡跟著那一次走
+      const o = isObj(b) ? b : {}, out = {};
+      for (const x of new Set([...Object.keys(d), ...Object.keys(m)])) {
+        if (x in m && x in d) out[x] = merge(o[x], m[x], d[x], path + '/' + x);
+        else { const v = x in m ? m[x] : d[x]; if (!(x in o) || J(o[x]) !== J(v)) out[x] = v; }   // 只有一邊有：另一邊刪掉的就不救回來，新的才留
+      }
+      return out;
+    }
+    if (Array.isArray(m) && Array.isArray(d)) {   // 自己的文章：照編號合併
+      const o = new Set((Array.isArray(b) ? b : []).map(a => a.id)), mi = new Set(m.map(a => a.id)), di = new Set(d.map(a => a.id));
+      const n = a => parseInt(String(a.id).slice(4), 36) || 0;
+      return [...m.filter(a => di.has(a.id) || !o.has(a.id)), ...d.filter(a => !mi.has(a.id) && !o.has(a.id))].sort((x, y) => n(y) - n(x));
+    }
+    if (typeof m === 'number' && typeof d === 'number') {
+      if (/^(n|e|t|wins)$/.test(k)) return d + m - (typeof b === 'number' ? b : 0);   // 次數：兩邊加起來
+      if (/^(best|acc|stars)$/.test(k)) return Math.max(m, d);
+    }
+    return J(m) !== J(b) ? m : d;   // 設定：這一頁改過就照這一頁
+  }
+  function into(t, s) {   // 就地更新，別的地方拿著的物件才不會變成舊的
+    for (const x of Object.keys(t)) if (!(x in s)) delete t[x];
+    for (const x of Object.keys(s)) { if (isObj(t[x]) && isObj(s[x])) into(t[x], s[x]); else t[x] = s[x]; }
+  }
+  function pull() { const d = read(); if (d && J(d) !== J(base)) { into(data, copy(merge(base, data, d, ''))); base = copy(d); } }
+  function save() {
+    pull();
+    try { localStorage.setItem(key, J(data)); base = copy(data); bzNote(''); return true; }
+    catch (e) { bzNote('這次的紀錄沒有存進去：瀏覽器的儲存空間滿了，或是設定成不能儲存（例如無痕視窗）。可以繼續練，但關掉網頁後紀錄會不見。'); return false; }
+  }
+  addEventListener('storage', e => { if (e.key === key) pull(); });
+  return { data, save };
+}
+function bzNote(t) {
+  let n = document.getElementById('bzNote');
+  if (!t) { n?.remove(); return; }
+  if (!n) { n = document.createElement('div'); n.id = 'bzNote'; n.className = 'bznote'; n.setAttribute('role', 'alert'); n.innerHTML = '<span></span><button type="button" class="btn small">知道了</button>'; n.lastChild.onclick = () => { n.hidden = true; }; document.body.appendChild(n); }
+  n.firstChild.textContent = '⚠️ ' + t;
+}
+const BZ = bzStore(KEY), S = BZ.data, save = BZ.save;
 S.l ||= {}; S.k ||= {};   // S.k：每個鍵的紀錄 '模式:code' → {n 次數, e 錯誤, t 累計反應毫秒}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+/* 用鍵盤操作的人：按 Tab 走到按鈕、連結上時，Enter 和空白鍵讓按鈕自己處理，不要當成練習的按鍵 */
+let tabNav = false;
+document.addEventListener('keydown', e => { if (e.key === 'Tab') tabNav = true; else if (e.key.length === 1 && e.key !== ' ') tabNav = false; }, true);
+document.addEventListener('pointerdown', () => { tabNav = false; }, true);
+function onCtrl(e) {
+  const a = document.activeElement; if (!a) return false;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.closest('#skPop')) return true;
+  return tabNav && (e.key === 'Enter' || e.key === ' ') && /^(BUTTON|A|SUMMARY)$/.test(a.tagName);
+}
+/* 開始打的時候，題目和鍵盤圖要一起看得到（筆電螢幕矮，練習區常常在畫面外）：看不到就把練習區捲上來 */
+function seeBox(box) {
+  if (!box) return;
+  const hd = $('header.top'), top = getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0;
+  const a = box.getBoundingClientRect(), b = ($('.kb,.bkeys', box) || box).getBoundingClientRect();
+  if (a.top < top || b.bottom > innerHeight) window.scrollBy(0, a.top - top - 8);
+}
+// 沒拿到三顆星時的說明（英打、數字、注音、倉頡、同按共用）
+const starTip = (acc, v, goal, unit) => acc < 95 ? '先求準再求快：正確率到 95% 以上，再慢慢加快。'
+  : acc < 97 ? (v >= goal ? '速度夠了，正確率到 97% 就拿滿三顆星。' : `正確率到 97%、速度到 ${goal} ${unit}，就拿滿三顆星。`)
+  : `正確率很好，再練幾次，速度到 ${goal} ${unit} 就拿滿三顆星。`;
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.random() * a.length | 0];
 
@@ -597,7 +670,7 @@ function drawDrill() {
   const { l } = D, box = $('#drill');
   const tg = l.mode === 'zy' && l.keys === 'CHARS'
     ? `<div class="target zy">${D.tgt.map((c, ci) => `<span class="zyc" data-ci="${ci}"><span class="h">${esc(c.h)}</span><span class="z">${c.z.map((z, zi) => `<i data-zi="${zi}">${z}</i>`).join('')}</span></span>`).join('')}</div>`
-    : `<div class="target${l.mode === 'zy' ? ' zy' : ''}">${D.steps.map((s, i) => `<span data-i="${i}" class="${s.ch === ' ' ? 'sp' : ''}">${s.ch === '\n' ? '↵<br>' : s.ch === ' ' ? '&nbsp;' : esc(s.show ?? s.ch)}</span>`).join('')}</div>`;
+    : `<div class="target${l.mode === 'zy' ? ' zy' : ''}">${D.steps.map((s, i) => `<span data-i="${i}" class="${s.ch === ' ' ? 'sp' : s.ch === '\n' ? 'nl' : ''}">${s.ch === '\n' ? '↵' : s.ch === ' ' ? '&nbsp;' : esc(s.show ?? s.ch)}</span>${s.ch === '\n' ? '<wbr>' : ''}`).join('')}</div>`;
   box.innerHTML = `<div class="row" style="justify-content:space-between"><b>${esc(l.t)}</b><span class="muted small">${esc(l.d || '')}</span></div>
     ${tg}
     <div class="hint" id="hint"></div>
@@ -611,7 +684,7 @@ function drawDrill() {
     const usable = l.mode === 'zy' ? !!KEYS[code]?.zy && code !== 'Space' : l.mode === 'pad' ? /^Numpad/.test(code) : !!charOfCode(l.mode, code) && !/Space|Shift/.test(code) && (l.mode !== 'num' || /^Digit/.test(code));
     if (!usable) return;
     k.style.cursor = 'pointer'; k.title = '點一下：反覆練這個鍵';
-    k.onclick = () => startDrill(customLesson(l.mode, [code], '單鍵反覆練習'));
+    k.onclick = () => { startDrill(customLesson(l.mode, [code], '單鍵反覆練習')); seeBox(box); };
   });
   paint();
 }
@@ -651,12 +724,22 @@ function speed(n, sec) {
 }
 const IGNORE = new Set(['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab', 'Escape', 'NumLock']);
 document.addEventListener('keydown', e => {
-  if (!D || D.done || !$('#drill') || document.activeElement?.tagName === 'TEXTAREA' || document.activeElement?.tagName === 'SELECT') return;
+  if (!D || !$('#drill') || onCtrl(e)) return;
   if (IGNORE.has(e.key) || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (D.done) {   // 練完了：Enter 再練一次（隔 0.3 秒，免得最後一鍵就是 Enter 的課，成績一閃就不見）
+    if (e.key === 'Enter' && !e.repeat && Date.now() - D.doneAt > 300) { e.preventDefault(); startDrill(D.l); }
+    else if (e.key === ' ') e.preventDefault();
+    return;
+  }
   const s = D.steps[D.i]; if (!s) return;
   e.preventDefault();
-  if (e.key === 'Process' || e.isComposing) { $('#hint').innerHTML = '<span style="color:var(--bad)">偵測到中文輸入法：請切換成英文輸入（Windows 按 Shift，Mac 按 Caps Lock 或 Ctrl+空白鍵）</span>'; return; }
-  if (!D.t0) D.t0 = Date.now();
+  if (e.repeat) return;   // 按著不放，鍵盤會一直送同一個鍵：只算一次
+  const posKey = D.l.mode === 'zy' || D.l.mode === 'pad';   // 這兩種看按鍵的位置，不看打出什麼字
+  if (e.key === 'Process' || e.isComposing || (!posKey && e.key.length === 1 && e.key > '\u007f')) { $('#hint').innerHTML = '<span style="color:var(--bad)">偵測到中文輸入法：請切換成英文輸入（Windows 按 Shift，Mac 按 Caps Lock 或 Ctrl+空白鍵）</span>'; return; }
+  if (!posKey && e.key !== s.ch && /[a-z]/i.test(s.ch) && e.key.toLowerCase() === s.ch.toLowerCase() && e.getModifierState?.('CapsLock')) {
+    $('#hint').innerHTML = '<span style="color:var(--bad)">Caps Lock 開著，大小寫會相反：請按一下 Caps Lock 關掉，再打一次這個字。</span>'; return;
+  }
+  if (!D.t0) { D.t0 = Date.now(); seeBox($('#drill')); }
   D.keys++;
   let ok;
   if (D.l.mode === 'zy') ok = e.code === s.code;
@@ -674,27 +757,25 @@ document.addEventListener('keydown', e => {
   paint();
 });
 function finish() {
-  D.done = true;
+  D.done = true; D.doneAt = Date.now();
   const sec = (Date.now() - D.t0) / 1000, acc = Math.round((D.keys - D.err) / D.keys * 100), sp = speed(D.steps.length, sec), v = parseInt(sp);
   const goal = { en: 25, num: 90, pad: 120, zy: D.l.keys === 'CHARS' ? 25 : 70 }[D.l.mode];
   const stars = (acc >= 90 ? 1 : 0) + (acc >= 97 ? 1 : 0) + (acc >= 95 && v >= goal ? 1 : 0);
-  const r = S.l[D.l.id] || {}; if (!D.l.custom) S.l[D.l.id] = { best: Math.max(r.best || 0, v), acc: Math.max(r.acc || 0, acc), stars: Math.max(r.stars || 0, stars), n: (r.n || 0) + 1, unit: sp.replace(/^\d+\s*/, '') }; save();
+  const r = S.l[D.l.id] || {}; if (!D.l.custom) S.l[D.l.id] = { best: Math.max(r.best || 0, v), acc: Math.max(r.acc || 0, acc), stars: Math.max(r.stars || 0, stars), n: (r.n || 0) + 1, unit: sp.replace(/^\d+\s*/, '') };
   save();
   const box = $('#drill'), next = LESSONS[LESSONS.indexOf(D.l) + 1];
   const missed = Object.entries(D.missCodes).filter(([c]) => !/Space|Shift/.test(c)).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([c]) => c);
   box.insertAdjacentHTML('afterbegin', `<div class="result${stars < 2 ? ' meh' : ''}"><div class="big">${sp}・正確率 ${acc}%</div>
     <div class="stars" style="font-size:1.3rem">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
-    <p class="small" style="margin:4px 0 10px">${stars === 3 ? '很棒！可以進下一課了。' : acc < 95 ? '先求準再求快：正確率到 95% 以上，再慢慢加快。' : `正確率很好，再練幾次，速度到 ${goal} ${sp.replace(/^\d+\s*/, '')} 就拿滿三顆星。`}</p>
+    <p class="small" style="margin:4px 0 10px">${stars === 3 ? '很棒！可以進下一課了。' : starTip(acc, v, goal, sp.replace(/^\d+\s*/, ''))}</p>
     <div class="row"><button class="btn primary" id="again">再練一次（Enter）</button>${missed.length ? `<button class="btn" id="miss">加強剛剛按錯的鍵：${missed.map(c => esc(keyLabel(D.l.mode, c))).join(' ')}</button>` : ''}${!D.l.custom && next && next.mode === D.l.mode && stars >= 2 ? `<button class="btn" id="next">下一課：${esc(next.t)}</button>` : ''}</div>
     ${!D.l.custom && stars < 2 ? '<p class="small muted" style="margin:8px 0 0">拿到兩顆星（正確率 97% 以上）再進下一課，基礎會比較穩。</p>' : ''}</div>`);
   $('#miss') && ($('#miss').onclick = () => startDrill(customLesson(D.l.mode, missed, '加強')));
   $('#again').onclick = () => startDrill(D.l);
   $('#next') && ($('#next').onclick = () => openLesson(next.id));
-  const onEnter = e => { if (e.key === 'Enter' && D?.done) { document.removeEventListener('keydown', onEnter); startDrill(D.l); } };
-  setTimeout(() => document.addEventListener('keydown', onEnter), 300);
   drawList(); drawWeak(D.l.mode);
 }
-function openLesson(id) { S.cur = id; save(); const l = lessonOf(id); if (location.hash !== '#' + l.mode) location.hash = l.mode; else { drawList(); startDrill(l); } }
+function openLesson(id) { S.cur = id; save(); const l = lessonOf(id); if (location.hash !== '#' + l.mode) location.hash = l.mode; else { drawList(); startDrill(l); seeBox($('#drill')); } }
 
 /* ================= 點字（國語點字・六鍵點字機） =================
    點位對照查證：國立臺灣圖書館《國語點字自學手冊》、臺北市立啟明學校點字科目教材附件 5「國語點字一覽表」、
@@ -792,7 +873,7 @@ function brZ(c, t) {
 
 /* 課程 */
 const BR_ALLSYM = [...Object.keys(BR_INIT).filter(s => !'ㄐㄑㄒ'.includes(s)), ...'ㄐㄑㄒ', ...Object.keys(BR_FIN), ...Object.keys(BR_COMB), ...Object.keys(BR_TONE)];
-const BR_WORDS = [['點字', 'ㄉㄧㄢˇ ㄗˋ'], ['知識', 'ㄓ ㄕˊ'], ['吃飯', 'ㄔ ㄈㄢˋ'], ['自私', 'ㄗˋ ㄙ'], ['學校', 'ㄒㄩㄝˊ ㄒㄧㄠˋ'], ['老師', 'ㄌㄠˇ ㄕ'], ['音樂', 'ㄧㄣ ㄩㄝˋ'],
+const BR_WORDS = [['點字', 'ㄉㄧㄢˇ ㄗˋ'], ['知識', 'ㄓ ㄕˋ'], ['吃飯', 'ㄔ ㄈㄢˋ'], ['自私', 'ㄗˋ ㄙ'], ['學校', 'ㄒㄩㄝˊ ㄒㄧㄠˋ'], ['老師', 'ㄌㄠˇ ㄕ'], ['音樂', 'ㄧㄣ ㄩㄝˋ'],
   ['電腦', 'ㄉㄧㄢˋ ㄋㄠˇ'], ['鍵盤', 'ㄐㄧㄢˋ ㄆㄢˊ'], ['早安', 'ㄗㄠˇ ㄢ'], ['你好', 'ㄋㄧˇ ㄏㄠˇ'], ['台灣', 'ㄊㄞˊ ㄨㄢ'], ['朋友', 'ㄆㄥˊ ㄧㄡˇ'], ['今天', 'ㄐㄧㄣ ㄊㄧㄢ'],
   ['公雞', 'ㄍㄨㄥ ㄐㄧ'], ['其次', 'ㄑㄧˊ ㄘˋ'], ['習俗', 'ㄒㄧˊ ㄙㄨˊ'], ['應用', 'ㄧㄥˋ ㄩㄥˋ'], ['國家', 'ㄍㄨㄛˊ ㄐㄧㄚ'], ['青蛙', 'ㄑㄧㄥ ㄨㄚ'], ['小鳥', 'ㄒㄧㄠˇ ㄋㄧㄠˇ'],
   ['思想', 'ㄙ ㄒㄧㄤˇ'], ['因此', 'ㄧㄣ ㄘˇ'], ['可是', 'ㄎㄜˇ ㄕˋ'], ['幸運', 'ㄒㄧㄥˋ ㄩㄣˋ'], ['潛能', 'ㄑㄧㄢˊ ㄋㄥˊ'], ['運動', 'ㄩㄣˋ ㄉㄨㄥˋ'], ['考試', 'ㄎㄠˇ ㄕˋ'],
@@ -958,7 +1039,7 @@ function brSuggest() { const i = L_BR.findIndex(l => !(S.br.l[l.id]?.stars >= 2)
 function brList() {
   const first = brSuggest();
   $('#brl').innerHTML = L_BR.map((l, i) => `<button type="button" class="ls${i === B.mi ? ' cur' : ''}" data-bl="${i}"><span>第 ${i + 1} 課 ${brStars(l.id)}${i === first ? ' <b style="display:inline;color:var(--seal)">← 建議</b>' : ''}</span><b>${esc(l.t)}</b>${S.br.l[l.id] ? `<span>最佳 ${S.br.l[l.id].best} ${esc(S.br.l[l.id].unit)}・${S.br.l[l.id].acc}%</span>` : ''}</button>`).join('');
-  $$('#brl [data-bl]').forEach(b => { b.onclick = () => { B.mi = +b.dataset.bl; brStart(L_BR[B.mi]); $('#bp').focus({ preventScroll: true }); $('#bp').scrollIntoView({ block: 'nearest' }); }; });
+  $$('#brl [data-bl]').forEach(b => { b.onclick = () => { B.mi = +b.dataset.bl; brStart(L_BR[B.mi]); $('#bp').focus({ preventScroll: true }); seeBox($('#bp')); }; });
 }
 function brMenu() {
   if (B.mi == null || B.mi >= brMenuItems().length) B.mi = brSuggest();
@@ -975,7 +1056,7 @@ function brMenuMove(k) {
 }
 function brMenuGo() {
   const it = brMenuItems()[B.mi];
-  if (it.l) { brStart(it.l); $('#bp').scrollIntoView({ block: 'nearest' }); } else if (it.v) brView(it.v); else say(BR_HELP + brMenuSay());
+  if (it.l) { brStart(it.l); seeBox($('#bp')); } else if (it.v) brView(it.v); else say(BR_HELP + brMenuSay());
 }
 
 /* 練習 */
@@ -1066,7 +1147,7 @@ function brFinish() {
   const goal = D.l.kind === 'sym' ? 25 : 8;
   const stars = acc >= 95 && num >= goal ? 3 : acc >= 90 ? 2 : 1;
   const r = S.br.l[D.l.id] || { best: 0, stars: 0 };
-  if (!D.l.custom) { S.br.l[D.l.id] = { best: Math.max(r.best || 0, num), unit, stars: Math.max(r.stars || 0, stars), acc }; }
+  if (!D.l.custom) { S.br.l[D.l.id] = { best: Math.max(r.best || 0, num), unit, stars: Math.max(r.stars || 0, stars), acc: Math.max(r.acc || 0, acc) }; }
   save();
   const missed = Object.keys(D.miss), next = L_BR[L_BR.indexOf(D.l) + 1];
   $('#bp').innerHTML = `<div class="result${stars < 2 ? ' meh' : ''}"><div class="big">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}　${sp}・正確率 ${acc}%</div>
@@ -1265,7 +1346,7 @@ authorization of the copyright holder.
 
 SPDX-License-Identifier: Unicode-3.0
 */
-const CJ_DATA = '的HAPI是AMYO一M不MF有KB在KLG我HQI人O這YYMR了NN個OWJR以VIO會OMWA大K為IKNF來DOO要MWV中L國WIRM到MGLN他OPD就YFIKU們OAN上YM可MNR也PD年OQ時AGDI生HQM學HBND出UU能IBPP台IR之INO對TGDI多NINI成IHS用BQ都JANL家JMSO過YBBR說YRCRU所HSHML得HOAMI地GPD後HOVIE而MBLL自HBU作OHS行HOMMN下MY十J於YSOY法EGI你ONF好VND與HXYC發NONHE經VFMVM子ND天MK那SQNL現MGBUU方YHS沒ENE分CSH公CI看HQBU和HDR因WK民RVP動HGKS很HOAV如VR本DM還YWLV前TBLN去GI小NC部YRNL麼IDVI長SMV主YG開ANMT然BKF業TCTD文YK心P者JKA事JLLN面MWYL新YDHML政MMOK當FBRW其TMMC但OAM同BMR日A三MMM定JMYO工MLM最ASJE及NHE實JWJC員RBUC理MGWG高YRBR樣DTGE將VMBDI著TJKA二MM外NIY體BBTWT間ANA種HDHJG些YPMM進YOG想DUP市YLB意YTAP電MBWU力KS關ANVIT教JDOK性PHQM只RC重HJWG點WFYR全OMG問ANR由LW應IGP灣EVFN美TGK內OB果WD資IOBUC表QMV道YTHU機DVII起GORU已SU位OYT等HGDI或IRM加KSR情PQMB做OJRK比PP裡LWG立YT兩MLBO化OP第HNLH提QAMO合OMR相DBU正MYLM場GAMH度ITE題AOMBC無OTF明AB目BU常FBRLB從HOOOO此YMP月B並TTC使OJLK社IFG五MDM委HDV名NIR期TCB代OIP更MLWK計YRJ今OIN知OKR式IPM四WC被LDHE老JKP各HER建NKLQ像ONAO水E入OH次IMNO保ORD活EHJR什OJ再MGB物HQPHH回WR產YHHQM讓YRYRV才DH影AFHHH院NLJMU北LMP統VFYIU利HDLN路RMHER己SU金C區SRRR原MHAF品RRR她VPD通YNIB該YRYVO展STV手Q把QAU報GJSLE觀TGBUU話YRHJR設YRHNE少FH受BBE百MA特HQGDI處YPHEN書LGA案JVD片LLML東DW女V覺HBBUU選YRUC真JBMC又NK頭MTMBC接QYTV解NBSHQ先HGHU程HDRHG數LVOK任OHG感IRP結VFGR身HXH至MIG認YRSIP研MRMT師HRMLB則BCLN務NHOKS別RSLN變VFOK每OWYI導YUDI給VFOMR管HJRR候OLNK較JJYCK議YRTGI府IODI太KI跟RMAV光FMU權DTRG總VFHWP平MFJ打QMN何OMNR見BUHU車JWJ西MCW八HO放YSOK六YC九KN示MMF視IFBUU世PT完JMMU元MMU辦YJKSJ非LMYYY它JP樂VID畫LGWM基TCG幾VIHI交YCK向HBR商YCBR量AMWG論YROMB許YROJ近YHML氣ONFD請YRQMB制HBLN安JV網VFBTV育YIB運YBJJ改SUOK界WOLL究JCKN整DKMYM傳OJII山U術HOICN萬TWLB望YBHG費LNBUC調YRBGR共TC義TGHQI反HE單RRWJ海EOWY校DYCK信OYMR指QPA專JIDI造YHGR司SMR推QOG考JKYS求IJE組VFBM色NAU未JD必PH林DD科HDYJ空JCM記YRSU件OHQ七JU系HVIF直JBMM演EJMC團WJII規QOBUU口R參IIIH風HNHLI難TOOG類FKMBC價OMWC強NILI卻CRSL眾WLOOO除NLOMD友KE帶KPBLB連YJWJ決EDK且BM需MBMBL張NSMV收VLOK音YTA流EYIU告HGR清EQMB形MTHHH持QGDI創ORLN始VIR容JCOR愛BBPE服BSLE達YGTQ南JBTJ陳NLDW格DHER際NLBOF局SSR取SJE治EIR字JND走GYO門AN黨FBRWF紀VFSU講YRTTB球MGIJE希KKLB包PRU便OMLK條OLOD花TOP具BMMC算HBUT言YMMR標DMWF華TMTJ環MGWLV即AISL續VFGWC查DAM助BMKS住OYG兒HXHU錄CVNE濟EYX質HLBUC戰RJI士JM醫SEMCW往HOYG投QHNE聽SGJWP聯SJVIT供OTC快PDK舉HCQ訊YRNJ照ARF白HA邊YHUS馬SQSF料FDYJ技QJE境GYTU線VFHAE象NAPO項MMBC聲GESJ夠NNPR節HAIL寫JHXF消EFB型MNG語YRMMR病KMOB嗎RSQF剛BULN孩NDYVO吃RON千HJ轉JJJII怎HSP驗SFOMO營FFBRR約VFPI園WGRV滿ETLB命OMRL例OMNN親YDBUU爭BSD神IFLWL易APHH預NNMBC源EMHF另RKS功MKS集OGD確MROBG找QI思WP態IPP圖WRYW念OINP客JHER失HQO藝TGII引NL據QYPO修OLOH識YRYIA雖RIOG步YLMH買WLBUC隊NLTPO呢RSP錢CII須HHMBC支JE英TLBK聞ANSJ備OTHB討YRDI況ERHU號RSYPU軍BJWJ施YSOPD史LK曾CWA遊YYSD王MG陸NLGCG廣ITMC效YKOK興HXBC試YRIPM深EBCD存KLND版LLHE朋BB份OCSH落TEHR李DND率YIOJ根DAV官JRLR黃TMWC習SMHA星AHQM準EGJ首THBU早AJ增GCWA半FQ底IHPM腦BVVW歡TGNO精FDQMB協JKSS顯AFMBC縣BFHVF響VLYTA站YTYR遠YGRV德HOJWP低OHPM段HJHNE談YRFF男WKS領OIMBC構DTTB課YRWD護YRTOE級VFNHE雄KIOG眼BUAV吧RAU列MNLN證YRNOT稱HDBGB策HDB死MNP啊RNLR讀YRGWC透YHDS農TWMMV歷MDYLM係OHVF製HNYHV熱GIF越GOIV土G喜GRTR限NLAV族YSOOK財BCDH斯TCHML賽JTCC布KLB否MFR拉QYT離YBOG極DMEM角NBG景AYRF器RRIKR般HYHNE媽VSQF斷VIHML劃LMLN檢DOMO足RYO企OYLM裝VGYHV食OIAV甚TMMV採QBD似OVIO依OYHV亞MLLM配MWSU拿OMRQ克JRHU乎HFD叫RVL輕JJMVM席ITLB值OJBM錯CTA拍QHA排QLMY群SRTQ差TQM超GOSHR仍ONHS班MGILG母WYI防NLYHS留HHW館OIJRR獲KHTOE劇YOLN職SJYIA狀VMIK勢GIKS適YYCB授QBBE故JROK假ORYE息HUP城GIHS隨NLYKB維VFOG評YRMFJ某TMD免NAHU負NBUC勞FFBKS古JR青QMB責QMBUC昨AHS阿NLMNR願MFMBC票MWMMF房HSYHS令OINI害JQMR火F換QNBK居SJR簡HANA切PSH致MGOK注EYG速YDL嚴RRMMK晚ANAU福IFMRW父CK健ONKQ警TKYMR細VFW室JMIG歲YMIHH送YTK幫GIHAB模DTAK飛NOHTO店IYR股BHNE黑WGF謝YRHHI屬SYYI初LSH爾MFBK養TOIAV補LIJB待HOGDI石MR概DAIU卡YMY積HDQMC香HDA層SCWA賣GWLC擔QNCR練VFDWF紅VFM戲YTI繼VFVVI鄉VHIIL省FHBU終VFHEY廠IFBK若TKR益TCBT玩MGMMU破MRDHE媒VTMD掉QYAJ獨KHWLI哪RSQL您OFP歌MRNO款GFNO久NO減EIHR獎VIIK執GJKNI洲EILL善TGTR編VFHSB旅YSOHV括QHJR貨OPBUC絕VFSHU止YLM察JBOF審JHDW雙OGE詞YRSMR訴YRHMY油ELW印HPSL味RJD夫QO苦TJR擊JEQ奇KMNR置WLJBM詩YRGDI壓MKG優OMBE衛HODQN險NLOMO織VFYIA周BGR升HT測EBCN素QMVIF訪YRYHS停OYRN律HOLQ港ETCU笑HHK宣JMAM充YIHU異WTC藥TVID巴AU療KKCF購BCTTB顧HGMBC戶HS血HBT銀CAV午OJ播QHDW範HJJU復HOOAE蘭TANW均GPIM章YTAJ樹DGTI座IOOG派EHHV刻YOLN僅OTLM趣GOSJE志GP針CJ傷OOAH擇QWLJ草TAJ野WGNIN夜YONK域GIRM波EDHE密JPHU倒OMGN典TBC禮IFTWT介OLL缺OUDK銷CFB訓YRLLL築HMND材DDH億OYTP慢PAWE富JMRW答HOMR短OKMRT里WG羅WLVFG核DYVO移HDNIN舞OTNIQ謂YRWB登NOMRT突JCIK童YTWG臨SLORR良IAV河EMNR酒EMCW吸RNHE智ORA軟JJNO雜YDOG央LBK永INE怕PHA普TCA退YAV互MVNM降NLHEQ競YUYTU障NLYTJ春QKA署WLJKA順LLLC吳RVNK木D島HAYU庭INKG尼SP休OD追YHRR榮FFBD疑PKNIO陽NLAMH溫EWOT背LPB筆HLQ跑RMPRU判FQLN副MWLN句PR抗QYHN困WD階NLPPA承NNQO攝QSJJ葉TPTD誰YROG輸JJOMN稅HDCRU左KM圍WDMQ皮DHE米FD付ODI弟CNLH龍YBYSP略WHER塊GHI街HOGGN竟YTAHU享YRND竹H唱RAA釋HDWLJ歐SRNO岸UMMJ威IHMV魚NWF爸CKAU附NLODI毒QMWYI套KSMI妳VNF樓DLWV零MBOII漸EJJL徵HOUGK週YBGR楚DDNYO述YIJC額JRMBC亦YLNC博JIBI板DHE貴LMBUC康ILE控QJCM緊SEVIF餐YEOIV村DDI蘇TNFD微HOUUK餘OIOMD寶JMUC痛KNIB鳥HAYF牛HQ麗MMBBP革TLJ懷PYWV盡LMFBT殺KCHNE申LWL宜JBM婦VSMB慮YPWP漢ETLO壞GYWV舊TOGX京YRF曲TW訂YRMN鐵CJIG啦RQYT亂BBU哥MRNR腳BCRL尋SMMRI朝JJB坐OOG右KR洋ETQ雨MLBY避YSRJ盤HEBT彈NRRJ鼓GTJE怪PEG航HYYHN婚VHPA急NSP季HDND救IEOK衝HOHGN染END遭YTWA彩BDHHH私HDI屋SMIG拜HQMQJ批QPP毛HQU納VFOB冷IMOII亮YRBU靈MBRRM呼RHFD架KRD隻OGE武MPYLM篇HHSB翻HWSMM檔DFBW探QBCD堂FBRG庫IJWJ恐MNP江EM秀HDNHS茶TOD肉OBO融MBLMI宗JMMF延NKHYM畢WTJ幣FKLB迷YFD飯OIHE勵MBKS幹JJOMJ激EHSK守JDI藏TIMS監SIBT靜QBBSD紙VFHVP症KMYM逐YMSO船HYCR勝BFQS散TBOK誤YRRVK危NMSU遇YWLB牌LLHHJ忙PYV複LOAE跳RMLMO靠HGRLY藉TQDA佳OGG析DHML序ININ售OGR仁OMM按QJV尤IKU迎YHVL雲MBMMI兵OMC烈MNF劉HCLN估OJR州ILIL鐘CYTG沙EFH衣YHV豐UJMRT輔JJIJB綠VFVNE籍HQDA既AIMVU鎮CJBC陣NLJWJ穿JCMVH惡MMP頁MBUC幕TAKB努VEKS露MBRMR擴QITC湖EJRB禁DDMMF招QSHR菜TBD蔡TBOF奧HBK遺YLMC予NINN偏OHSB犯KHSU田W賴DLSHC幸GTJ尚FBR載JIJWJ擁QYVG貼BCYR臉BOMO攻MOK含OINR啟HROK潮EJJB射HHDI愈OMBP旁YBYHS培GYTR頻YHMBC碼MRSQF夢TWLN乾JJON趕GOAMJ歸HMSMB慧QJSMP驚TKSQF掌FBRQ盛ISBT熟YIF賞FBRBC索JBVIF忘YVP暴ATCE端YTUMB固WJR揮QBJJ慶IXE純VFPU睡BUHJM邀YHSK圓WRBC敗BCOK紛VFCSH替QOA廳ISGP搞QYRB溝ETTB喝RAPV患LLP獻YBIK詢YRPA促ORYO伊OSK楊DAMH硬MRMLK棒DQKQ符HODI浪EIAV肯YMB韓JJDMQ績VFQMC觸NBWLI聖SRHG束DL罪WLLMY尊TWDI森DDD雅MHOG游EYSD玉MGI幅LBMRW燈FNOT挑QLMO擬QPKO隆NLHEM蓋TGIT敢MJOK宮JRHR刊MJLN夏MUHE屆SUG鏡CYTU距RMSS召SHR呈RHG蟲LILII麻IJCC貿HHBUC漫EAWE佛OLLN堅SEG鍵CNKQ洗EHGU醒MWAHM植DJBM抽QLW瑞MGUMB災VVF違YDMQ盟ABBT廢INOE輪JJOMB棄YITD尺SO呀RMVH唯ROG抱QPRU嘛RIJC懂PTHG泰QKE脫BCRU倫OOMB胡JRB紹VFSHR祖IFBM妹VJD繁OKVIF頓PUMBC牠HQPD隔NLMRB秋HDF姓VHQM雪MBSM誌YRGP漲ENSV譯YRWLJ伯OHA爆FATE頂MNMBC途YOMD慣PWJC寬JTBI輯JJRSJ儘OLMT聚SEOOO溪EBVK弱NMNIM映ALBK握QSMG穩HDBMP援QBME遍YHSB累WVIF嘉GRTR橋DHKB哲QLR折QHML珍MGOHH震MBMMV川LLL燒FGGU操QRRD絲VFVIF損QRBC癌KRRU憶PYTP牙MVDH顏YHMBC隱NLBMP封GGDI蛋NOLMI覽SWBUU哈ROMR閒ANB巧MMVS鮮NFTQ涉EYLH彼HODHE敏OYOK搭QTOR雷MBW君SKR佔OYR抓QHLO礎MRDDO稍HDFB奏QKHK裁JIYHV礙MRPKO閱ANCRU迫YHA末DJ淡EFF狗KHPR孔NDU忽PHP混EAPP巨SS簽HOMO券FQSH辛YTJ誠YRIHS床ID縮VFJOA飲OINO亡YV賓JMHC秘HDPH麵JNMWL董THJG藍TSIT惠JIP皆PPHA侵OSME趨GOPUU刑MTLN殊MNHJD刺DBLN塑TBG污EMMS乏HINO廿T冠BMUI姐VBM暫JLA振QMMV擾QMBE殘MNII措QTA喔RSMG胞BPRU邦QJNL佈OKLB堆GOG骨BBB吉GR兼TXC妻JLV汽EOMN搶QOIR桌YAD忠LP籌HGNI俗OCOR幼VIKS貝BUC冰IME莫TAK借OTA焦OGF俊OICE欣HLNO鄭TKNL窗JCHWK耳SJ儀OTGI尾SHQU坡GDHE帝YBLB丁MN掛QGGY圈WFQU旗YSOTC潛EMUA牆VMGOW薪TYDL沈ELBU忍SIP澤EWLJ偶OWLB緣VFVNO擺QWLP悲LYP梅DOWY煩FMBC偷OOMN諾YRTKR衡HONKN宿JOMA仔OND鬆SHDCI暗AYTA偉ODMQ罰WLYRN鬥LN抵QHPM弄MGT干MJ郭YDNL厚MAND齊YX琴MGOIN憲JQMP宅JHP莊TVMG租HDBM塞JTCG煙FMWG摩IDQ描QTW桃DLMO雞BKOG寄JKMR捷QJLO遷YMWU惜PTA虛YPTM註YRYG揚QAMH烏HRYF漁ENWF勇NBKS伴OFQ婆EEV糖FDILR徒HOGYO爛FANW聊SJHHL齡YUOII魯NWFA緩VFBME兄RHU輩LYJWJ碰MRTTC蠻VFLMI旦AM逃YLMO乃NHS寧JPBN洪ETC嫌VTXC徐HOOMD朱HJD池EPD巢VVWD儲OYRA孫NDHVF松DCI默WFIK峰UHEJ督YEBU冬HEY娘VIAV濃ETWV瞭BUKCF蓮TYJJ跨RMKMS輝FUBJJ氏HVP諸YRJKA飾OIOLB搖QBOU倍OYTR粉FDCSH鳳HNMAF袋OPYHV刀SH絡VFHER鋼CAPP顆WDMBC敬TROK卷FQSU祥IFTQ帳LBSMV阻NLBM捕QIJB頗DEMBC覆MWHOE碟MRPTD丟HGI洞EBMR奶VNHS戀VFP洛EHER咖RKSR虎YPHU匯SEOG疾KOK甲WL捐QRB傾OPMC診YROHH賺BCTXC吟ROIN欲CRNO併OTT麥JONI凡HNI敦YDOK鬧LNYLB垃GYT豪YRBO圾GNHE淨EBSD契QHK槍DOIR詳YRTQ緒VFJKA址GYLM殖MNJBM炸FHS豬MOJKA冊BT炎FF髮SHIKK唐ILR託YRHP狂KHMG皇HAMG跡RMYLC鑑CSIT曉AGGU債OQMC償OFBC剩HPLN綜VFJMF掃QSMB酸MWICE耶SJNL憂MBPHE郵HMNL闆ANRRR扮QCSH屏STT浮EBND塔GTOR窮JCHHN乘HDLP辭BBYTJ貓BHTW貌BHHAU冒ABU妙VFH啡RLMY坦GAM湯EAMH泥ESP紐VFNG涵ENUE橫DTMC睛BUQMB晶AAA祝IFRHU伸OLWL嘴RYPB搜QHXE宋JD爺CKSJL宇JMD杯DMF貸OPBUC壇GYWM托QHP勒TJKS谷COR滑EBBB鬼HI毫YRBU寒JTCY津ELQ徑HOMVM熊IPF舍OMJR恩WKP液EYOK陰NLOII怨NUP肥BAU戴JIWTC鄰FQNL稿HDYRB祭BOMMF箱HDBU贊HUBUC沿ECR閉ANDH譬SJYMR罵WLSQF廟IJJB返YHE杜DG凱UTHN荷TOMR灰KF潔EQHF拒QSS吹RNO壽GNMI舒ORNIN澳EHBK翁CISM曰A扁HSBT謀YRTMD曼AWLE苗TW奮KOGW玲MGOII柯DMNR哭RRIK宏JKI陷NLNHX珠MGHJD羊TQ瓦MVNI籲HOBC柏DHA鼻HUWML魔IDHI墨WGFG脈BHHV販BCHE跌RMHQO踏RMEA肝BMJ甘TM繪VFOMA荒TYVU鞋TJGG沉EBHU嘗FBRPA串LL滋ETVI蹤RMHOO慈TVIP役HOHNE躍RMSMG番HDW泛EHIO盜EOBT膽BNCR誕YRNKM敵YBOK雕BROG耐MBDI扣QR尖FK昭ASHR趙GOFB彰YJHHH拆QHMY晨AMMV鎖CFBC仰OHVL瓶TTMVN銘CNIR菲TLMY丹BY朗IIB蹟RMQMC劑YXLN占YR插QHJX廚IGTI拔QIKK搬QHYE泡EPRU漂EMWF騙SFHSB貧CSHC瑪MGSQF芳TYHS膚YPWB陶NLPOU奈KMMF閣ANHER櫃DSLC貢MBUC騎SFKMR泉HAE巡YVVV准IMOG壯VMG昌AA昇AHT怡PIR賠BCYTR陪NLYTR眉AHBU蒙TBMO滅EIHF渡EITE毀HGHNE迴YWR幻VIS擠QYX繫JEVIF傑ONQD斤HML錦CHAB枝DJE勤TMKS循HOHJU崇UJMF鼠HXVYV淑EYFE側OBCN挖QJCN堡ODG壁SJG摸QTAK孟NDBT牧HQOK嚇RGCC姊VLXH戒IT剪TBNH牽YVBQ孝JKND胸BPUK偵OYBC赤GLNC閃ANO衰YWMV贏YRBBN薄TEII澎EGTH蘋TYHC豆MRT奪KOGI凍IMDW添EHKP暖ABME郎IINL蕭TLX賢SEBUC遲YSYQ慘PIIH疫KHNE螢FFBLI爬HOAU拼QTT憑IFP猛KHNDT氛ONCSH攤QTOG甜HRTM籃HSIT裂MNYHV輛JJMLB瓜HVIO駕KRSQF繳VFHSK稀HDKKB錫CAPH駐SFYG鍾CHJG疏NMYIU罷WLIBP膨BGTH淚EHSK涼EYRF割JRLN孤NDHVO恢PKF蔣TVMI捲QFQU悉HDP潤EANG猜KHQMB耀FUSMG辯YJYRJ赴GOY胎BIR拖QOPD尿SE凌IMGCE滾EYCV喊RIHR旋YSONO撞QYTG徹HOYBK吵RFH刪BTLN讚YRHUC喪GRRV聘SJLWS邁YTWB唸ROIP怒VEP爐FYPT貫WJBUC揭QAPV腸BAMH珊MGBT贈BCCWA粗FDBM奉QKQ腿BYAV厲MTWB獵KHVVV梁EID姑VJR糊FDJRB截JIOG蛇LIJP暑AJKA乳BDU艾TK撥QNOE遞YHYU填GJBC璃MGYUB莉THDN恨PAV膠BSMH勁MMKS碩MRMBC柔NHD碎MRYOJ伍OMDM玻MGDHE辨YJILJ漏ESMB呂RHR殼GNHNE函NUE薦TIXF迅YNJ丈JK慎PJBC刷SBLN臟BTIS縱VFHOO聰SJHWP幽UVII菸TYSY餅OITT盲YVBU芬TCSH糧FDAMG敘ODOK駛SFLK慾COP譽HCYMR允IHU榜DYBS彭GTHHH蹈RMBHX粒FDYT軌JJKN鴻EMHF棲DJLV淺EII脅KSKSB詹NCYMR撤QYBK卅TJ猶KHTCW岩UMR厭MABK紋VFYK飽OIPRU奔KJT逼YMRW龐IYBP譜YRTCA募TAKS腹BOAE梯DCNH吐RG欄DANW曆MDA耗QDHQU汗EMJ魂MIHI夾KOO沖EL姿IOV寺GDI裕LCOR埔GIJB埋GWG秒HDFH妨VYHS鋒CHEJ迪YLW賭BCJKA萊TDOO黎HHOE雇HSOG昆APP仙OU仲OL爽KKKK獄KHYRK濱EJMC磨IDMR賦BCMPM稻HDBHX蝶LIPTD朵HND抬QIR廷NKHG妥BV廖ISMH后HMR恆PMBM昏HPA糾VFVL井TT菌TWHD襲YPYHV脹BSMV暢LLAMH燃FBKF醉MWYOJ采BD俄OHQI胃WB于MD怖PKLB肚BG拓QMR颱HNIR騰BFQF鍋CBBR灌ETRG虧YGMMS邱OMNL蓄TYVW捉QRYO齒YMUOO脆BNMU蒐THI哀YRHV椅DKMR燕TLPF姻VWK嬰BCV泳EINE斑MGYKG仿OYHS滴EYCB壘WWWG墾BVG獅KHHRB牲HQHQM叔YFE繞VFGGU瓷IOMVN薩TNLM遙YBOU鹽SWBT慰SIP碗MRJNU旺AMG噴RJTC膜BTAK逢YHEJ棟DDW凝IMPKO廉ITXC憐PFDQ盧YPWBT耕QDTT歧YMJE袖LLW禪IFRRJ臣SLSL諮YRIOR遵YTWI挫QOOG騷SFEII腐IIOBO婷VYRN余OMD懶PDLC鹿IXP堪GTMV盒OMRT肌BHN肩HSB夕NI峽UKOO宙JLW煮JAF妝VMV撐QFBQ腰BMWV氧ONTQ娃VGG彎VFN羽SMSIM孕NSND霸MBTJB頒CHMBC佩OHNB飄MFHNI姆VWYI憤PJTC呆RD躲HHHND酷MWHGR禍IFBBR儒OMBB糟FDTWA粹FDYOJ叢TCTE餓OIHQI誘YRHDS疊WWWM盾HJBU銅CBMR扭QNG濫ESIT籠HYBP鮭NFGG猴KHONK恰POMR欠NO勸TGKS巷TCRU炒FFH濕EAVF茲TVII翠SMYOJ肅LX抑QHVL毅YOHNE悠OKP霧MBNHS綁VFQJL盼BUCSH坪GMFJ彷HOYHS挺QNKG葛TAPV寂JYFE欺TCNO削FBLN兆LMUO瘦KHXE磁MRTVI咬RYCK盈NSBT葆TORD胖BFQ扶QQO惱PVVW琳MGDD逛YKHG砍MRNO劍OOLN俱OBMC臭HUIK遜YNDF尌GTDI鴨WLHAF掩QKLU弊FKT祕IFPH蜜JPHI縫VFYHJ彿HOLLN嘆RTLO龜NXU惑IMP頸MMMBC犧HQTGS柱DYG趁GOOHH矣IOK愉POMN悅PCRU剝VELN瘋KHNI伏OIK礦MRITC夥WDNIN踐RMII瞧BUOGF斥HMY塵IPG捨QOMR紫YPVIF鑽CHUC擦QJBF哦RHQI偽OIKF娛VRVK潘EHDW帽LBABU悶ANP鳴RHAF貪OINC疼KHEY邏YWLG痕KAV彙VMBWD艦HYSIT筋HBKS謹YRTLM籤HOIM歉TCNO秩HDHQO緻VFMGK腫BHJG柴YPD獸RRIK乙NU浴ECOR茂TIH塗EDG柳DHHL糕FDTGF懼PBUG洽EOMR驅SFSRR肢BJE芝TINO摘QYCB懲HKP誼YRJBM蚊LIYK喻ROMN鋪CIJB矛NINH傅OIBI桶DNIB闊ANEHR憾PIRP喬HKRBR丘OM秦QKHD腔BJCM攜QUOB洩ELWP垂HJTM翼SMWTC悟PMMR湧ENBS潑ENOE眠BURVP慕TAKP伐OI坊GYHS釣CPI亭YRBN辣YJDL狼KHIAV囉RWLG乖HJLP褲LIJJ轟JJJJJ竊JCHDB械DIT汁EJ旨PA翅JESMM醜MWHI逝YQHL押QWL涯EMGG鷹IGHAF惟POG瑜MGOMN勃JDKS盃MFBT崩UBB漠ETAK勉NUKS吞HKR煌FHAG掘QSUU敲YBYE頃PMBC嗯RWKP昂AHVL闢ANSRJ彌NMFB擋QFBW盪EHBT灘ETOG逆YTU牢JHQ罹WLPOG烤FJKS賀KRBUC僑OHKB屈SUU稚HDOG倡OAA蒼TOIR寸DI遂YTPO訟YRCI衍HOEMN砲MRPRU綿VFHAB墓TAKG締VFYBB噸RPUC娜VSQL勾PI潰ELMC伙OF艱TOAV斜ODYJ諧YRPPA磚MRJII銳CCRU宴JAV寓JWLB疲KDHE肺BJB蒂TYBB淋EDD鈴COII兮CMVS扎QU酬MWILL驟SFSEO桑EEED嶼UHXC韻YARBC拋QKUS匹SC淘EPOU踢RMAPH蕾TMBW栗MWD棵DWD坑GYHN浩EHGR侯ONMK喚RNBK嫁VJMO悄PFB遣YLMR詮YROMG纖VFOIM旬PA炮FPRU蓬TYHJ斗YJ鄧NTNL躺HHFBR綱VFBTU郝GCNL箭HTBN晴AQMB軸JJLW撰QRUC拾QOMR倉OIAR催OUOG叛FQHE撲QTCO抹QDJ瘤KHHW煉FDWF忌SUP瓊MGNBE狹KHKOO懸BFP脂BPA曹TWA匆PKK碧MAMR葡TPIB魅HIJD匪SLMY范TESU黏HEYR諒YRYRF壟YPG誇YRKMS赫GCGLC悔POWY慌PTYU晉MIIA馨GEHDA卓YAJ扯QYLM帥HRLB逸YNUI鬱DDBUH庸ILB盆CSHT蕩TEAH藤TBFE哩RWG僚OKCF裸LWD螺LIWVF框DSMG醬VIMCW娟VRB祇IFHVP寵JYBP砂MRFH莎TEFH撒QTBK卑HHJ撫QOTF吊RLB潭EMWJ廊IIIL卵HHSLI桂DGG罐OUTRG晃AFMU暨AUAM劫GIKS鷲YUHAF拳FQQ掙QBSD愁HFP澄ENOT傻OHCE舌HJR櫻DBCV云MMI膀BYBS劣FHKS寮JKCF桿DAMJ辜JRYTJ僱OHSG賄BCKB礁MROGF雀FOG犬IK詐YRHS抄QFH啥ROMR栽JID髒BBTMT傲OGSK謠YRBOU吾MMR窩JCBBR駁SFKK碑MRHHJ閩ANLMI輻JJMRW逮YLE萄TPOU樑DEID戈I恭TCP渴EAPV枯DJR蝦LIRYE罕BCMJ郊YKNL爵BWLI貞YBUC屍SMNP灑EMMP矮OKHDV裔YVBCR芭TAU笨HDM樸DTCO汰EKI倆OMLB瀏EHCN饋OILMC坤GLWL祈IFHML俠OKOO征HOMYM衷YLHV纏VFIWG篩HHRB扇HSSMM腎SEB鵝HIHAF魏HVHI諷YRHNI妮VSP溜EHHW瑚MGJRB棋DTMC羞TQNG翔TQSMM鈔CFH喘RUMB葬TMPT傘OOOJ訝YRMVH彥YHHHH汪EMG寞JTAK蜂LIHEJ殿SCHNE釐JKMWG陵NLGCE祿IFVNE狠KHAV蝴LIJRB謊YRTYU秉HDL屁SPP曝AATE陌NLMA顛JCMBC碳MRUMF兔NUI履SHOE瑰MGHI翰JJOSM漆EDOE窄JCHS罩WLYAJ巫MOO臥SLO淵ELXL拚QIT玫MGOK茫TEYV趟GOFBR梨HND嶺UOIC崗UBTU棘DBDB眷FQBU仇OKN遮YITF蒸TNEF澡ERRD廁IBCN殷HSHNE缽OUDM臂SJB檳DJMC剖YRLN棉DHAB甫IJB筒HBMR麟IPFDQ穀GDHNE豈UMRT稽HDIUA矩OKSS邪MHNL甄MGMVN杉DHHH蔬TNMU瞬BUBBQ湊EQKK埃GIOK夷KN淹EKLU哇RGG吻RPHH錶CQMV棚DBB鼎BUVML虐YPSM呵RMNR撿QOMO憩HUP緝VFRSJ玄YVI恥SJP勿PHH婉VJNU鵬BBHF凸BSS囊JBRRV臘BVVV卦GGY霍MBOG嬌VHKB昔TA轄JJJQR卸OMSL弦NYVI軒JJMJ舟HBYI矚BUSYI辱MVDI賊BCIJ宰JYTJ佐OKM賜BCAPH畏WMV逾YOMN鞭TJOMK披QDHE萍TEMJ濤EGNI釀MWYRV淪EOMB虹LIM妓VJE菁TQMB琪MGTMC霞MBRYE兇UKHU齣YUPR紗VFFH紓VFNIN摔QYIJ伺OSMR踩RMBD吋RDI癮KNLP丸KNI愚WBP泊EHA馮IMSQF枚DOK兌CRHU慨PAIU烘FTC欽CNO擎TKQ嬉VGRR噓RYPM沾EYR嚐RFBA闖ANSQF芽TMVH蒲TEIB芒TYV謬YRSMH膩BIPC脊FCB僵OMWM迄YON卿HHAIL廈IMUE歇AVNO馳SFPD擅QYWM繩VFRXU惹TKRP椰DSJL蛙LIGG捧QQKQ煤FTMD陀NLJP捏QHXM奴VE鍊CDWF旱AMJ蕙TJIP疆NGMWM菊TPFD橘DNHB戚IHYMF銜HOCMN唇MVR溼EMVG蝕OILMI誓QLYMR咱RHBU穎PDMBC蔚TSFI宛JNIU郁KBNL舖ORIJB謎YRYFD竿HMJ岡BTU刮HRLN寡JMCH漿VIE鯨NFYRF睜BUBSD叉EI艘HYHXE梭DICE鮑NFPRU飆IKHNI歹MNI笛HLW撈QFFS攬QSWU侶ORHR姜TGV拘QPR肖FB凶UK仗OJK槽DTWA飼OISMR溯ETUB艷UTNAU卜Y帕LBHA啤RHHJ蔓TAWE妃VSU墊GIG睹BUJKA堤GAMO琉MGYIU濾EYPP裹YWDV勘TVKS亨YRNN渾EBJJ鉅CSS鉛CCR謙YRTXC犀SYYQ熙SUF肇HKLQ株DHJD饒OIGGU姚VLMO鶯FFBHF簿HEII胚BMFM攀DDKQ浦EIJB町WMN燙EHF艇HYNKG屯PU碌MRVNE喉RONK壺GBLM掀QHLO甦MKHQM挨QIOK焉MYLF汙EMD餵OIWMV挽QNAU腕BJNU貶BCHIO丙MOB焚DDF抖QYJ堵GJKA嫩VDLK鷺RRHAF撼QIRP匠SHML畜YVIW辰MMMV蠢QKALI醇MWYRD曬AMMP燥FRRD燦FYED摧QUOG肆SILQ筍HPA熬GKF禦HLMMF冤BNUI傍OYBS賈MWBUC傢OJMO驕SFHKB椒DYFE倦OFQU勳HFKS煞NKF薯TWLA哉JIR詠YRINE靡IDLMY榔DIIL隸DFLE蝸LIBBR穫HDTOE徽HOUFK竭YTAPV靖YTQMB禽OYUB蟹NQLMI瞻BUNCR襯LYDU雛PUOG噪RRRD蟻LITGI佑OKR瑩FFBMG癒KOMP岳OMU釘CMN攔QANW蘆TYPT划ILN磯MRVII宵JFB酵MWJKD鹹YWIHR腺BHAE薛THRJ嘲RJJB爪HLO癡KPKO瑟MGPH聳HOSJ豔UTGIT萎THDV脾BHHJ琵MGPP嬤VIDI覓BBUU掏QPOU庚ILO菇TVJR弘NI舅HXWKS煎TBNF浸ESME娶SEV羨TGENO紮DUVIF紳VFLWL雌YMPOG姨VKN頑MUMBC暈ABJJ蔽TFBK弗LLN膏YRBB懇BVP窺JCQOU茄TKSR穴JC滯EKPB藻TERD僧OCWA歪MFMYM穆HDHAH紡VFYHS敷ISOK鈕CNG屢SLWV詭YRNMU嚼RBWI裙LSKR炫FYVI咒RRHN匙AOP頌CIMBC蘊TVFT逗YMRT蘿TWLG愧PHI彗QJSM蕉TOGF鹼YWOMO巾LB齋YXF贖BCGWC壤GYRV溶EJCR躁RMRRD蔥THWP鴉MHHAF襪LTWI墮NBG檯DGRG屠SJKA魁HIYJ賤BCII墜NOG庄IG剎KCLN仕OG奢KJKA溢ETCT奕YCK泌EPH墳GJTC楓DHNI甸PW奠TWK毯HUFF鏈CYJJ擱QANR飢OIHN翹GUSMM譴YRYLR晰ADHL顫YMMBC枕DLBU酌MWPI衫LHHH耍MBV艙HYOIR髓BBYKB凹SSU塢GHRF豹BHPI糞FDWTC叮RMN苓TOII掠QYRF矯OKHKB轎JJHKB蟬LIRRJ哨RFB輿HXJC緬VFMWL帆LBHNI禱IFGNI挪QSQL喇RDLN蠟LIVVV遴YFDQ吼RNDU諱YRDMQ疇WGNI瑣MGFBC隧NLYTO淫EBHG豫NNNAO袁GRHV炳FMOB茅TNIH吶ROB匿STKR梗DMLK檻DSIT鈞CPIM椎DOG崔UOG倚OKMR茵TWK魄HAHI豚BMSO攪QHBU弓N嵌UTMO鶴OGHAF駭SFYVO阱NLTT泣EYT媳VHUP柵DBT滲EIIH癢KTOV緯VFDMQ斃FKMNP蹲RMTWI駝SFJP陋NLMBV攏QYBP棍DAPP惶PHAG杏DR幢LBYTG抒QNIN澀ESIM韋DMRQ薇THOK烹YRNF瞄BUTW爹CKNIN桐DBMR尬KUOLL鉤CPR狐KHHVO鬍SHJRB哄RTC淇ETMC崎UKMR廂IDBU嚮VLHBR摺QSMA斬JJHML燭FWLI闡ANRRJ侍OGDI霜MBDBU汝EV厝MTA攸OLOK枉DMG搏QIBI趴RMC昧AJD聆SJOII鴿ORHAF侷OSSR訣YRDK膝BDOE暇ARYE屑SFB樁DQKX咽RWK俾OHHJ拌QFQ萌TAB咪RFD塌GASM塘GILR鑼CWLG褐LAPV逕YMVM襄YRRV札DU濁EWLI痴KOKR輟JJEEE虞YPRVK踴RMNBS脖BJBD沛EJB抨QMFJ沸ELLN蕃THDW禿HDHU缸OUM坎GNO寢JVME屎SFD砸MRSLB滄EOIR撕QTCL嫂VHXE誦YRNIB嘔RSRR鑰COMB瘍KAMH爰BMKE勻PIM斌YKMPM瀕EYHC媚VAHU肪BYHS俯OIOI芙TQO欖DSWU纜VFSWU霖MBDD煥FNBK姦VVV駿SFICE窘JCSKR矽MRNI澈EYBK綽VFYAJ蓉TJCR酥MWHD唉RIOK雯MBYK柄DMOB沫EDJ瞪BUNOT狄KHF炭UMF菱TGCE跪RMNMU咳RYVO垮GKMS挾QKOO杰DF淒EJLV虔YPYK壩GMBB痺KHHJ庇IPP袍LPRU畔WFQ螞LISQF袱LOIK歎TONO尷KUSIT揆QNOK偕OPPA郡SRNL瞎BUJQR繡VFLX喧RJMM萱TJMM圳GLLL豎SEMRT嚷RYRV榕DJCR唷RYIB瑤MGBOU御HOOML僕OTCO菩TYTR冥BAYC翡LYSMM囚WO鑄CGNI皂HAP棕DJMF穌NFHD窯JCTGF斐LYYK倘OFBR拷QJKS廓IYDL澆EGGU峻UICE茜TMCW瀉EJHF旭KNA拯QNEM阮NLMMU戎IJ粽FDJMF竄JCHXV妖VHK莓TOWY遼YKCF伶OOII曠AITC恍PFMU倩OQMB瑕MGRYE皺PUDHE嗜RJPA揉QNHD祀IFRU崖UMGG尹SK盯BUMN剔AHLN鋁CRHR苟TPR扛QM躬HHN拱QTC卉JT姬VSLL蹺RMGGU俏OFB隙NLFHF蔭TNLI沃EHK妄YVV苑TNIU叭RC蔔TPMW阪NLHE僻OSRJ氓YVRVP畝YWNO牡HQG釜CKMGC陡NLGYO帖LBYR睞BUDOO鈣CMYS咕RJR夸KMMS哼RYRN仟OHJ嘻RGRR橡DNAO娼VAA樞DSRR庶ITF糙FDYHR盎LKBT蠅LIRXU侮OOWY瓣YJHOJ彬DDHH朴DY撇QFBK縛VFIBI圭GG亟MEM乞ON軀HHSRR朽DMVS腥BAHM洶EPUK擲QTKL輒JJSJU沼ESHR噁RMMP焙FYTR篤HSQF燉FYDK廬IYPT喀RJHR嘿RWGF捍QAMJ嘯RLX嶄UJJL璋MGYTJ箏HBSD蛛LIHJD敞FBOK鯊EHNWF絨VFIJ蒜TMFF扼QMSU淆EKKB瞞BUTLB澱ESCE汀EMN螂LIIIL壢GMDM骸BBYVO頰KOMBC襟LDDF猩KHAHM馴SFLLL寨JTCD綴VFEEE晒AMCW笙HHQM卒YOOJ娥VHQI啞RMLM晤AMMR譚YRMWJ橄DMJK杭DYHN幟LBYIA恕VRP曜ASMG毋WJ磅MRYBS藩TEHW氾ESU孵HHSLD溺ENMM籬HYBG拐QRSH苛TMNR禧IFGRR祉IFYLM乍HS禎IFYBC綢VFBGR梳DYIU遏YAPV毆SRHNE牟IHQ濛ETBO憫PANK梵DDHNI黛OPWGF怠IRP耽SJLBU嘟RJAL惰PKMB酪MWHER崙UOMB悍PAMJ潢ETMC莖TMVM兢JUJRU湘EDBU薰THGF匈PUK吱RJE橙DNOT鄒PUNL蛾LIHQI胺BJV佣OBQ渺EBUH兜HVHU頹HUMBC駱SFHER溉EAIU眩BUYVI喫RQHK拭QIPM扔QNHS梓DYTJ壹GBMT芸TMMI敝FBOK眺BULMO鱗NFFDQ棺DJRR弧NHVO絞VFYCK鑒SWC鵑RBHAF閑AND倖OGTJ蔗TITF櫥DIGI揣QUMB韌DQSHI儼ORRK嗚RHRF媛VBME耘QDMMI璧SJMGI哺RIJB霹MBSRJ輾JJSTV俐OHDN窟JCSUU羈WLTJF汐ENI弛NPD灶FG穗HDJIP瀑EATE瀰ENMB悼PYAJ霆MBNKG涂EOMD喃RJBJ瀾EANW靂MBMDM嚕RNWA杆DMJ楷DPPA寇JMUE筷HPDK凰HNHAG饑OIVII咎HOR戳SGI赦GCOK鑿TEC疵KYMP萃TYOJ嗓REED雁MOOG隕NLRBC蹦RMUBB斧CKHML噹RFBW斂OOOK龔YPTC嘩RTMJ鋸CSJR崛USUU蟑LIYTJ侈ONIN甩BQU舜BBNQ醋MWTA胰BKN獼KHNMB弔NL滔EBHX癱KTOG唾RHJM簾HITC氯ONVNE槓DMBC耿SJF鞏MNTLJ檜DOMA徊HOWR淮EOG揪QHDF砌MRPSH怯PGI渠ESD蟋LIHDP遐YRYE咸IHMR渣EDAM杖DJK拙QUU忱PLBU忡PL矢OK墅WNG蟀LIYIJ鷗SRHAF猿KHGRV醞MWWOT傭OILB繃VFUBB劈SJSH褪LYAV倪OHXU巒VFU樺DTMJ沮EBM祺IFTMC臍BYX囂RRMCR蜘LIOKR邵SRNL狩KHJDI棗DBDB磋MRTQM瀛EYRN繽VFJMC徘HOLMY珮MGHNB卯HHSL髦SHHQU暮TAKA滷EYWI禾HD擷QGRC鞠TJPFD懈PNBQ粥NFDN埕GRHG塾YIG埤GHHJ圃WIJB錨CTW搗QHAU凳NOMRN諦YRYBB妒VHS侃ORHU儉OOMO抉QDK氫ONMVM熄FHUP饗VLOIV矗JMJMM黯WFYTA曳LWP喲RVFI堯GGGU沌EPU蹄RMYBB瑯MGIIL咧RMNN硫MRYIU羹TGFTK蚵LIMNR摳QSRR奎KGG葵TNOK崑UAPP鍰CBME奸VMJ薑TMWM恤PHBT殉MNPA痣KGP轍JJYBK盞IIBT湛ETMV綻VFJMO榛DQKD臻MGQKD贓BCIMS慚PJJL欸IKNO冶IMIR簷HNCR瑛MGTLK俞OMBN芋TMD翩HBSMM楣DAHU鰻NFAWE沐ED啼RYBB撓QGGU楠DJBJ檸DJPN鑾VFC誡YRIT琦MGKMR峭UFB絃VFYVI窒JCMIG摯GIQ浙EQHL呎RSO瘡KOIR刃SHI憎PCWA祠IFSMR焰FNHX瑋MGAHM毓OYYIU琶MGAU苞TPRU螃LIYBS霉MBOWY蝠LIMRW諜YRPTD凋IMBGR鍛CHJE狸KHWG嚨RYBP嘎RMUI肛BM荊TMTN疹KOHH摻QIIH跋RMIKK拇QWYI忿CSHP婪DDV柑DTM晦AOWY隍NLHAG冀LPWTC餃OIYCK嗆ROIR泄EPT鏽CLX炙BF樟DYTJ琢MGMSO裳FBRYV噬RHMO撮QASE疤KAU殯MNJMC埠GHRJ殆MNIR惕PAPH羚TQOII侖OMBT泓ENI婿VNOB棧DII叡YUE睿YBMCU厄MSU哎RTK懿GTIOP諭YROMN辟SRYTJ湄EAHU檬DTBO宕JMR囤WPU棠FBRD迢YSHR粘FDYR慷PILE豁JRCOR暉ABJJ嫉VKOK汲ENHE睫BUJLO灸NOF咀RBM遽YYPO厥MTUO餡OINHX鑫CCC栩DSMM酗MWUK肘BDI癥KHOK囑RSYI貯BCJMN贅GKBUC淳EYRD膳BTGR曙AWLA噩MGRR么HI瓔MGBCV隅NLWLB扳QHE蝙LIHSB拂QLLN鈍CPU佬OJKP寥JSMH瀚EJJM頡GRMBC竅JCHSK裘IEYHV嗅RHUK鬚SHHHC稠HDBGR梢DFB漬EQMC纔VFNRI翌SMYT兀MU掰QCHQ痘KMRT厘MWG滬EHSU瘓KNBK遑YHAG鵲TAHAF璩MGYPO徙HOYLO悵PSMV爍FVID熔FJCR巖URRK鄙RWNL篷HYHJ邸HMNL摟QLWV怔PMYM撩QKCF榴DHHW叩RSL簧HTMC憬PAYF眨BUHIO儕OYX丑NG秤HDMFJ煽FHSM閏ANMG隘NLTCT敖GSOK貳IPMMC繹VFWLJ夭HK嚥RTLF塭GWOT昱AYT扒QC妺VDJ饅OIAWE帄LBMN鍍CITE嵐UHNI琅MGIAV稜HDGCE吏JLK擄QYPS蝗LIHAG闕ANTUO猖KHAA茹TVR搓QTQM俟OIOK秧HDLBK褒YODV繆VFSMH蛻LICRU臀SEB瀝EMDM翎OISMM唬RYPU桓DMAM譏YRVII鑲CYRV雉OKOG茁TUU熾FYIA逞YRHG栓DOMG蠶MUALI嗩RFBC曖ABBE頤SLMBC祐IFKR醃MWKLU鮪NFKB淤EYSY迭YHQO懺POIM柿DYLB鎊CYBS濮EOTO謨YRTAK咚RHEY荼TOMD賃OGBUC瀟ETLX晝LGAM炊FNO鎚CYHR憧PYTG孰YDKNI飪OIHG茸TSJ猝KHYOJ渦EBBR惘PBTV峇UOMR揹QLPB痞KMFR俘OBND咐RODI叨RSH滌EOLD苳THEY吝YKR顱YTMBC聾YPSJ縷VFLWV驢SFYPT軋JJU亢YHN憨MKP莒TRHR悽PJLV旂YSOHL逍YFB莘TYTJ絮VRVIF灼FPI琛MGBCD茨TIMO嗽RDLO閻ANNHX墩GYDK葫TJRB臼HX繭TBLI綺VFKMR烯FKKB琇MGHDS餚OIKKB釉HDLW諺YRYHH靶TJAU癖KSRJ噗RTCO冕ANAU岱OPU貂BHSHR孽THJD嚀RJPN楞DWLS蒞TEOT磷MRFDQ蠵LIUOB惺PAHM閘ANWL楨DYBC錐COG朔TUB愕PRRS懊PHBK琰MGFF尉SFDI雍YVHG癲KJCC苔TIR涕ECNH骼BBHER劾YOKS閡ANYVO亥YVHO榨DJCS槌DYHR陲NLHJM骯BBYHN蛹LINIB憊OBP絆VFFQ摹TAKQ霾MBBHG睦BUGCG緋VFLMY烽FHEJ刁SM迺YMCW暱ASTR瀨EDLC烙FHER笠HYT瓏MGYBP頇MJMBC芥TOLL疚KNO坵GOM霄MBFB哮RJKD斟TVYJ啄RMSO冗BHN鎔CJCR孳TVID嗣RBSMR藹TYRV唔RMMR珀MGHA噶RTAV徨HOHAG詛YRBM搔QEII罔BTYV愿MFP苯TDM蔑TWLI儂OTWV垢GHMR啃RYMB昊AMK夯KKS畸WKMR瑾MGTLM迥YBR墟GYPM瑄MGPPA渲EJMM趾RMYLM炤FSHR賬BCSMV鋤CBMS嬸VJHW恣IOP廝ITCL祟UUMMF峨UHQI邑RAU挹QRAU猷TWIK魘MKHI晏AJV漾ETGE禹HLBI鈺CMGI垣GMAM佰OMA咩RTQ恬PHJR鯉NFWG樵DOGF蜻LIQMB峙UGDI茱THJD蕊TPPP籽FDND呃RMSU紊YKVIF吩RCSH俸OQKQ遁YHJU剃CHLN蜓LINKG漓EYUB詬YRHMR耆JPA煦ARF綵VFBD喂RWMV舶HYHA彪YUHHH徬HOYBS瞥FKBU驀TAKF莽TIKT氮ONFF坍GBY橢DNLB籟HDLC丐MYVS羔TGF眶BUSMG嚎RYRO迦YKSR堇TLQM獗KHMTO塹JLG擒QOYB芹THML鏘CVMI蜥LIDHL釁HBMCH荀TPA冉GB仄MO纂HBUF嘶RTCL妍VMT葦TDMQ巍UHVI迸YTT黴HOUFK玟MGYK孚BND醣MWILR匱SLMC悸PHDD伎OJE銓COMG痊KOMG匣SWL篆HVNO簇HYSK鱷NFMGR奄KLWU渥ESMG嗡RCIM鏢CMWF裴LYYHV砰MRMFJ榻DASM痰KFF嘰RVII驥SFLPC稼HDJMO竣YTICE靴TJOP鏟CYHM臧IMSLL鴛NUHAF瀆EGWC鏗CSEG穢HDYMH祁IFNL糗FDHUK癬KNFQ侏OHJD蜀WLPLI嘖RQMC腮BWP熠FSMA閹ANKLU瞇BUYFD皿BT屜SHOT瞳BUYTG磊MRMRR粱EIFD呱RHVO閨ANGG剋JULN絢VFPA賸BFQC嗦RJBF顎RSMBC蕪TOTF娓VSHU汶EYK摒QSTT枋DYHS鈉COB犁HNHQ礫MRVID漣EYJJ鸞VFHAF颳HNHJR焜FAPP捆QWD闔ANGIT寰JWLV皎HAYCK狡KHYCK柬DWF噱RYPO鞘TJFB潟EHXF漳EYTJ塚GBMO岔CSHU陝NLKOO攘QYRV鱒NFTWI綏VFBV隋NLKMB諳YRYTA餌OISJ丫CL疣KIKU膺IGB謗YRYBS閥ANOI拗QVIS懦PMBB肋BKS朧BYBP榖GDHNE盔KFBT鳩KNHAF蛀LIYG繕VFTGR漪EKHR屹UON蚓LINL殃MNLBK渝EOMN啪RQHA乒OMH巔UJCC祂IFPD鋰CWG瞌BUGIT崁UGNO珈MGKSR嗟RTQM櫛DHAL炬FSS囧WCB炯FBR燻FHGF佇OJMN孜NDOK噢RHBK鞍TJJV匾SHSB寐JVMD朦BTBO荳TMRT饕RUOIV檀DYWM愣PWLS汞ME嗨REOY惚PPHP僥OGGU緘VFIHR麒IPTMC璽MBMGI褻YGIV癇KANB絀VFUU錘CHJM稔HDOIP魷NFIKU鴦LKHAF帛HALB閔ANYK喋RPTD袒LAM剌DLLN嘮RFFS咯RHER筐HSMG誨YROWY濺EBCI曦ATGS姍VBT嫻VAND璿MGYBU颼HNHXE鷸NBHAF弭NSJ舵HYJP鈦CKI糰FDWJI澇EFFS嘍RLWV坷GMNR薈TOMA几HN孑NNM揀QDWF鰓NFWP昶IEA涮ESBN蚤EILMI悴PYOJ偎OWMV帷LBOG菠TEDE乓OMI嫖VMWF竇JCGWC礪MRMTB躪RMTAG箇HWJR珂MGMNR踝RMWD喙RVNO蠍LIAVO筱HOLK鉉CYVI踵RMHJG惆PBGR晌AHBR蹂RMNHD粟MWFD彝VMFFT惋PJNU体ODM辮YJVFJ茗TNIR吠RIK糯FDMBB凜IMYWD躋RMYX拮QGR靚QBBUU譎YRNHB蕈TMWJ憔POGF蚯LIOM囪HWKK悚PDL窈JCVIS迂YMD艋HYNDT藐TBHU棣DLE鐸CWLJ膛BFBG儷OMMP綾VFGCE瞰BUMJK幌LBAFU舺HYWL諫YRDWF岐UJE硝MRFB搥QYHR濡EMBB芮TOB腋BYOK燄NXFF烊FTQ榆DOMN慵PILB樊DDK麩JNQO緞VFHJE曇AMBI緹VFAMO戾HSIK拎QOII虜YPWKS麓DDIXP戮SHI疙KON蚣LICI覬UTBUU杞DSU妾YTV芎TN霎MBYTV紉VFSHI靄MBYRV蜴LIAPH蜈LIRVK粵HWMVS瓢MFHVO溥EIBI茉TDJ矇BUTBO澹ENCR柢DHPM碉MRBGR舔HRHKP痢KHDN磕MRGIT酣MWTM虫LMI颶HNBMC萁TTMC椿DQKA訕YRU呻RLWL嘈RTWA梧DMMR萵TBBR覦ONBUU俑ONIB箔HEHA蓓TOYR脯BIJB拈QYR闌ANDWF蠱LILIT粿FDWD稷HDWCE脛BMVM昕AHML卹HTSL漩EYSO姪VMIG詔YRSHR剷YMLN咨IOR璨MGYED璀MGUOG黝WFVIS湮EMWG垠GAV嘸ROTF紜VFMMI懵PTWU喵RTW淼EEE瘩KTOR屌SRLB賂BCHER愷PUMT焊FAMJ笈HNHE跤RMYCK佼OYCK翦TBNM芷TYLM恃PGDI訛YROP臆BYTP衙HOMRN戊IH窪JCEGG蜿LIJNU琬MGJNU馭SFE擘SJQ咆RPRU璞MGTCO眸BUIHQ牴HQHPM餒OIBV謔YRYPM捩QHSK矜NHOIN鯤NFAPP圜WWLV噤RDDF絹VFRB呷RWL喳RDAM鐲CWLI騁SFLWS黍HDOE偌OTKR唆RICE軼JJHQO翊YTSMM爻KK柚DLW蚌LIQJ嗶RWTJ聶SJSJJ荔TKSS鴒OIHAF涸EWJR乩YRU瘠KFCB伽OKSR苣TSS鰭NFJPA讖YROIM釧CLLL漱EDLO揍QQKK洒EMCW庵IKLU蜒LINKM寅JMLC徉HOTQ鸚BVHAF笆HAU鑣CIPF并TT鎂CTGK謐YRPHT丰QJ鵰BRHAF籐HBFE戡TVI荐TKLD燼FLMT据QSJR酋TCWM榷DOBG氈YMHQU嗤RUMI嫦VFBB啜REEE浯EMMR猥KHWMV渭EWB尪KUMG壅YVGG磐HEMR媲VHWP糜IDFD鶩NKHAF咄RUU蹋RMASM撻QYGQ窕JCLMO霓MBHXU窠JCWD嗑RGIT膾BOMA詼YRKF鶺FBHAF枷DKSR桔DGR掐QNHX躊RMGNI潺ESND孺NDMBB夙HNMNI邃YJCO痠KICE翱HJSMM俋ORAU噎RGBT莠THDS恙TGP瘟KWOT鬢SHJMC憚PRRJ碘MRTBC轆JJIXP亙MBM癸NOMK獷KHITC琥MGYPU磺MRTMC唧RAIL岌UNHE駒SFPR濬EYBU沁EP羌TGHU奚BVIK烝NEMF躇RMTJA韶YASHR姝VHJD咦RKN胤LVBU縈FFBVF嫵VOTF倭OHDV悖PJBD踱RMITE捺QKMF慄PMWD冽IMMNN潦EKCF濂EITC胳BHER壑YEG殲MNOIM痙KMVM踞RMSJR堀GSUU愜PSKO譙YROGF羲TGHDS汛ENJ賑BCMMV蠕LIMBB邇YMFB驛SFWLJ誣YRMOO腴BHXO筠HGPM刨PULN扉HSLMY腑BIOI鐙CNOT跆RMIR籮HWLG恪PHER齦YUAV睽BUNOK逵YGCG皓HAHGR詰YRGR腱BNKQ嶇USRR穹JCN咻ROD涎ENKM胥NOB櫂DSMG筑HMNJ螽HEYLI嬋VRRJ踹RMUMB虱NHLI娑EHV呦RVIS嫣VMYF檐DNCR湃EHQJ汎EHNI膿BTWV櫚DANR鈷CJR吭RYHN匡SMG剿VDLN啾RHDF皙HLHA脩OLOB祗IFHPM瀋EJHW睬BUBD嗇GOWR崧UDCI羡TGIMO弋IP嶽UKHK耙QDAU癟KHUB袂LDK淌EFBR湍EUMB囝WND裊HAYV妞VNG攣VFQ壕GYRO滸EYRJ雋OGLMS箝HQTM蹌RMOIR戕VMI熹GRTF咫SORC懾PSJJ叱RP丞NEM捶QHJM壬HG惻PBCN捱QMGG貽BCIR肴KKB堰GSAV鳶IPHAF謾YRAWE蜢LINDT娣VCNH碾MRSTV隴NLYBP錮CWJR梏DHGR莞TJMU宦JSLL鉀CWL玖MGNO攫QBUE孓NNO鉗CTM蹊RMBVK梟HAYD桎DMIG蟄GILMI縐VFPUU釵CEI徜HOFBR晟AIHS筮HMOO拴QOMG蹭RMCWA瘁KYOJ鷥VFHAF羿SMT狽KHBUC彆FKN丕MFM駢SFTT仆OY眈BULBU錠CJMO剁HDLN帑VELB悌PCNH嚏RJBO酮MWBMR濘EJPN藺TANG鎘CMRB綑VFWD燴FOMA奐NBK婕VJLO澗EANA槿DTLM殭MNMWM蕨TMTO萋TJLV騫JTCF芊THJ璇MGYSO珣MGPA縝VFJBC錚CBSD墀GSYQ芻PUPU孀VMBU艸UU遨YGSK宥JKB跛RMDHE汴EYY毗WPP娩VNAU佃OW徠HODOO纍WWWF簍HLWV驪SFMMP繚VFKCF踉RMIAV胱BFMU炕FYHN譁YRTMJ掬QPFD隰NLAVF芯TP愴POIR徂HOBM氨ONJV佚OHQO吆RVI囿WKB踰RMOMN膊BIBI弁IT剽MFLN匍PIJB汨EA襠LFBW婁LWLV鬣SHVVV粼FQVV晾AYRF蛤LIOMR箍HQSB曷APVO狙KHBM倔OSUU薔TGOW磬GEMR覷YMBUU唏RKKB邂YNBQ鋅CYTJ啻YBLBR碴MRDAM尸S淞EDCI襖LHBK甕YVGN鏞CILB狒KHLLN迨YIR翟SMOG蠹JBMRI佗OJP髏BBLWV嘹RKCF劊OALN訶YRMNR逅YHMR鼾HLMJ璣MGVII桀NQD筊HYCK饉OITLM洨EYCK勛RCKS拄QYG搐QYVW勺PI蔘TIIH吮RIHU貲YPBUC攢QHUC翳SESMM舀BHX鞅TJLBK鵡MMHAF斡JJOYJ豌MTJNU聿LQ匕UH裱LQMV阜HRJ砥MRHPM馱SFK慟PHGS涅EAG鏤CLWV餾OIHHW鐮CITC鱸NFYPT綸VFOMB睪WLGTJ賡ILOC褂LGGY傀OHI尻SKN龕OMRP睏BUWD燬FHGE槳VID疽KBM簫HLX鴞RSHAF酯MWPA陟NLYLH諄YRYRD隼OGJ盅LBT飭OIOKS詫YRJHP杵DOJ鰣NFAGI觴NBOAH匝SLB撙QTWI琮MGJMF颯YTHNI擻QLVK嵩UYRB慫HOP鰲GKNWF詣YRPA埸GAPH硯MRBUU讞YRYBK佯OTQ轅JJGRV恿NBP邶LMPNL煲FWB鱉FKNWF杓DPI稟YWRD蹣RMTLB怦PMFJ莆TIJB蘑TIDR琺MGEGI誹YRLMY匐PMRW氟ONLLN獃UTIK叼RSM牘LLGWC犢HQGWC沱EJP彤BYHHH獰KHJPN儡OWWW擂QMBW遛YHHW歛OONO漉EIXP欒VFD釦CR糠FDILE紇VFON羯TQAPV窖JCHGR赳GOVL餞OIII鰍NFHDF吁RMD吒RHP箴HIHR忪PCI黜WFUU跚RMBT褥LMVI鬃SHJMF銼COOG俺OKLU燁FTMJ纓VFBCV昀APIM婊VQMV懋DDP瞑BUBAC璠MGHDW哆RNIN覃MWAJ囡WV俚OWG蓼TSMH帘JCLB哽RMLK骷BBJR豢FQMSO鬨LNTC戟JJI齲YUHLB淅EDHL戌IHM暄AJMM醺MWHGF蛭LIMIG咋RHS釗CLN紂VFDI瘴KYTJ饞OINRI瞋BUJBC褚LJKA砷MRLWL嚓RJBF偃OSAV筵HNKM輓JJNAU熨SIF梆DQJL憋FKP槃HED滂EYBS嫚VAWE泯ERVP舫HYYHS嘀RYCB碇MRJMO盹BUPU恫PBMR忐YMP瘧KYPM窿JCNLM鎬CYRB囫WPHH箕HTMC莢TKOO蹶RMMTO涓ERB錡CKMR鍬CHDF鎗COIR罄GEOJU蘚TNFQ洵EPA誅YRHJD瞅BUHDF嗔RJBC脣MVB甥HMWKS藪TLVK桅DNMU囗BM畬OMDW煜FAYT芃THNI嗲RCKN螳LIFBG鴕HFJP擰QJPN燎FKCF潞ERMR掄QOMB軻JJMNR爌FITC槐DHI葷TBJJ榭DHHI詡YRSMM巽RUTC侄OMIG惴PUMB掣HNQ怵PIJC痧KEFH搧QHSM倏OLOK餿OIHXE鈾CLW闈ANDMQ烷FJMU庾IHXO妤VNIN殞MNRBC簸HTCE鵯HJHAF泮EFQ痲KJCC靦MWBUU霏MBLMY伕OQO滇EJBC惦PIYR沓EA忑MYP邰IRNL謄BFQR醍MWAMO摰GIQ槤DYJJ圇WOMB沽EJR枴DRSH盥HXBT頷ORMBC扈HSRAU魕HIVII浹EKOO訐YRMJ醮MWOGF箋HII撬QHUU蓆TITB諼YRBME砧MRYR幀LBYBC濯ESMG攙QNRI閂ANM楯DHJU愫PQMF猗KHKMR咿ROSK沂EHML雹MBPRU甭MFBQ婢VHHJ俳OLMY筏HOI躡RMSJJ斕YKANW牯HQJR銬CJKS蔻TJME胯BKMS錕HRHPM醐MWJRB渙ENBK髻SHGR岬UWL毽HUNKQ瞿BUOG浚EICE褶LSMA霑MBEYR溱EQKD渚EJKA竺HMM敕DLOK豕MSHO劭SRKS汕EU燊FFFD祚IFHS臊BRRD堊MMG闇ANYTA飴OIIR靨MKMWL痿KHDV揄QOMN褓LORD荖TJKP蟆LITAK幔LBAWE蜚LYLMI酚MWCSH疸KAM蹬RMNOT詆YRHPM荻TKHF牒LLPTD鯛NFBGR捅QNIB佟OHEY峒UBMR訥YROB鎳CHUD穠HDTWV琍MGHDN篙HYRB皋HAKJ鸛TGHAF喟RWB猾KHBBB洄EWR詴YRKB喈RPPA韭LMMM韁TJMWM狷KHRB蹻RMHKB蜷LIFQU荃TOMG楔DQHK邢MTNL蚱LIHS蘸TMGF搽QTOD蹴RMYFU銫CNAU榫DOGJ蚜LIMVH颺HNAMH摀QHRF騖NKSQF煒FNKQ臾HXO礡MRTII呸RMFM捫QAN旻AYK韜DQBHX魠NFHP跎RMJP捻QOIP孃VYRV甯JPBQ弩VEN噥RTWV孿VFND褸LLWV罟WLJR聒SJHJR顥AFMBC瓠KSHVO靳TJHML冏BCR凄IMJLV葺TRSJ鷴ADHAF朮IJC宸JMMV羶TQYWM贍BCNCR鱔NFTGR陞NLHTG紝VFHG酢MWHS蹉RMTQM忖PDI叟HXLE簌HDLO菴TKLU揖QRSJ椏DMLM寤JVMR諉YRHDV慍PWOT雝VUOG紕VFPP蟒LITIT姥VJKP悱PLMY腓BLMY訃YRY妲VAM鶇DWHAF硐MRBMR鼐NSBUL櫟DVID璉MGYJJ櫓DNWA璐MGRMR枸DPR覯TBBUU盬SRBT揩QPPA簣HLMC琨MGAPP髡SHMU閎ANKI鯽NFAIL絜QHVIF覲TMBUU彊NMWM駉SFBR鍥CQHK橇DHUU鯖NFQMB氰ONQMB袪LGI祛IFGI鴝PRHAF銑CHGU悻PGTJ熏HGF帚SMBLB冑LWB朕BTK硃MRHJD洙EHJD擢QSMG孱SNDD瞠BUFBG髯SHGB簪HMUA岑UOIN淙EJMF姒VVIO婀VNLR皚HAUMT噫RYTP囈RTGI謁YRAPV殽KBHNE燿FSMG誾ANYMR鍚CAMH窳JCHOO嫗VSRR杷DAU亳YRBP稗HDHHJ裨LHHJ轡VFR坯GMFM枇DPP瑁MGABU冇KB燜FANP衊HTTWI杳DA酩MWNIR幡LBHDW駙SFODI馥HAOAE褔LMRW玳MGOIP蚪LIYJ懟TIP獺KHDLC腆BTBC坨GJP赧GCSLE睨BUHXU鯰NFOIP佞OMMV襤LSIT鎌CTXC楝DDWF騾SFWVF鉻CHER蝌LIHDJ愾POND餽OIHI銲CAMJ璜MGTMC畿VIW鎵CJMO姣VYCK菅TJRR僭OMUA蛆LIBM畦WGG掮QHSB衢HOBGN醯MWYUT燮FFE歆YANO赭GCJKA杼DNIN奘VGK笞HIR諶YRTMV舐HRHVP荏TOHG篡HBUI痍KKN肄PKLQ揶QSJL瘀KYSY盂MDBT唄RBUC卞YY庖IPRU嬪VJMC宓JPH暝ABAC芾TJB鳧HFHN犒HQYRB玷MGYR沺EW瞜BULWV醴MWTWT藜THHE淩EGCE蛉LIOII櫺DMBR詁YRJR鎧CUMT覈MWHSK驊SFTMJ嬛VWLV薊TNFN蛺LIKOO涇EMVM旌YSOHM踽RMHLB焗FSSR鞦TJHDF韆TJYMU鈐COIN檎DOYB瘸KKRB晞AKKB鬩LNHXU鱈NFMBM痔KGDI鍘CBCN棹DYAJ饌OIRUC讒YRNRI蝨NJLII弒KCIPM軾JJIPM綬VFBBE疝KU哂RMCW鑠CVID嚅RMBB譖YRMUA粲YEFD涔EUON傖OOIR淬EYOJ鄂RSNL嗷RGSK謳YRSRR刈KLN葯TVFI酉MCWM胭BWK氤ONWK罌BCOJU忤POJ捂QMMR氳ONWOT臃BYVG墉GILB鄘IBNL甬NIBQ捌QRSN孛JBND賁JTBC葩THAU醱MWNOE瞟BUMWF牝HQP蹼RMTCO昴AHHL麋IPFD岷URVP倣OYSK巿JB鐺CFBW旳API酊MWMN躉TWBO滕BFQE佻OLMO殄MNOHH飩OIPU淖EYAJ湳EJBJ腩BJBJ臬HUD鸝MPHAF唳RHSK殮MNOMO囹WOII瀧EYBP皈HAHE伉OYHN壼GBMM餛OIAPP訌YRM屐SHOE璟MGAYF鐫COGS谿BKCOR槭DIHF騏SFTMC躓RMHLC謫YRYCB蓁TQKD娠VMMV倬OYAJ斲RMHML豺BHDH諂YRNHX舛NIQ骰BBHNE芍TPI菽TYFE樽DTWI蹙IFRYO駟SFWC穡HDGOW莪THQI鶚RSHAF藕TQDB薏TYTP懨PMAK煬FAMH幄LBSMG葳TIHV暐ADMQ圄WMMR燠FHBK喁RWLB弼NMAN篳HWTJ駜SFPH蓖THWP豳UMOO霈MBEJB顰YCHHJ袤YNHV懣EBP抿QRVP苜TBU鯡NFLMY蜉LIBND茀TLLN噠RYGQ跺RMHND罈OUMWJ逖YKHF忝HKP瑙MGVVW羸YRBTN癆KFFS蠣LIMTB燐FFDQ怜POII鹵YWII臚BYPT篝HTTB蘅THON';
+const CJ_DATA = '的HAPI是AMYO一M不MF有KB在KLG我HQI人O這YYMR了NN個OWJR以VIO會OMWA大K為IKNF來DOO要MWV中L國WIRM到MGLN他OPD就YFIKU們OAN上YM可MNR也PD年OQ時AGDI生HQM學HBND出UU能IBPP台IR之INO對TGDI多NINI成IHS用BQ都JANL家JMSO過YBBR說YRCRU所HSHML得HOAMI地GPD後HOVIE而MBLL自HBU作OHS行HOMMN下MY十J於YSOY法EGI你ONF好VND與HXYC發NONHE經VFMVM子ND天MK那SQNL現MGBUU方YHS沒ENE分CSH公CI看HQBU和HDR因WK民RVP動HGKS很HOAV如VR本DM還YWLV前TBLN去GI小NC部YRNL麼IDVI長SMV主YG開ANMT然BKF業TCTD文YK心P者JKA事JLLN面MWYL新YDHML政MMOK當FBRW其TMMC但OAM同BMR日A三MMM定JMYO工MLM最ASJE及NHE實JWJC員RBUC理MGWG高YRBR樣DTGE將VMBDI著TJKA二MM外NIY體BBTWT間ANA種HDHJG些YPMM進YOG想DUP市YLB意YTAP電MBWU力KS關ANVIT教JDOK性PHQM只RC重HJWG點WFYR全OMG問ANR由LW應IGP灣EVFN美TGK內OB果WD資IOBUC表QMV道YTHU機DVII起GORU已SU位OYT等HGDI或IRM加KSR情PQMB做OJRK比PP裡LWG立YT兩MLBO化OP第HNLH提QAMO合OMR相DBU正MYLM場GAMH度ITE題AOMBC無OTF明AB目BU常FBRLB從HOOOO此YMP月B並TTC使OJLK社IFG五MDM委HDV名NIR期TCB代OIP更MLWK計YRJ今OIN知OKR式IPM四WC被LDHE老JKP各HER建NKLQ像ONAO水E入OH次IMNO保ORD活EHJR什OJ再MGB物HQPHH回WR產YHHQM讓YRYRV才DH影AFHHH院NLJMU北LMP統VFYIU利HDLN路RMHER己SU金C區SRRR原MHAF品RRR她VPD通YNIB該YRYVO展STV手Q把QAU報GJSLE觀TGBUU話YRHJR設YRHNE少FH受BBE百MA特HQGDI處YPHEN書LGA案JVD片LLML東DW女V覺HBBUU選YRUC真JBMC又NK頭MTMBC接QYTV解NBSHQ先HGHU程HDRHG數LVOK任OHG感IRP結VFGR身HXH至MIG認YRSIP研MRMT師HRMLB則BCLN務NHOKS別RSLN變VFOK每OWYI導YUDI給VFOMR管HJRR候OLNK較JJYCK議YRTGI府IODI太KI跟RMAV光FMU權DTRG總VFHWP平MFJ打QMN何OMNR見BUHU車JWJ西MCW八HO放YSOK六YC九KN示MMF視IFBUU世PT完JMMU元MMU辦YJKSJ非LMYYY它JP樂VID畫LGWM基TCG幾VIHI交YCK向HBR商YCBR量AMWG論YROMB許YROJ近YHML氣ONFD請YRQMB制HBLN安JV網VFBTV育YIB運YBJJ改SUOK界WOLL究JCKN整DKMYM傳OJII山U術HOICN萬TWLB望YBHG費LNBUC調YRBGR共TC義TGHQI反HE單RRWJ海EOWY校DYCK信OYMR指QPA專JIDI造YHGR司SMR推QOG考JKYS求IJE組VFBM色NAU未JD必PH林DD科HDYJ空JCM記YRSU件OHQ七JU系HVIF直JBMM演EJMC團WJII規QOBUU口R參IIIH風HNHLI難TOOG類FKMBC價OMWC強NILI卻CRSL眾WLOOO除NLOMD友KE帶KPBLB連YJWJ決EDK且BM需MBMBL張NSMV收VLOK音YTA流EYIU告HGR清EQMB形MTHHH持QGDI創ORLN始VIR容JCOR愛BBPE服BSLE達YGTQ南JBTJ陳NLDW格DHER際NLBOF局SSR取SJE治EIR字JND走GYO門AN黨FBRWF紀VFSU講YRTTB球MGIJE希KKLB包PRU便OMLK條OLOD花TOP具BMMC算HBUT言YMMR標DMWF華TMTJ環MGWLV即AISL續VFGWC查DAM助BMKS住OYG兒HXHU錄CVNE濟EYX質HLBUC戰RJI士JM醫SEMCW往HOYG投QHNE聽SGJWP聯SJVIT供OTC快PDK舉HCQ訊YRNJ照ARF白HA邊YHUS馬SQSF料FDYJ技QJE境GYTU線VFHAE象NAPO項MMBC聲GESJ夠NNPR節HAIL寫JHXF消EFB型MNG語YRMMR病KMOB嗎RSQF剛BULN孩NDYVO吃RON千HJ轉JJJII怎HSP驗SFOMO營FFBRR約VFPI園WGRV滿ETLB命OMRL例OMNN親YDBUU爭BSD神IFLWL易APHH預NNMBC源EMHF另RKS功MKS集OGD確MROBG找QI思WP態IPP圖WRYW念OINP客JHER失HQO藝TGII引NL據QYPO修OLOH識YRYIA雖RIOG步YLMH買WLBUC隊NLTPO呢RSP錢CII須HHMBC支JE英TLBK聞ANSJ備OTHB討YRDI況ERHU號RSYPU軍BJWJ施YSOPD史LK曾CWA遊YYSD王MG陸NLGCG廣ITMC效YKOK興HXBC試YRIPM深EBCD存KLND版LLHE朋BB份OCSH落TEHR李DND率YIOJ根DAV官JRLR黃TMWC習SMHA星AHQM準EGJ首THBU早AJ增GCWA半FQ底IHPM腦BVVW歡TGNO精FDQMB協JKSS顯AFMBC縣BFHVF響VLYTA站YTYR遠YGRV德HOJWP低OHPM段HJHNE談YRFF男WKS領OIMBC構DTTB課YRWD護YRTOE級VFNHE雄KIOG眼BUAV吧RAU列MNLN證YRNOT稱HDBGB策HDB死MNP啊RNLR讀YRGWC透YHDS農TWMMV歷MDYLM係OHVF製HNYHV熱GIF越GOIV土G喜GRTR限NLAV族YSOOK財BCDH斯TCHML賽JTCC布KLB否MFR拉QYT離YBOG極DMEM角NBG景AYRF器RRIKR般HYHNE媽VSQF斷VIHML劃LMLN檢DOMO足RYO企OYLM裝VGYHV食OIAV甚TMMV採QBD似OVIO依OYHV亞MLLM配MWSU拿OMRQ克JRHU乎HFD叫RVL輕JJMVM席ITLB值OJBM錯CTA拍QHA排QLMY群SRTQ差TQM超GOSHR仍ONHS班MGILG母WYI防NLYHS留HHW館OIJRR獲KHTOE劇YOLN職SJYIA狀VMIK勢GIKS適YYCB授QBBE故JROK假ORYE息HUP城GIHS隨NLYKB維VFOG評YRMFJ某TMD免NAHU負NBUC勞FFBKS古JR青QMB責QMBUC昨AHS阿NLMNR願MFMBC票MWMMF房HSYHS令OINI害JQMR火F換QNBK居SJR簡HANA切PSH致MGOK注EYG速YDL嚴RRMMK晚ANAU福IFMRW父CK健ONKQ警TKYMR細VFW室JMIG歲YMIHH送YTK幫GIHAB模DTAK飛NOHTO店IYR股BHNE黑WGF謝YRHHI屬SYYI初LSH爾MFBK養TOIAV補LIJB待HOGDI石MR概DAIU卡YMY積HDQMC香HDA層SCWA賣GWLC擔QNCR練VFDWF紅VFM戲YTI繼VFVVI鄉VHIIL省FHBU終VFHEY廠IFBK若TKR益TCBT玩MGMMU破MRDHE媒VTMD掉QYAJ獨KHWLI哪RSQL您OFP歌MRNO款GFNO久NO減EIHR獎VIIK執GJKNI洲EILL善TGTR編VFHSB旅YSOHV括QHJR貨OPBUC絕VFSHU止YLM察JBOF審JHDW雙OGE詞YRSMR訴YRHMY油ELW印HPSL味RJD夫QO苦TJR擊JEQ奇KMNR置WLJBM詩YRGDI壓MKG優OMBE衛HODQN險NLOMO織VFYIA周BGR升HT測EBCN素QMVIF訪YRYHS停OYRN律HOLQ港ETCU笑HHK宣JMAM充YIHU異WTC藥TVID巴AU療KKCF購BCTTB顧HGMBC戶HS血HBT銀CAV午OJ播QHDW範HJJU復HOOAE蘭TANW均GPIM章YTAJ樹DGTI座IOOG派EHHV刻YOLN僅OTLM趣GOSJE志GP針CJ傷OOAH擇QWLJ草TAJ野WGNIN夜YONK域GIRM波EDHE密JPHU倒OMGN典TBC禮IFTWT介OLL缺OUDK銷CFB訓YRLLL築HMND材DDH億OYTP慢PAWE富JMRW答HOMR短OKMRT里WG羅WLVFG核DYVO移HDNIN舞OTNIQ謂YRWB登NOMRT突JCIK童YTWG臨SLORR良IAV河EMNR酒EMCW吸RNHE智ORA軟JJNO雜YDOG央LBK永INE怕PHA普TCA退YAV互MVNM降NLHEQ競YUYTU障NLYTJ春QKA署WLJKA順LLLC吳RVNK木D島HAYU庭INKG尼SP休OD追YHRR榮FFBD疑PKNIO陽NLAMH溫EWOT背LPB筆HLQ跑RMPRU判FQLN副MWLN句PR抗QYHN困WD階NLPPA承NNQO攝QSJJ葉TPTD誰YROG輸JJOMN稅HDCRU左KM圍WDMQ皮DHE米FD付ODI弟CNLH龍YBYSP略WHER塊GHI街HOGGN竟YTAHU享YRND竹H唱RAA釋HDWLJ歐SRNO岸UMMJ威IHMV魚NWF爸CKAU附NLODI毒QMWYI套KSMI妳VNF樓DLWV零MBOII漸EJJL徵HOUGK週YBGR楚DDNYO述YIJC額JRMBC亦YLNC博JIBI板DHE貴LMBUC康ILE控QJCM緊SEVIF餐YEOIV村DDI蘇TNFD微HOUUK餘OIOMD寶JMUC痛KNIB鳥HAYF牛HQ麗MMBBP革TLJ懷PYWV盡LMFBT殺KCHNE申LWL宜JBM婦VSMB慮YPWP漢ETLO壞GYWV舊TOGX京YRF曲TW訂YRMN鐵CJIG啦RQYT亂BBU哥MRNR腳BCRL尋SMMRI朝JJB坐OOG右KR洋ETQ雨MLBY避YSRJ盤HEBT彈NRRJ鼓GTJE怪PEG航HYYHN婚VHPA急NSP季HDND救IEOK衝HOHGN染END遭YTWA彩BDHHH私HDI屋SMIG拜HQMQJ批QPP毛HQU納VFOB冷IMOII亮YRBU靈MBRRM呼RHFD架KRD隻OGE武MPYLM篇HHSB翻HWSMM檔DFBW探QBCD堂FBRG庫IJWJ恐MNP江EM秀HDNHS茶TOD肉OBO融MBLMI宗JMMF延NKHYM畢WTJ幣FKLB迷YFD飯OIHE勵MBKS幹JJOMJ激EHSK守JDI藏TIMS監SIBT靜QBBSD紙VFHVP症KMYM逐YMSO船HYCR勝BFQS散TBOK誤YRRVK危NMSU遇YWLB牌LLHHJ忙PYV複LOAE跳RMLMO靠HGRLY藉TQDA佳OGG析DHML序ININ售OGR仁OMM按QJV尤IKU迎YHVL雲MBMMI兵OMC烈MNF劉HCLN估OJR州ILIL鐘CYTG沙EFH衣YHV豐UJMRT輔JJIJB綠VFVNE籍HQDA既AIMVU鎮CJBC陣NLJWJ穿JCMVH惡MMP頁MBUC幕TAKB努VEKS露MBRMR擴QITC湖EJRB禁DDMMF招QSHR菜TBD蔡TBOF奧HBK遺YLMC予NINN偏OHSB犯KHSU田W賴DLSHC幸GTJ尚FBR載JIJWJ擁QYVG貼BCYR臉BOMO攻MOK含OINR啟HROK潮EJJB射HHDI愈OMBP旁YBYHS培GYTR頻YHMBC碼MRSQF夢TWLN乾JJON趕GOAMJ歸HMSMB慧QJSMP驚TKSQF掌FBRQ盛ISBT熟YIF賞FBRBC索JBVIF忘YVP暴ATCE端YTUMB固WJR揮QBJJ慶IXE純VFPU睡BUHJM邀YHSK圓WRBC敗BCOK紛VFCSH替QOA廳ISGP搞QYRB溝ETTB喝RAPV患LLP獻YBIK詢YRPA促ORYO伊OSK楊DAMH硬MRMLK棒DQKQ符HODI浪EIAV肯YMB韓JJDMQ績VFQMC觸NBWLI聖SRHG束DL罪WLLMY尊TWDI森DDD雅MHOG游EYSD玉MGI幅LBMRW燈FNOT挑QLMO擬QPKO隆NLHEM蓋TGIT敢MJOK宮JRHR刊MJLN夏MUHE屆SUG鏡CYTU距RMSS召SHR呈RHG蟲LILII麻IJCC貿HHBUC漫EAWE佛OLLN堅SEG鍵CNKQ洗EHGU醒MWAHM植DJBM抽QLW瑞MGUMB災VVF違YDMQ盟ABBT廢INOE輪JJOMB棄YITD尺SO呀RMVH唯ROG抱QPRU嘛RIJC懂PTHG泰QKE脫BCRU倫OOMB胡JRB紹VFSHR祖IFBM妹VJD繁OKVIF頓PUMBC牠HQPD隔NLMRB秋HDF姓VHQM雪MBSM誌YRGP漲ENSV譯YRWLJ伯OHA爆FATE頂MNMBC途YOMD慣PWJC寬JTBI輯JJRSJ儘OLMT聚SEOOO溪EBVK弱NMNIM映ALBK握QSMG穩HDBMP援QBME遍YHSB累WVIF嘉GRTR橋DHKB哲QLR折QHML珍MGOHH震MBMMV川LLL燒FGGU操QRRD絲VFVIF損QRBC癌KRRU憶PYTP牙MVDH顏YHMBC隱NLBMP封GGDI蛋NOLMI覽SWBUU哈ROMR閒ANB巧MMVS鮮NFTQ涉EYLH彼HODHE敏OYOK搭QTOR雷MBW君SKR佔OYR抓QHLO礎MRDDO稍HDFB奏QKHK裁JIYHV礙MRPKO閱ANCRU迫YHA末DJ淡EFF狗KHPR孔NDU忽PHP混EAPP巨SS簽HOMO券FQSH辛YTJ誠YRIHS床ID縮VFJOA飲OINO亡YV賓JMHC秘HDPH麵JNMWL董THJG藍TSIT惠JIP皆PPHA侵OSME趨GOPUU刑MTLN殊MNHJD刺DBLN塑TBG污EMMS乏HINO廿T冠BMUI姐VBM暫JLA振QMMV擾QMBE殘MNII措QTA喔RSMG胞BPRU邦QJNL佈OKLB堆GOG骨BBB吉GR兼TXC妻JLV汽EOMN搶QOIR桌YAD忠LP籌HGNI俗OCOR幼VIKS貝BUC冰IME莫TAK借OTA焦OGF俊OICE欣HLNO鄭TKNL窗JCHWK耳SJ儀OTGI尾SHQU坡GDHE帝YBLB丁MN掛QGGY圈WFQU旗YSOTC潛EMUA牆VMGOW薪TYDL沈ELBU忍SIP澤EWLJ偶OWLB緣VFVNO擺QWLP悲LYP梅DOWY煩FMBC偷OOMN諾YRTKR衡HONKN宿JOMA仔OND鬆SHDCI暗AYTA偉ODMQ罰WLYRN鬥LN抵QHPM弄MGT干MJ郭YDNL厚MAND齊YX琴MGOIN憲JQMP宅JHP莊TVMG租HDBM塞JTCG煙FMWG摩IDQ描QTW桃DLMO雞BKOG寄JKMR捷QJLO遷YMWU惜PTA虛YPTM註YRYG揚QAMH烏HRYF漁ENWF勇NBKS伴OFQ婆EEV糖FDILR徒HOGYO爛FANW聊SJHHL齡YUOII魯NWFA緩VFBME兄RHU輩LYJWJ碰MRTTC蠻VFLMI旦AM逃YLMO乃NHS寧JPBN洪ETC嫌VTXC徐HOOMD朱HJD池EPD巢VVWD儲OYRA孫NDHVF松DCI默WFIK峰UHEJ督YEBU冬HEY娘VIAV濃ETWV瞭BUKCF蓮TYJJ跨RMKMS輝FUBJJ氏HVP諸YRJKA飾OIOLB搖QBOU倍OYTR粉FDCSH鳳HNMAF袋OPYHV刀SH絡VFHER鋼CBTU顆WDMBC敬TROK卷FQSU祥IFTQ帳LBSMV阻NLBM捕QIJB頗DEMBC覆MWHOE碟MRPTD丟HGI洞EBMR奶VNHS戀VFP洛EHER咖RKSR虎YPHU匯SEOG疾KOK甲WL捐QRB傾OPMC診YROHH賺BCTXC吟ROIN欲CRNO併OTT麥JONI凡HNI敦YDOK鬧LNYLB垃GYT豪YRBO圾GNHE淨EBSD契QHK槍DOIR詳YRTQ緒VFJKA址GYLM殖MNJBM炸FHS豬MOJKA冊BT炎FF髮SHIKK唐ILR託YRHP狂KHMG皇HAMG跡RMYLC鑑CSIT曉AGGU債OQMC償OFBC剩HPLN綜VFJMF掃QSMB酸MWICE耶SJNL憂MBPHE郵HMNL闆ANRRR扮QCSH屏STT浮EBND塔GTOR窮JCHHN乘HDLP辭BBYTJ貓BHTW貌BHHAU冒ABU妙VFH啡RLMY坦GAM湯EAMH泥ESP紐VFNG涵ENUE橫DTMC睛BUQMB晶AAA祝IFRHU伸OLWL嘴RYPB搜QHXE宋JD爺CKSJL宇JMD杯DMF貸OPBUC壇GYWM托QHP勒TJKS谷COR滑EBBB鬼HI毫YRBU寒JTCY津ELQ徑HOMVM熊IPF舍OMJR恩WKP液EYOK陰NLOII怨NUP肥BAU戴JIWTC鄰FQNL稿HDYRB祭BOMMF箱HDBU贊HUBUC沿ECR閉ANDH譬SJYMR罵WLSQF廟IJJB返YHE杜DG凱UTHN荷TOMR灰KF潔EQHF拒QSS吹RNO壽GNMI舒ORNIN澳EHBK翁CISM曰A扁HSBT謀YRTMD曼AWLE苗TW奮KOGW玲MGOII柯DMNR哭RRIK宏JKI陷NLNHX珠MGHJD羊TQ瓦MVNI籲HOBC柏DHA鼻HUWML魔IDHI墨WGFG脈BHHV販BCHE跌RMHQO踏RMEA肝BMJ甘TM繪VFOMA荒TYVU鞋TJGG沉EBHU嘗FBRPA串LL滋ETVI蹤RMHOO慈TVIP役HOHNE躍RMSMG番HDW泛EHIO盜EOBT膽BNCR誕YRNKM敵YBOK雕BROG耐MBDI扣QR尖FK昭ASHR趙GOFB彰YJHHH拆QHMY晨AMMV鎖CFBC仰OHVL瓶TTMVN銘CNIR菲TLMY丹BY朗IIB蹟RMQMC劑YXLN占YR插QHJX廚IGTI拔QIKK搬QHYE泡EPRU漂EMWF騙SFHSB貧CSHC瑪MGSQF芳TYHS膚YPWB陶NLPOU奈KMMF閣ANHER櫃DSLC貢MBUC騎SFKMR泉HAE巡YVVV准IMOG壯VMG昌AA昇AHT怡PIR賠BCYTR陪NLYTR眉AHBU蒙TBMO滅EIHF渡EITE毀HGHNE迴YWR幻VIS擠QYX繫JEVIF傑ONQD斤HML錦CHAB枝DJE勤TMKS循HOHJU崇UJMF鼠HXVYV淑EYFE側OBCN挖QJCN堡ODG壁SJG摸QTAK孟NDBT牧HQOK嚇RGCC姊VLXH戒IT剪TBNH牽YVBQ孝JKND胸BPUK偵OYBC赤GLNC閃ANO衰YWMV贏YRBBN薄TEII澎EGTH蘋TYHC豆MRT奪KOGI凍IMDW添EHKP暖ABME郎IINL蕭TLX賢SEBUC遲YSYQ慘PIIH疫KHNE螢FFBLI爬HOAU拼QTT憑IFP猛KHNDT氛ONCSH攤QTOG甜HRTM籃HSIT裂MNYHV輛JJMLB瓜HVIO駕KRSQF繳VFHSK稀HDKKB錫CAPH駐SFYG鍾CHJG疏NMYIU罷WLIBP膨BGTH淚EHSK涼EYRF割JRLN孤NDHVO恢PKF蔣TVMI捲QFQU悉HDP潤EANG猜KHQMB耀FUSMG辯YJYRJ赴GOY胎BIR拖QOPD尿SE凌IMGCE滾EYCV喊RIHR旋YSONO撞QYTG徹HOYBK吵RFH刪BTLN讚YRHUC喪GRRV聘SJLWS邁YTWB唸ROIP怒VEP爐FYPT貫WJBUC揭QAPV腸BAMH珊MGBT贈BCCWA粗FDBM奉QKQ腿BYAV厲MTWB獵KHVVV梁EID姑VJR糊FDJRB截JIOG蛇LIJP暑AJKA乳BDU艾TK撥QNOE遞YHYU填GJBC璃MGYUB莉THDN恨PAV膠BSMH勁MMKS碩MRMBC柔NHD碎MRYOJ伍OMDM玻MGDHE辨YJILJ漏ESMB呂RHR殼GNHNE函NUE薦TIXF迅YNJ丈JK慎PJBC刷SBLN臟BTIS縱VFHOO聰SJHWP幽UVII菸TYSY餅OITT盲YVBU芬TCSH糧FDAMG敘ODOK駛SFLK慾COP譽HCYMR允IHU榜DYBS彭GTHHH蹈RMBHX粒FDYT軌JJKN鴻EMHF棲DJLV淺EII脅KSKSB詹NCYMR撤QYBK卅TJ猶KHTCW岩UMR厭MABK紋VFYK飽OIPRU奔KJT逼YMRW龐IYBP譜YRTCA募TAKS腹BOAE梯DCNH吐RG欄DANW曆MDA耗QDHQU汗EMJ魂MIHI夾KOO沖EL姿IOV寺GDI裕LCOR埔GIJB埋GWG秒HDFH妨VYHS鋒CHEJ迪YLW賭BCJKA萊TDOO黎HHOE雇HSOG昆APP仙OU仲OL爽KKKK獄KHYRK濱EJMC磨IDMR賦BCMPM稻HDBHX蝶LIPTD朵HND抬QIR廷NKHG妥BV廖ISMH后HMR恆PMBM昏HPA糾VFVL井TT菌TWHD襲YPYHV脹BSMV暢LLAMH燃FBKF醉MWYOJ采BD俄OHQI胃WB于MD怖PKLB肚BG拓QMR颱HNIR騰BFQF鍋CBBR灌ETRG虧YGMMS邱OMNL蓄TYVW捉QRYO齒YMUOO脆BNMU蒐THI哀YRHV椅DKMR燕TLPF姻VWK嬰BCV泳EINE斑MGYKG仿OYHS滴EYCB壘WWWG墾BVG獅KHHRB牲HQHQM叔YFE繞VFGGU瓷IOMVN薩TNLM遙YBOU鹽SWBT慰SIP碗MRJNU旺AMG噴RJTC膜BTAK逢YHEJ棟DDW凝IMPKO廉ITXC憐PFDQ盧YPWBT耕QDTT歧YMJE袖LLW禪IFRRJ臣SLSL諮YRIOR遵YTWI挫QOOG騷SFEII腐IIOBO婷VYRN余OMD懶PDLC鹿IXP堪GTMV盒OMRT肌BHN肩HSB夕NI峽UKOO宙JLW煮JAF妝VMV撐QFBQ腰BMWV氧ONTQ娃VGG彎VFN羽SMSIM孕NSND霸MBTJB頒CHMBC佩OHNB飄MFHNI姆VWYI憤PJTC呆RD躲HHHND酷MWHGR禍IFBBR儒OMBB糟FDTWA粹FDYOJ叢TCTE餓OIHQI誘YRHDS疊WWWM盾HJBU銅CBMR扭QNG濫ESIT籠HYBP鮭NFGG猴KHONK恰POMR欠NO勸TGKS巷TCRU炒FFH濕EAVF茲TVII翠SMYOJ肅LX抑QHVL毅YOHNE悠OKP霧MBNHS綁VFQJL盼BUCSH坪GMFJ彷HOYHS挺QNKG葛TAPV寂JYFE欺TCNO削FBLN兆LMUO瘦KHXE磁MRTVI咬RYCK盈NSBT葆TORD胖BFQ扶QQO惱PVVW琳MGDD逛YKHG砍MRNO劍OOLN俱OBMC臭HUIK遜YNDF尌GTDI鴨WLHAF掩QKLU弊FKT祕IFPH蜜JPHI縫VFYHJ彿HOLLN嘆RTLO龜NXU惑IMP頸MMMBC犧HQTGS柱DYG趁GOOHH矣IOK愉POMN悅PCRU剝VELN瘋KHNI伏OIK礦MRITC夥WDNIN踐RMII瞧BUOGF斥HMY塵IPG捨QOMR紫YPVIF鑽CHUC擦QJBF哦RHQI偽OIKF娛VRVK潘EHDW帽LBABU悶ANP鳴RHAF貪OINC疼KHEY邏YWLG痕KAV彙VMBWD艦HYSIT筋HBKS謹YRTLM籤HOIM歉TCNO秩HDHQO緻VFMGK腫BHJG柴YPD獸RRIK乙NU浴ECOR茂TIH塗EDG柳DHHL糕FDTGF懼PBUG洽EOMR驅SFSRR肢BJE芝TINO摘QYCB懲HKP誼YRJBM蚊LIYK喻ROMN鋪CIJB矛NINH傅OIBI桶DNIB闊ANEHR憾PIRP喬HKRBR丘OM秦QKHD腔BJCM攜QUOB洩ELWP垂HJTM翼SMWTC悟PMMR湧ENBS潑ENOE眠BURVP慕TAKP伐OI坊GYHS釣CPI亭YRBN辣YJDL狼KHIAV囉RWLG乖HJLP褲LIJJ轟JJJJJ竊JCHDB械DIT汁EJ旨PA翅JESMM醜MWHI逝YQHL押QWL涯EMGG鷹IGHAF惟POG瑜MGOMN勃JDKS盃MFBT崩UBB漠ETAK勉NUKS吞HKR煌FHAG掘QSUU敲YBYE頃PMBC嗯RWKP昂AHVL闢ANSRJ彌NMFB擋QFBW盪EHBT灘ETOG逆YTU牢JHQ罹WLPOG烤FJKS賀KRBUC僑OHKB屈SUU稚HDOG倡OAA蒼TOIR寸DI遂YTPO訟YRCI衍HOEMN砲MRPRU綿VFHAB墓TAKG締VFYBB噸RPUC娜VSQL勾PI潰ELMC伙OF艱TOAV斜ODYJ諧YRPPA磚MRJII銳CCRU宴JAV寓JWLB疲KDHE肺BJB蒂TYBB淋EDD鈴COII兮CMVS扎QU酬MWILL驟SFSEO桑EEED嶼UHXC韻YARBC拋QKUS匹SC淘EPOU踢RMAPH蕾TMBW栗MWD棵DWD坑GYHN浩EHGR侯ONMK喚RNBK嫁VJMO悄PFB遣YLMR詮YROMG纖VFOIM旬PA炮FPRU蓬TYHJ斗YJ鄧NTNL躺HHFBR綱VFBTU郝GCNL箭HTBN晴AQMB軸JJLW撰QRUC拾QOMR倉OIAR催OUOG叛FQHE撲QTCO抹QDJ瘤KHHW煉FDWF忌SUP瓊MGNBE狹KHKOO懸BFP脂BPA曹TWA匆PKK碧MAMR葡TPIB魅HIJD匪SLMY范TESU黏HEYR諒YRYRF壟YPG誇YRKMS赫GCGLC悔POWY慌PTYU晉MIIA馨GEHDA卓YAJ扯QYLM帥HRLB逸YNUI鬱DDBUH庸ILB盆CSHT蕩TEAH藤TBFE哩RWG僚OKCF裸LWD螺LIWVF框DSMG醬VIMCW娟VRB祇IFHVP寵JYBP砂MRFH莎TEFH撒QTBK卑HHJ撫QOTF吊RLB潭EMWJ廊IIIL卵HHSLI桂DGG罐OUTRG晃AFMU暨AUAM劫GIKS鷲YUHAF拳FQQ掙QBSD愁HFP澄ENOT傻OHCE舌HJR櫻DBCV云MMI膀BYBS劣FHKS寮JKCF桿DAMJ辜JRYTJ僱OHSG賄BCKB礁MROGF雀FOG犬IK詐YRHS抄QFH啥ROMR栽JID髒BBTMT傲OGSK謠YRBOU吾MMR窩JCBBR駁SFKK碑MRHHJ閩ANLMI輻JJMRW逮YLE萄TPOU樑DEID戈I恭TCP渴EAPV枯DJR蝦LIRYE罕BCMJ郊YKNL爵BWLI貞YBUC屍SMNP灑EMMP矮OKHDV裔YVBCR芭TAU笨HDM樸DTCO汰EKI倆OMLB瀏EHCN饋OILMC坤GLWL祈IFHML俠OKOO征HOMYM衷YLHV纏VFIWG篩HHRB扇HSSMM腎SEB鵝HIHAF魏HVHI諷YRHNI妮VSP溜EHHW瑚MGJRB棋DTMC羞TQNG翔TQSMM鈔CFH喘RUMB葬TMPT傘OOOJ訝YRMVH彥YHHHH汪EMG寞JTAK蜂LIHEJ殿SCHNE釐JKMWG陵NLGCE祿IFVNE狠KHAV蝴LIJRB謊YRTYU秉HDL屁SPP曝AATE陌NLMA顛JCMBC碳MRUMF兔NUI履SHOE瑰MGHI翰JJOSM漆EDOE窄JCHS罩WLYAJ巫MOO臥SLO淵ELXL拚QIT玫MGOK茫TEYV趟GOFBR梨HND嶺UOIC崗UBTU棘DBDB眷FQBU仇OKN遮YITF蒸TNEF澡ERRD廁IBCN殷HSHNE缽OUDM臂SJB檳DJMC剖YRLN棉DHAB甫IJB筒HBMR麟IPFDQ穀GDHNE豈UMRT稽HDIUA矩OKSS邪MHNL甄MGMVN杉DHHH蔬TNMU瞬BUBBQ湊EQKK埃GIOK夷KN淹EKLU哇RGG吻RPHH錶CQMV棚DBB鼎BUVML虐YPSM呵RMNR撿QOMO憩HUP緝VFRSJ玄YVI恥SJP勿PHH婉VJNU鵬BBHF凸BSS囊JBRRV臘BVVV卦GGY霍MBOG嬌VHKB昔TA轄JJJQR卸OMSL弦NYVI軒JJMJ舟HBYI矚BUSYI辱MVDI賊BCIJ宰JYTJ佐OKM賜BCAPH畏WMV逾YOMN鞭TJOMK披QDHE萍TEMJ濤EGNI釀MWYRV淪EOMB虹LIM妓VJE菁TQMB琪MGTMC霞MBRYE兇UKHU齣YUPR紗VFFH紓VFNIN摔QYIJ伺OSMR踩RMBD吋RDI癮KNLP丸KNI愚WBP泊EHA馮IMSQF枚DOK兌CRHU慨PAIU烘FTC欽CNO擎TKQ嬉VGRR噓RYPM沾EYR嚐RFBA闖ANSQF芽TMVH蒲TEIB芒TYV謬YRSMH膩BIPC脊FCB僵OMWM迄YON卿HHAIL廈IMUE歇AVNO馳SFPD擅QYWM繩VFRXU惹TKRP椰DSJL蛙LIGG捧QQKQ煤FTMD陀NLJP捏QHXM奴VE鍊CDWF旱AMJ蕙TJIP疆NGMWM菊TPFD橘DNHB戚IHYMF銜HOCMN唇MVR溼EMVG蝕OILMI誓QLYMR咱RHBU穎PDMBC蔚TSFI宛JNIU郁KBNL舖ORIJB謎YRYFD竿HMJ岡BTU刮HRLN寡JMCH漿VIE鯨NFYRF睜BUBSD叉EI艘HYHXE梭DICE鮑NFPRU飆IKHNI歹MNI笛HLW撈QFFS攬QSWU侶ORHR姜TGV拘QPR肖FB凶UK仗OJK槽DTWA飼OISMR溯ETUB艷UTNAU卜Y帕LBHA啤RHHJ蔓TAWE妃VSU墊GIG睹BUJKA堤GAMO琉MGYIU濾EYPP裹YWDV勘TVKS亨YRNN渾EBJJ鉅CSS鉛CCR謙YRTXC犀SYYQ熙SUF肇HKLQ株DHJD饒OIGGU姚VLMO鶯FFBHF簿HEII胚BMFM攀DDKQ浦EIJB町WMN燙EHF艇HYNKG屯PU碌MRVNE喉RONK壺GBLM掀QHLO甦MKHQM挨QIOK焉MYLF汙EMD餵OIWMV挽QNAU腕BJNU貶BCHIO丙MOB焚DDF抖QYJ堵GJKA嫩VDLK鷺RRHAF撼QIRP匠SHML畜YVIW辰MMMV蠢QKALI醇MWYRD曬AMMP燥FRRD燦FYED摧QUOG肆SILQ筍HPA熬GKF禦HLMMF冤BNUI傍OYBS賈MWBUC傢OJMO驕SFHKB椒DYFE倦OFQU勳HFKS煞NKF薯TWLA哉JIR詠YRINE靡IDLMY榔DIIL隸DFLE蝸LIBBR穫HDTOE徽HOUFK竭YTAPV靖YTQMB禽OYUB蟹NQLMI瞻BUNCR襯LYDU雛PUOG噪RRRD蟻LITGI佑OKR瑩FFBMG癒KOMP岳OMU釘CMN攔QANW蘆TYPT划ILN磯MRVII宵JFB酵MWJKD鹹YWIHR腺BHAE薛THRJ嘲RJJB爪HLO癡KPKO瑟MGPH聳HOSJ豔UTGIT萎THDV脾BHHJ琵MGPP嬤VIDI覓BBUU掏QPOU庚ILO菇TVJR弘NI舅HXWKS煎TBNF浸ESME娶SEV羨TGENO紮DUVIF紳VFLWL雌YMPOG姨VKN頑MUMBC暈ABJJ蔽TFBK弗LLN膏YRBB懇BVP窺JCQOU茄TKSR穴JC滯EKPB藻TERD僧OCWA歪MFMYM穆HDHAH紡VFYHS敷ISOK鈕CNG屢SLWV詭YRNMU嚼RBWI裙LSKR炫FYVI咒RRHN匙AOP頌CIMBC蘊TVFT逗YMRT蘿TWLG愧PHI彗QJSM蕉TOGF鹼YWOMO巾LB齋YXF贖BCGWC壤GYRV溶EJCR躁RMRRD蔥THWP鴉MHHAF襪LTWI墮NBG檯DGRG屠SJKA魁HIYJ賤BCII墜NOG庄IG剎KCLN仕OG奢KJKA溢ETCT奕YCK泌EPH墳GJTC楓DHNI甸PW奠TWK毯HUFF鏈CYJJ擱QANR飢OIHN翹GUSMM譴YRYLR晰ADHL顫YMMBC枕DLBU酌MWPI衫LHHH耍MBV艙HYOIR髓BBYKB凹SSU塢GHRF豹BHPI糞FDWTC叮RMN苓TOII掠QYRF矯OKHKB轎JJHKB蟬LIRRJ哨RFB輿HXJC緬VFMWL帆LBHNI禱IFGNI挪QSQL喇RDLN蠟LIVVV遴YFDQ吼RNDU諱YRDMQ疇WGNI瑣MGFBC隧NLYTO淫EBHG豫NNNAO袁GRHV炳FMOB茅TNIH吶ROB匿STKR梗DMLK檻DSIT鈞CPIM椎DOG崔UOG倚OKMR茵TWK魄HAHI豚BMSO攪QHBU弓N嵌UTMO鶴OGHAF駭SFYVO阱NLTT泣EYT媳VHUP柵DBT滲EIIH癢KTOV緯VFDMQ斃FKMNP蹲RMTWI駝SFJP陋NLMBV攏QYBP棍DAPP惶PHAG杏DR幢LBYTG抒QNIN澀ESIM韋DMRQ薇THOK烹YRNF瞄BUTW爹CKNIN桐DBMR尬KUOLL鉤CPR狐KHHVO鬍SHJRB哄RTC淇ETMC崎UKMR廂IDBU嚮VLHBR摺QSMA斬JJHML燭FWLI闡ANRRJ侍OGDI霜MBDBU汝EV厝MTA攸OLOK枉DMG搏QIBI趴RMC昧AJD聆SJOII鴿ORHAF侷OSSR訣YRDK膝BDOE暇ARYE屑SFB樁DQKX咽RWK俾OHHJ拌QFQ萌TAB咪RFD塌GASM塘GILR鑼CWLG褐LAPV逕YMVM襄YRRV札DU濁EWLI痴KOKR輟JJEEE虞YPRVK踴RMNBS脖BJBD沛EJB抨QMFJ沸ELLN蕃THDW禿HDHU缸OUM坎GNO寢JVME屎SFD砸MRSLB滄EOIR撕QTCL嫂VHXE誦YRNIB嘔RSRR鑰COMB瘍KAMH爰BMKE勻PIM斌YKMPM瀕EYHC媚VAHU肪BYHS俯OIOI芙TQO欖DSWU纜VFSWU霖MBDD煥FNBK姦VVV駿SFICE窘JCSKR矽MRNI澈EYBK綽VFYAJ蓉TJCR酥MWHD唉RIOK雯MBYK柄DMOB沫EDJ瞪BUNOT狄KHF炭UMF菱TGCE跪RMNMU咳RYVO垮GKMS挾QKOO杰DF淒EJLV虔YPYK壩GMBB痺KHHJ庇IPP袍LPRU畔WFQ螞LISQF袱LOIK歎TONO尷KUSIT揆QNOK偕OPPA郡SRNL瞎BUJQR繡VFLX喧RJMM萱TJMM圳GLLL豎SEMRT嚷RYRV榕DJCR唷RYIB瑤MGBOU御HOOML僕OTCO菩TYTR冥BAYC翡LYSMM囚WO鑄CGNI皂HAP棕DJMF穌NFHD窯JCTGF斐LYYK倘OFBR拷QJKS廓IYDL澆EGGU峻UICE茜TMCW瀉EJHF旭KNA拯QNEM阮NLMMU戎IJ粽FDJMF竄JCHXV妖VHK莓TOWY遼YKCF伶OOII曠AITC恍PFMU倩OQMB瑕MGRYE皺PUDHE嗜RJPA揉QNHD祀IFRU崖UMGG尹SK盯BUMN剔AHLN鋁CRHR苟TPR扛QM躬HHN拱QTC卉JT姬VSLL蹺RMGGU俏OFB隙NLFHF蔭TNLI沃EHK妄YVV苑TNIU叭RC蔔TPMW阪NLHE僻OSRJ氓YVRVP畝YWNO牡HQG釜CKMGC陡NLGYO帖LBYR睞BUDOO鈣CMYS咕RJR夸KMMS哼RYRN仟OHJ嘻RGRR橡DNAO娼VAA樞DSRR庶ITF糙FDYHR盎LKBT蠅LIRXU侮OOWY瓣YJHOJ彬DDHH朴DY撇QFBK縛VFIBI圭GG亟MEM乞ON軀HHSRR朽DMVS腥BAHM洶EPUK擲QTKL輒JJSJU沼ESHR噁RMMP焙FYTR篤HSQF燉FYDK廬IYPT喀RJHR嘿RWGF捍QAMJ嘯RLX嶄UJJL璋MGYTJ箏HBSD蛛LIHJD敞FBOK鯊EHNWF絨VFIJ蒜TMFF扼QMSU淆EKKB瞞BUTLB澱ESCE汀EMN螂LIIIL壢GMDM骸BBYVO頰KOMBC襟LDDF猩KHAHM馴SFLLL寨JTCD綴VFEEE晒AMCW笙HHQM卒YOOJ娥VHQI啞RMLM晤AMMR譚YRMWJ橄DMJK杭DYHN幟LBYIA恕VRP曜ASMG毋WJ磅MRYBS藩TEHW氾ESU孵HHSLD溺ENMM籬HYBG拐QRSH苛TMNR禧IFGRR祉IFYLM乍HS禎IFYBC綢VFBGR梳DYIU遏YAPV毆SRHNE牟IHQ濛ETBO憫PANK梵DDHNI黛OPWGF怠IRP耽SJLBU嘟RJAL惰PKMB酪MWHER崙UOMB悍PAMJ潢ETMC莖TMVM兢JUJRU湘EDBU薰THGF匈PUK吱RJE橙DNOT鄒PUNL蛾LIHQI胺BJV佣OBQ渺EBUH兜HVHU頹HUMBC駱SFHER溉EAIU眩BUYVI喫RQHK拭QIPM扔QNHS梓DYTJ壹GBMT芸TMMI敝FBOK眺BULMO鱗NFFDQ棺DJRR弧NHVO絞VFYCK鑒SWC鵑RBHAF閑AND倖OGTJ蔗TITF櫥DIGI揣QUMB韌DQSHI儼ORRK嗚RHRF媛VBME耘QDMMI璧SJMGI哺RIJB霹MBSRJ輾JJSTV俐OHDN窟JCSUU羈WLTJF汐ENI弛NPD灶FG穗HDJIP瀑EATE瀰ENMB悼PYAJ霆MBNKG涂EOMD喃RJBJ瀾EANW靂MBMDM嚕RNWA杆DMJ楷DPPA寇JMUE筷HPDK凰HNHAG饑OIVII咎HOR戳SGI赦GCOK鑿TEC疵KYMP萃TYOJ嗓REED雁MOOG隕NLRBC蹦RMUBB斧CKHML噹RFBW斂OOOK龔YPTC嘩RTMJ鋸CSJR崛USUU蟑LIYTJ侈ONIN甩BQU舜BBNQ醋MWTA胰BKN獼KHNMB弔NL滔EBHX癱KTOG唾RHJM簾HITC氯ONVNE槓DMBC耿SJF鞏MNTLJ檜DOMA徊HOWR淮EOG揪QHDF砌MRPSH怯PGI渠ESD蟋LIHDP遐YRYE咸IHMR渣EDAM杖DJK拙QUU忱PLBU忡PL矢OK墅WNG蟀LIYIJ鷗SRHAF猿KHGRV醞MWWOT傭OILB繃VFUBB劈SJSH褪LYAV倪OHXU巒VFU樺DTMJ沮EBM祺IFTMC臍BYX囂RRMCR蜘LIOKR邵SRNL狩KHJDI棗DBDB磋MRTQM瀛EYRN繽VFJMC徘HOLMY珮MGHNB卯HHSL髦SHHQU暮TAKA滷EYWI禾HD擷QGRC鞠TJPFD懈PNBQ粥NFDN埕GRHG塾YIG埤GHHJ圃WIJB錨CTW搗QHAU凳NOMRN諦YRYBB妒VHS侃ORHU儉OOMO抉QDK氫ONMVM熄FHUP饗VLOIV矗JMJMM黯WFYTA曳LWP喲RVFI堯GGGU沌EPU蹄RMYBB瑯MGIIL咧RMNN硫MRYIU羹TGFTK蚵LIMNR摳QSRR奎KGG葵TNOK崑UAPP鍰CBME奸VMJ薑TMWM恤PHBT殉MNPA痣KGP轍JJYBK盞IIBT湛ETMV綻VFJMO榛DQKD臻MGQKD贓BCIMS慚PJJL欸IKNO冶IMIR簷HNCR瑛MGTLK俞OMBN芋TMD翩HBSMM楣DAHU鰻NFAWE沐ED啼RYBB撓QGGU楠DJBJ檸DJPN鑾VFC誡YRIT琦MGKMR峭UFB絃VFYVI窒JCMIG摯GIQ浙EQHL呎RSO瘡KOIR刃SHI憎PCWA祠IFSMR焰FNHX瑋MGDMQ毓OYYIU琶MGAU苞TPRU螃LIYBS霉MBOWY蝠LIMRW諜YRPTD凋IMBGR鍛CHJE狸KHWG嚨RYBP嘎RMUI肛BM荊TMTN疹KOHH摻QIIH跋RMIKK拇QWYI忿CSHP婪DDV柑DTM晦AOWY隍NLHAG冀LPWTC餃OIYCK嗆ROIR泄EPT鏽CLX炙BF樟DYTJ琢MGMSO裳FBRYV噬RHMO撮QASE疤KAU殯MNJMC埠GHRJ殆MNIR惕PAPH羚TQOII侖OMBT泓ENI婿VNOB棧DII叡YUE睿YBMCU厄MSU哎RTK懿GTIOP諭YROMN辟SRYTJ湄EAHU檬DTBO宕JMR囤WPU棠FBRD迢YSHR粘FDYR慷PILE豁JRCOR暉ABJJ嫉VKOK汲ENHE睫BUJLO灸NOF咀RBM遽YYPO厥MTUO餡OINHX鑫CCC栩DSMM酗MWUK肘BDI癥KHOK囑RSYI貯BCJMN贅GKBUC淳EYRD膳BTGR曙AWLA噩MGRR么HI瓔MGBCV隅NLWLB扳QHE蝙LIHSB拂QLLN鈍CPU佬OJKP寥JSMH瀚EJJM頡GRMBC竅JCHSK裘IEYHV嗅RHUK鬚SHHHC稠HDBGR梢DFB漬EQMC纔VFNRI翌SMYT兀MU掰QCHQ痘KMRT厘MWG滬EHSU瘓KNBK遑YHAG鵲TAHAF璩MGYPO徙HOYLO悵PSMV爍FVID熔FJCR巖URRK鄙RWNL篷HYHJ邸HMNL摟QLWV怔PMYM撩QKCF榴DHHW叩RSL簧HTMC憬PAYF眨BUHIO儕OYX丑NG秤HDMFJ煽FHSM閏ANMG隘NLTCT敖GSOK貳IPMMC繹VFWLJ夭HK嚥RTLF塭GWOT昱AYT扒QC妺VDJ饅OIAWE帄LBMN鍍CITE嵐UHNI琅MGIAV稜HDGCE吏JLK擄QYPS蝗LIHAG闕ANTUO猖KHAA茹TVR搓QTQM俟OIOK秧HDLBK褒YODV繆VFSMH蛻LICRU臀SEB瀝EMDM翎OISMM唬RYPU桓DMAM譏YRVII鑲CYRV雉OKOG茁TUU熾FYIA逞YRHG栓DOMG蠶MUALI嗩RFBC曖ABBE頤SLMBC祐IFKR醃MWKLU鮪NFKB淤EYSY迭YHQO懺POIM柿DYLB鎊CYBS濮EOTO謨YRTAK咚RHEY荼TOMD賃OGBUC瀟ETLX晝LGAM炊FNO鎚CYHR憧PYTG孰YDKNI飪OIHG茸TSJ猝KHYOJ渦EBBR惘PBTV峇UOMR揹QLPB痞KMFR俘OBND咐RODI叨RSH滌EOLD苳THEY吝YKR顱YTMBC聾YPSJ縷VFLWV驢SFYPT軋JJU亢YHN憨MKP莒TRHR悽PJLV旂YSOHL逍YFB莘TYTJ絮VRVIF灼FPI琛MGBCD茨TIMO嗽RDLO閻ANNHX墩GYDK葫TJRB臼HX繭TBLI綺VFKMR烯FKKB琇MGHDS餚OIKKB釉HDLW諺YRYHH靶TJAU癖KSRJ噗RTCO冕ANAU岱OPU貂BHSHR孽THJD嚀RJPN楞DWLS蒞TEOT磷MRFDQ蠵LIUOB惺PAHM閘ANWL楨DYBC錐COG朔TUB愕PRRS懊PHBK琰MGFF尉SFDI雍YVHG癲KJCC苔TIR涕ECNH骼BBHER劾YOKS閡ANYVO亥YVHO榨DJCS槌DYHR陲NLHJM骯BBYHN蛹LINIB憊OBP絆VFFQ摹TAKQ霾MBBHG睦BUGCG緋VFLMY烽FHEJ刁SM迺YMCW暱ASTR瀨EDLC烙FHER笠HYT瓏MGYBP頇MJMBC芥TOLL疚KNO坵GOM霄MBFB哮RJKD斟TVYJ啄RMSO冗BHN鎔CJCR孳TVID嗣RBSMR藹TYRV唔RMMR珀MGHA噶RTAV徨HOHAG詛YRBM搔QEII罔BTYV愿MFP苯TDM蔑TWLI儂OTWV垢GHMR啃RYMB昊AMK夯KKS畸WKMR瑾MGTLM迥YBR墟GYPM瑄MGJMM渲EJMM趾RMYLM炤FSHR賬BCSMV鋤CBMS嬸VJHW恣IOP廝ITCL祟UUMMF峨UHQI邑RAU挹QRAU猷TWIK魘MKHI晏AJV漾ETGE禹HLBI鈺CMGI垣GMAM佰OMA咩RTQ恬PHJR鯉NFWG樵DOGF蜻LIQMB峙UGDI茱THJD蕊TPPP籽FDND呃RMSU紊YKVIF吩RCSH俸OQKQ遁YHJU剃CHLN蜓LINKG漓EYUB詬YRHMR耆JPA煦ARF綵VFBD喂RWMV舶HYHA彪YUHHH徬HOYBS瞥FKBU驀TAKF莽TIKT氮ONFF坍GBY橢DNLB籟HDLC丐MYVS羔TGF眶BUSMG嚎RYRO迦YKSR堇TLQM獗KHMTO塹JLG擒QOYB芹THML鏘CVMI蜥LIDHL釁HBMCH荀TPA冉GB仄MO纂HBUF嘶RTCL妍VMT葦TDMQ巍UHVI迸YTT黴HOUFK玟MGYK孚BND醣MWILR匱SLMC悸PHDD伎OJE銓COMG痊KOMG匣SWL篆HVNO簇HYSK鱷NFMGR奄KLWU渥ESMG嗡RCIM鏢CMWF裴LYYHV砰MRMFJ榻DASM痰KFF嘰RVII驥SFLPC稼HDJMO竣YTICE靴TJOP鏟CYHM臧IMSLL鴛NUHAF瀆EGWC鏗CSEG穢HDYMH祁IFNL糗FDHUK癬KNFQ侏OHJD蜀WLPLI嘖RQMC腮BWP熠FSMA閹ANKLU瞇BUYFD皿BT屜SHOT瞳BUYTG磊MRMRR粱EIFD呱RHVO閨ANGG剋JULN絢VFPA賸BFQC嗦RJBF顎RSMBC蕪TOTF娓VSHU汶EYK摒QSTT枋DYHS鈉COB犁HNHQ礫MRVID漣EYJJ鸞VFHAF颳HNHJR焜FAPP捆QWD闔ANGIT寰JWLV皎HAYCK狡KHYCK柬DWF噱RYPO鞘TJFB潟EHXF漳EYTJ塚GBMO岔CSHU陝NLKOO攘QYRV鱒NFTWI綏VFBV隋NLKMB諳YRYTA餌OISJ丫CL疣KIKU膺IGB謗YRYBS閥ANOI拗QVIS懦PMBB肋BKS朧BYBP榖GDHNE盔KFBT鳩KNHAF蛀LIYG繕VFTGR漪EKHR屹UON蚓LINL殃MNLBK渝EOMN啪RQHA乒OMH巔UJCC祂IFPD鋰CWG瞌BUGIT崁UGNO珈MGKSR嗟RTQM櫛DHAL炬FSS囧WCB炯FBR燻FHGF佇OJMN孜NDOK噢RHBK鞍TJJV匾SHSB寐JVMD朦BTBO荳TMRT饕RUOIV檀DYWM愣PWLS汞ME嗨REOY惚PPHP僥OGGU緘VFIHR麒IPTMC璽MBMGI褻YGIV癇KANB絀VFUU錘CHJM稔HDOIP魷NFIKU鴦LKHAF帛HALB閔ANYK喋RPTD袒LAM剌DLLN嘮RFFS咯RHER筐HSMG誨YROWY濺EBCI曦ATGS姍VBT嫻VAND璿MGYBU颼HNHXE鷸NBHAF弭NSJ舵HYJP鈦CKI糰FDWJI澇EFFS嘍RLWV坷GMNR薈TOMA几HN孑NNM揀QDWF鰓NFWP昶IEA涮ESBN蚤EILMI悴PYOJ偎OWMV帷LBOG菠TEDE乓OMI嫖VMWF竇JCGWC礪MRMTB躪RMTAG箇HWJR珂MGMNR踝RMWD喙RVNO蠍LIAVO筱HOLK鉉CYVI踵RMHJG惆PBGR晌AHBR蹂RMNHD粟MWFD彝VMFFT惋PJNU体ODM辮YJVFJ茗TNIR吠RIK糯FDMBB凜IMYWD躋RMYX拮QGR靚QBBUU譎YRNHB蕈TMWJ憔POGF蚯LIOM囪HWKK悚PDL窈JCVIS迂YMD艋HYNDT藐TBHU棣DLE鐸CWLJ膛BFBG儷OMMP綾VFGCE瞰BUMJK幌LBAFU舺HYWL諫YRDWF岐UJE硝MRFB搥QYHR濡EMBB芮TOB腋BYOK燄NXFF烊FTQ榆DOMN慵PILB樊DDK麩JNQO緞VFHJE曇AMBI緹VFAMO戾HSIK拎QOII虜YPWKS麓DDIXP戮SHI疙KON蚣LICI覬UTBUU杞DSU妾YTV芎TN霎MBYTV紉VFSHI靄MBYRV蜴LIAPH蜈LIRVK粵HWMVS瓢MFHVO溥EIBI茉TDJ矇BUTBO澹ENCR柢DHPM碉MRBGR舔HRHKP痢KHDN磕MRGIT酣MWTM虫LMI颶HNBMC萁TTMC椿DQKA訕YRU呻RLWL嘈RTWA梧DMMR萵TBBR覦ONBUU俑ONIB箔HEHA蓓TOYR脯BIJB拈QYR闌ANDWF蠱LILIT粿FDWD稷HDWCE脛BMVM昕AHML卹HTSL漩EYSO姪VMIG詔YRSHR剷YMLN咨IOR璨MGYED璀MGUOG黝WFVIS湮EMWG垠GAV嘸ROTF紜VFMMI懵PTWU喵RTW淼EEE瘩KTOR屌SRLB賂BCHER愷PUMT焊FAMJ笈HNHE跤RMYCK佼OYCK翦TBNM芷TYLM恃PGDI訛YROP臆BYTP衙HOMRN戊IH窪JCEGG蜿LIJNU琬MGJNU馭SFE擘SJQ咆RPRU璞MGTCO眸BUIHQ牴HQHPM餒OIBV謔YRYPM捩QHSK矜NHOIN鯤NFAPP圜WWLV噤RDDF絹VFRB呷RWL喳RDAM鐲CWLI騁SFLWS黍HDOE偌OTKR唆RICE軼JJHQO翊YTSMM爻KK柚DLW蚌LIQJ嗶RWTJ聶SJSJJ荔TKSS鴒OIHAF涸EWJR乩YRU瘠KFCB伽OKSR苣TSS鰭NFJPA讖YROIM釧CLLL漱EDLO揍QQKK洒EMCW庵IKLU蜒LINKM寅JMLC徉HOTQ鸚BVHAF笆HAU鑣CIPF并TT鎂CTGK謐YRPHT丰QJ鵰BRHAF籐HBFE戡TVI荐TKLD燼FLMT据QSJR酋TCWM榷DOBG氈YMHQU嗤RUMI嫦VFBB啜REEE浯EMMR猥KHWMV渭EWB尪KUMG壅YVGG磐HEMR媲VHWP糜IDFD鶩NKHAF咄RUU蹋RMASM撻QYGQ窕JCLMO霓MBHXU窠JCWD嗑RGIT膾BOMA詼YRKF鶺FBHAF枷DKSR桔DGR掐QNHX躊RMGNI潺ESND孺NDMBB夙HNMNI邃YJCO痠KICE翱HJSMM俋ORAU噎RGBT莠THDS恙TGP瘟KWOT鬢SHJMC憚PRRJ碘MRTBC轆JJIXP亙MBM癸NOMK獷KHITC琥MGYPU磺MRTMC唧RAIL岌UNHE駒SFPR濬EYBU沁EP羌TGHU奚BVIK烝NEMF躇RMTJA韶YASHR姝VHJD咦RKN胤LVBU縈FFBVF嫵VOTF倭OHDV悖PJBD踱RMITE捺QKMF慄PMWD冽IMMNN潦EKCF濂EITC胳BHER壑YEG殲MNOIM痙KMVM踞RMSJR堀GSUU愜PSKO譙YROGF羲TGHDS汛ENJ賑BCMMV蠕LIMBB邇YMFB驛SFWLJ誣YRMOO腴BHXO筠HGPM刨PULN扉HSLMY腑BIOI鐙CNOT跆RMIR籮HWLG恪PHER齦YUAV睽BUNOK逵YGCG皓HAHGR詰YRGR腱BNKQ嶇USRR穹JCN咻ROD涎ENKM胥NOB櫂DSMG筑HMNJ螽HEYLI嬋VRRJ踹RMUMB虱NHLI娑EHV呦RVIS嫣VMYF檐DNCR湃EHQJ汎EHNI膿BTWV櫚DANR鈷CJR吭RYHN匡SMG剿VDLN啾RHDF皙DLHA脩OLOB祗IFHPM瀋EJHW睬BUBD嗇GOWR崧UDCI羡TGIMO弋IP嶽UKHK耙QDAU癟KHUB袂LDK淌EFBR湍EUMB囝WND裊HAYV妞VNG攣VFQ壕GYRO滸EYRJ雋OGLMS箝HQTM蹌RMOIR戕VMI熹GRTF咫SORC懾PSJJ叱RP丞NEM捶QHJM壬HG惻PBCN捱QMGG貽BCIR肴KKB堰GSAV鳶IPHAF謾YRAWE蜢LINDT娣VCNH碾MRSTV隴NLYBP錮CWJR梏DHGR莞TJMU宦JSLL鉀CWL玖MGNO攫QBUE孓NNO鉗CTM蹊RMBVK梟HAYD桎DMIG蟄GILMI縐VFPUU釵CEI徜HOFBR晟AIHS筮HMOO拴QOMG蹭RMCWA瘁KYOJ鷥VFHAF羿SMT狽KHBUC彆FKN丕MFM駢SFTT仆OY眈BULBU錠CJMO剁HDLN帑VELB悌PCNH嚏RJBO酮MWBMR濘EJPN藺TANG鎘CMRB綑VFWD燴FOMA奐NBK婕VJLO澗EANA槿DTLM殭MNMWM蕨TMTO萋TJLV騫JTCF芊THJ璇MGYSO珣MGPA縝VFJBC錚CBSD墀GSYQ芻PUPU孀VMBU艸UU遨YGSK宥JKB跛RMDHE汴EYY毗WPP娩VNAU佃OW徠HODOO纍WWWF簍HLWV驪SFMMP繚VFKCF踉RMIAV胱BFMU炕FYHN譁YRTMJ掬QPFD隰NLAVF芯TP愴POIR徂HOBM氨ONJV佚OHQO吆RVI囿WKB踰RMOMN膊BIBI弁IT剽MFLN匍PIJB汨EA襠LFBW婁LWLV鬣SHVVV粼FQVV晾AYRF蛤LIOMR箍HQSB曷APVO狙KHBM倔OSUU薔TGOW磬GEMR覷YMBUU唏RKKB邂YNBQ鋅CYTJ啻YBLBR碴MRDAM尸S淞EDCI襖LHBK甕YVGN鏞CILB狒KHLLN迨YIR翟SMOG蠹JBMRI佗OJP髏BBLWV嘹RKCF劊OALN訶YRMNR逅YHMR鼾HLMJ璣MGVII桀NQD筊HYCK饉OITLM洨EYCK勛RCKS拄QYG搐QYVW勺PI蔘TIIH吮RIHU貲YPBUC攢QHUC翳SESMM舀BHX鞅TJLBK鵡MMHAF斡JJOYJ豌MTJNU聿LQ匕UH裱LQMV阜HRJ砥MRHPM馱SFK慟PHGS涅EAG鏤CLWV餾OIHHW鐮CITC鱸NFYPT綸VFOMB睪WLGTJ賡ILOC褂LGGY傀OHI尻SKN龕OMRP睏BUWD燬FHGE槳VID疽KBM簫HLX鴞RSHAF酯MWPA陟NLYLH諄YRYRD隼OGJ盅LBT飭OIOKS詫YRJHP杵DOJ鰣NFAGI觴NBOAH匝SLB撙QTWI琮MGJMF颯YTHNI擻QLVK嵩UYRB慫HOP鰲GKNWF詣YRPA埸GAPH硯MRBUU讞YRYBK佯OTQ轅JJGRV恿NBP邶LMPNL煲ODF鱉FKNWF杓DPI稟YWRD蹣RMTLB怦PMFJ莆TIJB蘑TIDR琺MGEGI誹YRLMY匐PMRW氟ONLLN獃UTIK叼RSM牘LLGWC犢HQGWC沱EJP彤BYHHH獰KHJPN儡OWWW擂QMBW遛YHHW歛OONO漉EIXP欒VFD釦CR糠FDILE紇VFON羯TQAPV窖JCHGR赳GOVL餞OIII鰍NFHDF吁RMD吒RHP箴HIHR忪PCI黜WFUU跚RMBT褥LMVI鬃SHJMF銼COOG俺OKLU燁FTMJ纓VFBCV昀APIM婊VQMV懋DDP瞑BUBAC璠MGHDW哆RNIN覃MWAJ囡WV俚OWG蓼TSMH帘JCLB哽RMLK骷BBJR豢FQMSO鬨LNTC戟JJI齲YUHLB淅EDHL戌IHM暄AJMM醺MWHGF蛭LIMIG咋RHS釗CLN紂VFDI瘴KYTJ饞OINRI瞋BUJBC褚LJKA砷MRLWL嚓RJBF偃OSAV筵HNKM輓JJNAU熨SIF梆DQJL憋FKP槃HED滂EYBS嫚VAWE泯ERVP舫HYYHS嘀RYCB碇MRJMO盹BUPU恫PBMR忐YMP瘧KYPM窿JCNLM鎬CYRB囫WPHH箕HTMC莢TKOO蹶RMMTO涓ERB錡CKMR鍬CHDF鎗COIR罄GEOJU蘚TNFQ洵EPA誅YRHJD瞅BUHDF嗔RJBC脣MVB甥HMWKS藪TLVK桅DNMU囗BM畬OMDW煜FAYT芃THNI嗲RCKN螳LIFBG鴕HFJP擰QJPN燎FKCF潞ERMR掄QOMB軻JJMNR爌FITC槐DHI葷TBJJ榭DHHI詡YRSMM巽RUTC侄OMIG惴PUMB掣HNQ怵PIJC痧KEFH搧QHSM倏OLOK餿OIHXE鈾CLW闈ANDMQ烷FJMU庾IHXO妤VNIN殞MNRBC簸HTCE鵯HJHAF泮EFQ痲KJCC靦MWBUU霏MBLMY伕OQO滇EJBC惦PIYR沓EA忑MYP邰IRNL謄BFQR醍MWAMO摰GIQ槤DYJJ圇WOMB沽EJR枴DRSH盥HXBT頷ORMBC扈HSRAU魕HIVII浹EKOO訐YRMJ醮MWOGF箋HII撬QHUU蓆TITB諼YRBME砧MRYR幀LBYBC濯ESMG攙QNRI閂ANM楯DHJU愫PQMF猗KHKMR咿ROSK沂EHML雹MBPRU甭MFBQ婢VHHJ俳OLMY筏HOI躡RMSJJ斕YKANW牯HQJR銬CJKS蔻TJME胯BKMS錕CAPP醐MWJRB渙ENBK髻SHGR岬UWL毽HUNKQ瞿BUOG浚EICE褶LSMA霑MBEYR溱EQKD渚EJKA竺HMM敕DLOK豕MSHO劭SRKS汕EU燊FFFD祚IFHS臊BRRD堊MMG闇ANYTA飴OIIR靨MKMWL痿KHDV揄QOMN褓LORD荖TJKP蟆LITAK幔LBAWE蜚LYLMI酚MWCSH疸KAM蹬RMNOT詆YRHPM荻TKHF牒LLPTD鯛NFBGR捅QNIB佟OHEY峒UBMR訥YROB鎳CHUD穠HDTWV琍MGHDN篙HYRB皋HAKJ鸛TGHAF喟RWB猾KHBBB洄EWR詴YRKB喈RPPA韭LMMM韁TJMWM狷KHRB蹻RMHKB蜷LIFQU荃TOMG楔DQHK邢MTNL蚱LIHS蘸TMGF搽QTOD蹴RMYFU銫CNAU榫DOGJ蚜LIMVH颺HNAMH摀QHRF騖NKSQF煒FDMQ臾HXO礡MRTII呸RMFM捫QAN旻AYK韜DQBHX魠NFHP跎RMJP捻QOIP孃VYRV甯JPBQ弩VEN噥RTWV孿VFND褸LLWV罟WLJR聒SJHJR顥AFMBC瓠KSHVO靳TJHML冏BCR凄IMJLV葺TRSJ鷴ADHAF朮IJC宸JMMV羶TQYWM贍BCNCR鱔NFTGR陞NLHTG紝VFHG酢MWHS蹉RMTQM忖PDI叟HXLE簌HDLO菴TKLU揖QRSJ椏DMLM寤JVMR諉YRHDV慍PWOT雝VUOG紕VFPP蟒LITIT姥VJKP悱PLMY腓BLMY訃YRY妲VAM鶇DWHAF硐MRBMR鼐NSBUL櫟DVID璉MGYJJ櫓DNWA璐MGRMR枸DPR覯TBBUU盬SRBT揩QPPA簣HLMC琨MGAPP髡SHMU閎ANKI鯽NFAIL絜QHVIF覲TMBUU彊NMWM駉SFBR鍥CQHK橇DHUU鯖NFQMB氰ONQMB袪LGI祛IFGI鴝PRHAF銑CHGU悻PGTJ熏HGF帚SMBLB冑LWB朕BTK硃MRHJD洙EHJD擢QSMG孱SNDD瞠BUFBG髯SHGB簪HMUA岑UOIN淙EJMF姒VVIO婀VNLR皚HAUMT噫RYTP囈RTGI謁YRAPV殽KBHNE燿FSMG誾ANYMR鍚CAMH窳JCHOO嫗VSRR杷DAU亳YRBP稗HDHHJ裨LHHJ轡VFR坯GMFM枇DPP瑁MGABU冇KB燜FANP衊HTTWI杳DA酩MWNIR幡LBHDW駙SFODI馥HAOAE褔LMRW玳MGOIP蚪LIYJ懟TIP獺KHDLC腆BTBC坨GJP赧GCSLE睨BUHXU鯰NFOIP佞OMMV襤LSIT鎌CTXC楝DDWF騾SFWVF鉻CHER蝌LIHDJ愾POND餽OIHI銲CAMJ璜MGTMC畿VIW鎵CJMO姣VYCK菅TJRR僭OMUA蛆LIBM畦WGG掮QHSB衢HOBGN醯MWYUT燮FFE歆YANO赭GCJKA杼DNIN奘VGK笞HIR諶YRTMV舐HRHVP荏TOHG篡HBUI痍KKN肄PKLQ揶QSJL瘀KYSY盂MDBT唄RBUC卞YY庖IPRU嬪VJMC宓JPH暝ABAC芾TJB鳧HFHN犒HQYRB玷MGYR沺EW瞜BULWV醴MWTWT藜THHE淩EGCE蛉LIOII櫺DMBR詁YRJR鎧CUMT覈MWHSK驊SFTMJ嬛VWLV薊TNFN蛺LIKOO涇EMVM旌YSOHM踽RMHLB焗FSSR鞦TJHDF韆TJYMU鈐COIN檎DOYB瘸KKRB晞AKKB鬩LNHXU鱈NFMBM痔KGDI鍘CBCN棹DYAJ饌OIRUC讒YRNRI蝨NJLII弒KCIPM軾JJIPM綬VFBBE疝KU哂RMCW鑠CVID嚅RMBB譖YRMUA粲YEFD涔EUON傖OOIR淬EYOJ鄂RSNL嗷RGSK謳YRSRR刈KLN葯TVFI酉MCWM胭BWK氤ONWK罌BCOJU忤POJ捂QMMR氳ONWOT臃BYVG墉GILB鄘IBNL甬NIBQ捌QRSN孛JBND賁JTBC葩THAU醱MWNOE瞟BUMWF牝HQP蹼RMTCO昴AHHL麋IPFD岷URVP倣OYSK巿JB鐺CFBW旳API酊MWMN躉TWBO滕BFQE佻OLMO殄MNOHH飩OIPU淖EYAJ湳EJBJ腩BJBJ臬HUD鸝MPHAF唳RHSK殮MNOMO囹WOII瀧EYBP皈HAHE伉OYHN壼GBMM餛OIAPP訌YRM屐SHOE璟MGAYF鐫COGS谿BKCOR槭DIHF騏SFTMC躓RMHLC謫YRYCB蓁TQKD娠VMMV倬OYAJ斲RMHML豺BHDH諂YRNHX舛NIQ骰BBHNE芍TPI菽TYFE樽DTWI蹙IFRYO駟SFWC穡HDGOW莪THQI鶚RSHAF藕TQDB薏TYTP懨PMAK煬FAMH幄LBSMG葳TIHV暐ADMQ圄WMMR燠FHBK喁RWLB弼NMAN篳HWTJ駜SFPH蓖THWP豳UMOO霈MBEJB顰YCHHJ袤YNHV懣EBP抿QRVP苜TBU鯡NFLMY蜉LIBND茀TLLN噠RYGQ跺RMHND罈OUMWJ逖YKHF忝HKP瑙MGVVW羸YRBTN癆KFFS蠣LIMTB燐FFDQ怜POII鹵YWII臚BYPT篝HTTB蘅THON';
 
 /* ================= 倉頡（字根、鍵位、拆字） =================
    倉頡輸入法由朱邦復先生發明，他在 1982 年放棄專利，讓大家自由使用。
@@ -1312,7 +1393,7 @@ function cjItems(l) {
   if (l.keys === 'MIX') return take(CJ_ORDER.slice(0, 400), 25).map(ch);
   if (l.keys === 'WORD') return take(CJ_WORDS, 10).flatMap((w, i) => [...(i ? ' ' : '') + w].map(c => c === ' ' ? { sep: ' ' } : ch(c)));
   // 句子：用中打頁的短句、古文和法條（都沒有著作權問題）
-  const pool = [...ZH.bpm[2].s.split(/(?<=。)/).filter(Boolean), ...ZH.classic.map(x => x.s), ...ZH.law.map(x => x.s)];
+  const pool = [...ZH.bpm[2].s.match(/[^。]+。/g), ...ZH.classic.map(x => x.s), ...ZH.law.map(x => x.s)];
   return [...pick(pool)].map(c => CJ.has(c) ? ch(c) : { sep: c });
 }
 function cjSuggest() { const i = L_CJ.findIndex(l => !(S.cj.l[l.id]?.stars >= 2)); return i < 0 ? 0 : i; }
@@ -1359,7 +1440,7 @@ function cjView(v) {
 function cjList() {
   const first = cjSuggest(), cur = CJS.d?.l.id;
   $('#cjl').innerHTML = L_CJ.map((l, i) => `<button type="button" class="ls${l.id === cur ? ' cur' : ''}" data-cl="${i}"><span>第 ${i + 1} 課 ${cjStars(l.id)}${i === first ? ' <b style="display:inline;color:var(--seal)">← 建議</b>' : ''}</span><b>${esc(l.t)}</b>${S.cj.l[l.id] ? `<span>最佳 ${S.cj.l[l.id].best} ${esc(S.cj.l[l.id].unit)}</span>` : `<span>${esc(l.d)}</span>`}</button>`).join('');
-  $$('[data-cl]').forEach(b => { b.onclick = () => { S.cj.cur = +b.dataset.cl; save(); cjStart(L_CJ[+b.dataset.cl]); }; });
+  $$('[data-cl]').forEach(b => { b.onclick = () => { S.cj.cur = +b.dataset.cl; save(); cjStart(L_CJ[+b.dataset.cl]); seeBox($('#cjp')); }; });
 }
 function cjStart(l) {
   const items = cjItems(l);
@@ -1413,7 +1494,7 @@ function cjKey(e) {
   const L = /^Key([A-Z])$/.exec(e.code)?.[1];
   if (!L && e.code !== 'Space' && e.code !== 'Backspace') return;
   e.preventDefault();
-  if (!d.t0) d.t0 = Date.now();
+  if (!d.t0) { d.t0 = Date.now(); seeBox($('#cjp')); }
   const flash = (ok, code) => { const el = $(`#cjp .k[data-c="${code}"]`); if (el) { el.classList.add(ok ? 'hit' : 'err'); setTimeout(() => el.classList.remove('hit', 'err'), 160); } };
   d.msg = '';
   if (e.code === 'Backspace') { d.buf = d.buf.slice(0, -1); return cjPaint(); }
@@ -1445,7 +1526,7 @@ function cjFinish() {
   cjPaint();
   $('#cjp').insertAdjacentHTML('afterbegin', `<div class="result${stars < 2 ? ' meh' : ''}"><div class="big">${v} ${unit}・正確率 ${acc}%</div>
     <div class="stars" style="font-size:1.3rem">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
-    <p class="small" style="margin:4px 0 10px">${stars === 3 ? '很棒！可以進下一課了。' : acc < 95 ? '先求準再求快：正確率到 95% 以上，再慢慢加快。' : `正確率很好，再練幾次，速度到 ${goal} ${unit} 就拿滿三顆星。`}</p>
+    <p class="small" style="margin:4px 0 10px">${stars === 3 ? '很棒！可以進下一課了。' : starTip(acc, v, goal, unit)}</p>
     <div class="row"><button class="btn primary" id="cjagain">再練一次（Enter）</button>${next && stars >= 2 ? `<button class="btn" id="cjnext">下一課：${esc(next.t)}</button>` : ''}</div></div>`);
   $('#cjagain').onclick = () => cjStart(d.l);
   if ($('#cjnext')) $('#cjnext').onclick = () => { S.cj.cur = idx + 1; save(); cjStart(next); };
@@ -1470,14 +1551,14 @@ function cjTable() {
 }
 document.addEventListener('keydown', e => {
   if (!CJS.on || CJS.view !== 'learn' || !CJS.d) return;
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  const t = document.activeElement?.tagName; if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
-  if (CJS.d.done) { if (e.key === 'Enter') { e.preventDefault(); cjStart(CJS.d.l); } return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || onCtrl(e)) return;
+  if (CJS.d.done) { if (e.key === 'Enter' && !e.repeat) { e.preventDefault(); cjStart(CJS.d.l); } else if (e.key === ' ') e.preventDefault(); return; }
+  if (e.repeat && e.code !== 'Backspace') { if (/^(Key[A-Z]|Space)$/.test(e.code)) e.preventDefault(); return; }   // 按著不放只算一次
   if (e.key === 'Process' || e.isComposing) { CJS.d.msg = '偵測到中文輸入法：請切換成英文輸入（Windows 按 Shift，Mac 按 Caps Lock 或 Ctrl＋空白鍵）。'; e.preventDefault(); return cjPaint(); }
   cjKey(e);
 });
 
-const TZ_TEXT = [["詞","學生","ㄒㄩㄝˊ ㄕㄥ"],["詞","老師","ㄌㄠˇ ㄕ"],["詞","今天","ㄐㄧㄣ ㄊㄧㄢ"],["詞","明天","ㄇㄧㄥˊ ㄊㄧㄢ"],["詞","時間","ㄕˊ ㄐㄧㄢ"],["詞","問題","ㄨㄣˋ ㄊㄧˊ"],["詞","工作","ㄍㄨㄥ ㄗㄨㄛˋ"],["詞","公司","ㄍㄨㄥ ㄙ"],["詞","電腦","ㄉㄧㄢˋ ㄋㄠˇ"],["詞","資料","ㄗ ㄌㄧㄠˋ"],["詞","會議","ㄏㄨㄟˋ ㄧˋ"],["詞","文件","ㄨㄣˊ ㄐㄧㄢˋ"],["詞","電話","ㄉㄧㄢˋ ㄏㄨㄚˋ"],["詞","地址","ㄉㄧˋ ㄓˇ"],["詞","日期","ㄖˋ ㄑㄧˊ"],["詞","申請","ㄕㄣ ㄑㄧㄥˇ"],["詞","辦理","ㄅㄢˋ ㄌㄧˇ"],["詞","檢查","ㄐㄧㄢˇ ㄔㄚˊ"],["詞","朋友","ㄆㄥˊ ㄧㄡˇ"],["詞","家人","ㄐㄧㄚ ㄖㄣˊ"],["詞","早安","ㄗㄠˇ ㄢ"],["詞","謝謝","ㄒㄧㄝˋ ㄒㄧㄝ˙"],["詞","法院","ㄈㄚˇ ㄩㄢˋ"],["詞","法官","ㄈㄚˇ ㄍㄨㄢ"],["詞","書記官","ㄕㄨ ㄐㄧˋ ㄍㄨㄢ"],["詞","筆錄","ㄅㄧˇ ㄌㄨˋ"],["詞","開庭","ㄎㄞ ㄊㄧㄥˊ"],["詞","證人","ㄓㄥˋ ㄖㄣˊ"],["詞","律師","ㄌㄩˋ ㄕ"],["詞","被告","ㄅㄟˋ ㄍㄠˋ"],["詞","原告","ㄩㄢˊ ㄍㄠˋ"],["詞","判決","ㄆㄢˋ ㄐㄩㄝˊ"],["詞","契約","ㄑㄧˋ ㄩㄝ"],["詞","權利","ㄑㄩㄢˊ ㄌㄧˋ"],["詞","義務","ㄧˋ ㄨˋ"],["詞","文書","ㄨㄣˊ ㄕㄨ"],["詞","收據","ㄕㄡ ㄐㄩˋ"],["詞","報告","ㄅㄠˋ ㄍㄠˋ"],["詞","辦公室","ㄅㄢˋ ㄍㄨㄥ ㄕˋ"],["詞","打字","ㄉㄚˇ ㄗˋ"],["詞","練習","ㄌㄧㄢˋ ㄒㄧˊ"],["詞","注音","ㄓㄨˋ ㄧㄣ"],["詞","鍵盤","ㄐㄧㄢˋ ㄆㄢˊ"],["詞","速度","ㄙㄨˋ ㄉㄨˋ"],["詞","準確","ㄓㄨㄣˇ ㄑㄩㄝˋ"],["日常","今天天氣很好，我們去公園散步。","ㄐㄧㄣ ㄊㄧㄢ ㄊㄧㄢ ㄑㄧˋ ㄏㄣˇ ㄏㄠˇ ㄨㄛˇ ㄇㄣ˙ ㄑㄩˋ ㄍㄨㄥ ㄩㄢˊ ㄙㄢˋ ㄅㄨˋ"],["日常","請問這份文件哪一天要交？","ㄑㄧㄥˇ ㄨㄣˋ ㄓㄜˋ ㄈㄣˋ ㄨㄣˊ ㄐㄧㄢˋ ㄋㄚˇ ㄧ ㄊㄧㄢ ㄧㄠˋ ㄐㄧㄠ"],["日常","謝謝你的幫忙，這件事情已經處理好了。","ㄒㄧㄝˋ ㄒㄧㄝ˙ ㄋㄧˇ ㄉㄜ˙ ㄅㄤ ㄇㄤˊ ㄓㄜˋ ㄐㄧㄢˋ ㄕˋ ㄑㄧㄥˊ ㄧˇ ㄐㄧㄥ ㄔㄨˇ ㄌㄧˇ ㄏㄠˇ ㄌㄜ˙"],["日常","我們下次開會的時間改到星期三早上。","ㄨㄛˇ ㄇㄣ˙ ㄒㄧㄚˋ ㄘˋ ㄎㄞ ㄏㄨㄟˋ ㄉㄜ˙ ㄕˊ ㄐㄧㄢ ㄍㄞˇ ㄉㄠˋ ㄒㄧㄥ ㄑㄧˊ ㄙㄢ ㄗㄠˇ ㄕㄤˋ"],["日常","讀書最重要的是每天持續，不要一次讀太多。","ㄉㄨˊ ㄕㄨ ㄗㄨㄟˋ ㄓㄨㄥˋ ㄧㄠˋ ㄉㄜ˙ ㄕˋ ㄇㄟˇ ㄊㄧㄢ ㄔˊ ㄒㄩˋ ㄅㄨˋ ㄧㄠˋ ㄧ ㄘˋ ㄉㄨˊ ㄊㄞˋ ㄉㄨㄛ"],["日常","下午要去郵局寄包裹。","ㄒㄧㄚˋ ㄨˇ ㄧㄠˋ ㄑㄩˋ ㄧㄡˊ ㄐㄩˊ ㄐㄧˋ ㄅㄠ ㄍㄨㄛˇ"],["日常","這個輸入法要同時按下聲母和韻母。","ㄓㄜˋ ㄍㄜ˙ ㄕㄨ ㄖㄨˋ ㄈㄚˇ ㄧㄠˋ ㄊㄨㄥˊ ㄕˊ ㄢˋ ㄒㄧㄚˋ ㄕㄥ ㄇㄨˇ ㄏㄜˊ ㄩㄣˋ ㄇㄨˇ"],["法條","民事，法律所未規定者，依習慣；無習慣者，依法理。","ㄇㄧㄣˊ ㄕˋ ㄈㄚˇ ㄌㄩˋ ㄙㄨㄛˇ ㄨㄟˋ ㄍㄨㄟ ㄉㄧㄥˋ ㄓㄜˇ ㄧ ㄒㄧˊ ㄍㄨㄢˋ ㄨˊ ㄒㄧˊ ㄍㄨㄢˋ ㄓㄜˇ ㄧ ㄈㄚˇ ㄌㄧˇ"],["法條","人之權利能力，始於出生，終於死亡。","ㄖㄣˊ ㄓ ㄑㄩㄢˊ ㄌㄧˋ ㄋㄥˊ ㄌㄧˋ ㄕˇ ㄩˊ ㄔㄨ ㄕㄥ ㄓㄨㄥ ㄩˊ ㄙˇ ㄨㄤˊ"],["法條","行使權利，履行義務，應依誠實及信用方法。","ㄒㄧㄥˊ ㄕˇ ㄑㄩㄢˊ ㄌㄧˋ ㄌㄩˇ ㄒㄧㄥˊ ㄧˋ ㄨˋ ㄧㄥ ㄧ ㄔㄥˊ ㄕˊ ㄐㄧˊ ㄒㄧㄣˋ ㄩㄥˋ ㄈㄤ ㄈㄚˇ"],["法條","行為之處罰，以行為時之法律有明文規定者為限。","ㄒㄧㄥˊ ㄨㄟˊ ㄓ ㄔㄨˇ ㄈㄚˊ ㄧˇ ㄒㄧㄥˊ ㄨㄟˊ ㄕˊ ㄓ ㄈㄚˇ ㄌㄩˋ ㄧㄡˇ ㄇㄧㄥˊ ㄨㄣˊ ㄍㄨㄟ ㄉㄧㄥˋ ㄓㄜˇ ㄨㄟˊ ㄒㄧㄢˋ"],["法條","中華民國人民，無分男女、宗教、種族、階級、黨派，在法律上一律平等。","ㄓㄨㄥ ㄏㄨㄚˊ ㄇㄧㄣˊ ㄍㄨㄛˊ ㄖㄣˊ ㄇㄧㄣˊ ㄨˊ ㄈㄣ ㄋㄢˊ ㄋㄩˇ ㄗㄨㄥ ㄐㄧㄠˋ ㄓㄨㄥˇ ㄗㄨˊ ㄐㄧㄝ ㄐㄧˊ ㄉㄤˇ ㄆㄞˋ ㄗㄞˋ ㄈㄚˇ ㄌㄩˋ ㄕㄤˋ ㄧ ㄌㄩˋ ㄆㄧㄥˊ ㄉㄥˇ"],["法條","行政行為應受法律及一般法理原則之拘束。","ㄒㄧㄥˊ ㄓㄥˋ ㄒㄧㄥˊ ㄨㄟˊ ㄧㄥ ㄕㄡˋ ㄈㄚˇ ㄌㄩˋ ㄐㄧˊ ㄧ ㄅㄢ ㄈㄚˇ ㄌㄧˇ ㄩㄢˊ ㄗㄜˊ ㄓ ㄐㄩ ㄕㄨˋ"],["開庭","審判長請被告陳述意見。","ㄕㄣˇ ㄆㄢˋ ㄓㄤˇ ㄑㄧㄥˇ ㄅㄟˋ ㄍㄠˋ ㄔㄣˊ ㄕㄨˋ ㄧˋ ㄐㄧㄢˋ"],["開庭","證人表示當天晚上沒有看到任何人進出。","ㄓㄥˋ ㄖㄣˊ ㄅㄧㄠˇ ㄕˋ ㄉㄤ ㄊㄧㄢ ㄨㄢˇ ㄕㄤˋ ㄇㄟˊ ㄧㄡˇ ㄎㄢˋ ㄉㄠˋ ㄖㄣˋ ㄏㄜˊ ㄖㄣˊ ㄐㄧㄣˋ ㄔㄨ"],["開庭","被告否認犯罪，辯護人請求調查監視器畫面。","ㄅㄟˋ ㄍㄠˋ ㄈㄡˇ ㄖㄣˋ ㄈㄢˋ ㄗㄨㄟˋ ㄅㄧㄢˋ ㄏㄨˋ ㄖㄣˊ ㄑㄧㄥˇ ㄑㄧㄡˊ ㄉㄧㄠˋ ㄔㄚˊ ㄐㄧㄢ ㄕˋ ㄑㄧˋ ㄏㄨㄚˋ ㄇㄧㄢˋ"],["開庭","本件定於下週三上午十點繼續審理。","ㄅㄣˇ ㄐㄧㄢˋ ㄉㄧㄥˋ ㄩˊ ㄒㄧㄚˋ ㄓㄡ ㄙㄢ ㄕㄤˋ ㄨˇ ㄕˊ ㄉㄧㄢˇ ㄐㄧˋ ㄒㄩˋ ㄕㄣˇ ㄌㄧˇ"]];
+const TZ_TEXT = [["詞","學生","ㄒㄩㄝˊ ㄕㄥ"],["詞","老師","ㄌㄠˇ ㄕ"],["詞","今天","ㄐㄧㄣ ㄊㄧㄢ"],["詞","明天","ㄇㄧㄥˊ ㄊㄧㄢ"],["詞","時間","ㄕˊ ㄐㄧㄢ"],["詞","問題","ㄨㄣˋ ㄊㄧˊ"],["詞","工作","ㄍㄨㄥ ㄗㄨㄛˋ"],["詞","公司","ㄍㄨㄥ ㄙ"],["詞","電腦","ㄉㄧㄢˋ ㄋㄠˇ"],["詞","資料","ㄗ ㄌㄧㄠˋ"],["詞","會議","ㄏㄨㄟˋ ㄧˋ"],["詞","文件","ㄨㄣˊ ㄐㄧㄢˋ"],["詞","電話","ㄉㄧㄢˋ ㄏㄨㄚˋ"],["詞","地址","ㄉㄧˋ ㄓˇ"],["詞","日期","ㄖˋ ㄑㄧˊ"],["詞","申請","ㄕㄣ ㄑㄧㄥˇ"],["詞","辦理","ㄅㄢˋ ㄌㄧˇ"],["詞","檢查","ㄐㄧㄢˇ ㄔㄚˊ"],["詞","朋友","ㄆㄥˊ ㄧㄡˇ"],["詞","家人","ㄐㄧㄚ ㄖㄣˊ"],["詞","早安","ㄗㄠˇ ㄢ"],["詞","謝謝","ㄒㄧㄝˋ ㄒㄧㄝ˙"],["詞","法院","ㄈㄚˇ ㄩㄢˋ"],["詞","法官","ㄈㄚˇ ㄍㄨㄢ"],["詞","書記官","ㄕㄨ ㄐㄧˋ ㄍㄨㄢ"],["詞","筆錄","ㄅㄧˇ ㄌㄨˋ"],["詞","開庭","ㄎㄞ ㄊㄧㄥˊ"],["詞","證人","ㄓㄥˋ ㄖㄣˊ"],["詞","律師","ㄌㄩˋ ㄕ"],["詞","被告","ㄅㄟˋ ㄍㄠˋ"],["詞","原告","ㄩㄢˊ ㄍㄠˋ"],["詞","判決","ㄆㄢˋ ㄐㄩㄝˊ"],["詞","契約","ㄑㄧˋ ㄩㄝ"],["詞","權利","ㄑㄩㄢˊ ㄌㄧˋ"],["詞","義務","ㄧˋ ㄨˋ"],["詞","文書","ㄨㄣˊ ㄕㄨ"],["詞","收據","ㄕㄡ ㄐㄩˋ"],["詞","報告","ㄅㄠˋ ㄍㄠˋ"],["詞","辦公室","ㄅㄢˋ ㄍㄨㄥ ㄕˋ"],["詞","打字","ㄉㄚˇ ㄗˋ"],["詞","練習","ㄌㄧㄢˋ ㄒㄧˊ"],["詞","注音","ㄓㄨˋ ㄧㄣ"],["詞","鍵盤","ㄐㄧㄢˋ ㄆㄢˊ"],["詞","速度","ㄙㄨˋ ㄉㄨˋ"],["詞","準確","ㄓㄨㄣˇ ㄑㄩㄝˋ"],["日常","今天天氣很好，我們去公園散步。","ㄐㄧㄣ ㄊㄧㄢ ㄊㄧㄢ ㄑㄧˋ ㄏㄣˇ ㄏㄠˇ ㄨㄛˇ ㄇㄣ˙ ㄑㄩˋ ㄍㄨㄥ ㄩㄢˊ ㄙㄢˋ ㄅㄨˋ"],["日常","請問這份文件哪一天要交？","ㄑㄧㄥˇ ㄨㄣˋ ㄓㄜˋ ㄈㄣˋ ㄨㄣˊ ㄐㄧㄢˋ ㄋㄚˇ ㄧ ㄊㄧㄢ ㄧㄠˋ ㄐㄧㄠ"],["日常","謝謝你的幫忙，這件事情已經處理好了。","ㄒㄧㄝˋ ㄒㄧㄝ˙ ㄋㄧˇ ㄉㄜ˙ ㄅㄤ ㄇㄤˊ ㄓㄜˋ ㄐㄧㄢˋ ㄕˋ ㄑㄧㄥˊ ㄧˇ ㄐㄧㄥ ㄔㄨˇ ㄌㄧˇ ㄏㄠˇ ㄌㄜ˙"],["日常","我們下次開會的時間改到星期三早上。","ㄨㄛˇ ㄇㄣ˙ ㄒㄧㄚˋ ㄘˋ ㄎㄞ ㄏㄨㄟˋ ㄉㄜ˙ ㄕˊ ㄐㄧㄢ ㄍㄞˇ ㄉㄠˋ ㄒㄧㄥ ㄑㄧˊ ㄙㄢ ㄗㄠˇ ㄕㄤˋ"],["日常","讀書最重要的是每天持續，不要一次讀太多。","ㄉㄨˊ ㄕㄨ ㄗㄨㄟˋ ㄓㄨㄥˋ ㄧㄠˋ ㄉㄜ˙ ㄕˋ ㄇㄟˇ ㄊㄧㄢ ㄔˊ ㄒㄩˋ ㄅㄨˋ ㄧㄠˋ ㄧ ㄘˋ ㄉㄨˊ ㄊㄞˋ ㄉㄨㄛ"],["日常","下午要去郵局寄包裹。","ㄒㄧㄚˋ ㄨˇ ㄧㄠˋ ㄑㄩˋ ㄧㄡˊ ㄐㄩˊ ㄐㄧˋ ㄅㄠ ㄍㄨㄛˇ"],["日常","這個輸入法要同時按下聲母和韻母。","ㄓㄜˋ ㄍㄜ˙ ㄕㄨ ㄖㄨˋ ㄈㄚˇ ㄧㄠˋ ㄊㄨㄥˊ ㄕˊ ㄢˋ ㄒㄧㄚˋ ㄕㄥ ㄇㄨˇ ㄏㄜˊ ㄩㄣˋ ㄇㄨˇ"],["法條","民事，法律所未規定者，依習慣；無習慣者，依法理。","ㄇㄧㄣˊ ㄕˋ ㄈㄚˇ ㄌㄩˋ ㄙㄨㄛˇ ㄨㄟˋ ㄍㄨㄟ ㄉㄧㄥˋ ㄓㄜˇ ㄧ ㄒㄧˊ ㄍㄨㄢˋ ㄨˊ ㄒㄧˊ ㄍㄨㄢˋ ㄓㄜˇ ㄧ ㄈㄚˇ ㄌㄧˇ"],["法條","人之權利能力，始於出生，終於死亡。","ㄖㄣˊ ㄓ ㄑㄩㄢˊ ㄌㄧˋ ㄋㄥˊ ㄌㄧˋ ㄕˇ ㄩˊ ㄔㄨ ㄕㄥ ㄓㄨㄥ ㄩˊ ㄙˇ ㄨㄤˊ"],["法條","行使權利，履行義務，應依誠實及信用方法。","ㄒㄧㄥˊ ㄕˇ ㄑㄩㄢˊ ㄌㄧˋ ㄌㄩˇ ㄒㄧㄥˊ ㄧˋ ㄨˋ ㄧㄥ ㄧ ㄔㄥˊ ㄕˊ ㄐㄧˊ ㄒㄧㄣˋ ㄩㄥˋ ㄈㄤ ㄈㄚˇ"],["法條","行為之處罰，以行為時之法律有明文規定者為限。","ㄒㄧㄥˊ ㄨㄟˊ ㄓ ㄔㄨˇ ㄈㄚˊ ㄧˇ ㄒㄧㄥˊ ㄨㄟˊ ㄕˊ ㄓ ㄈㄚˇ ㄌㄩˋ ㄧㄡˇ ㄇㄧㄥˊ ㄨㄣˊ ㄍㄨㄟ ㄉㄧㄥˋ ㄓㄜˇ ㄨㄟˊ ㄒㄧㄢˋ"],["法條","中華民國人民，無分男女、宗教、種族、階級、黨派，在法律上一律平等。","ㄓㄨㄥ ㄏㄨㄚˊ ㄇㄧㄣˊ ㄍㄨㄛˊ ㄖㄣˊ ㄇㄧㄣˊ ㄨˊ ㄈㄣ ㄋㄢˊ ㄋㄩˇ ㄗㄨㄥ ㄐㄧㄠˋ ㄓㄨㄥˇ ㄗㄨˊ ㄐㄧㄝ ㄐㄧˊ ㄉㄤˇ ㄆㄞˋ ㄗㄞˋ ㄈㄚˇ ㄌㄩˋ ㄕㄤˋ ㄧ ㄌㄩˋ ㄆㄧㄥˊ ㄉㄥˇ"],["法條","行政行為應受法律及一般法律原則之拘束。","ㄒㄧㄥˊ ㄓㄥˋ ㄒㄧㄥˊ ㄨㄟˊ ㄧㄥ ㄕㄡˋ ㄈㄚˇ ㄌㄩˋ ㄐㄧˊ ㄧ ㄅㄢ ㄈㄚˇ ㄌㄩˋ ㄩㄢˊ ㄗㄜˊ ㄓ ㄐㄩ ㄕㄨˋ"],["開庭","審判長請被告陳述意見。","ㄕㄣˇ ㄆㄢˋ ㄓㄤˇ ㄑㄧㄥˇ ㄅㄟˋ ㄍㄠˋ ㄔㄣˊ ㄕㄨˋ ㄧˋ ㄐㄧㄢˋ"],["開庭","證人表示當天晚上沒有看到任何人進出。","ㄓㄥˋ ㄖㄣˊ ㄅㄧㄠˇ ㄕˋ ㄉㄤ ㄊㄧㄢ ㄨㄢˇ ㄕㄤˋ ㄇㄟˊ ㄧㄡˇ ㄎㄢˋ ㄉㄠˋ ㄖㄣˋ ㄏㄜˊ ㄖㄣˊ ㄐㄧㄣˋ ㄔㄨ"],["開庭","被告否認犯罪，辯護人請求調查監視器畫面。","ㄅㄟˋ ㄍㄠˋ ㄈㄡˇ ㄖㄣˋ ㄈㄢˋ ㄗㄨㄟˋ ㄅㄧㄢˋ ㄏㄨˋ ㄖㄣˊ ㄑㄧㄥˇ ㄑㄧㄡˊ ㄉㄧㄠˋ ㄔㄚˊ ㄐㄧㄢ ㄕˋ ㄑㄧˋ ㄏㄨㄚˋ ㄇㄧㄢˋ"],["開庭","本件定於下週三上午十點繼續審理。","ㄅㄣˇ ㄐㄧㄢˋ ㄉㄧㄥˋ ㄩˊ ㄒㄧㄚˋ ㄓㄡ ㄙㄢ ㄕㄤˋ ㄨˇ ㄕˊ ㄉㄧㄢˇ ㄐㄧˋ ㄒㄩˋ ㄕㄣˇ ㄌㄧˇ"]];
 /* ================= 同按注音 =================
    一個字的注音（聲母、介音、韻母、聲調）一起按下，放開時送出。鍵位就是一般的大千注音鍵盤。
    讀音資料參考小麥注音的詞庫（MIT 授權，The McBopomofo Authors）。 */
@@ -1560,7 +1641,7 @@ function tzView(v) {
 function tzList() {
   const first = tzSuggest(), cur = TZS.d?.l.id;
   $('#tzl').innerHTML = L_TZ.map((l, i) => `<button type="button" class="ls${l.id === cur ? ' cur' : ''}" data-tl="${i}"><span>第 ${i + 1} 課 ${tzStarsOf(l.id)}${i === first ? ' <b style="display:inline;color:var(--seal)">← 建議</b>' : ''}</span><b>${esc(l.t)}</b>${S.tz.l[l.id] ? `<span>最佳 ${S.tz.l[l.id].best} 字/分</span>` : `<span>${esc(l.d)}</span>`}</button>`).join('');
-  $$('[data-tl]').forEach(b => { b.onclick = () => { S.tz.cur = +b.dataset.tl; save(); tzStart(L_TZ[+b.dataset.tl]); }; });
+  $$('[data-tl]').forEach(b => { b.onclick = () => { S.tz.cur = +b.dataset.tl; save(); tzStart(L_TZ[+b.dataset.tl]); seeBox($('#tzp')); }; });
 }
 function tzStart(l) {
   TZS.d = { l, items: tzItems(l), i: 0, err: 0, tries: 0, t0: 0, errAt: new Set(), msg: '', done: false };
@@ -1659,7 +1740,7 @@ function tzFinish() {
   tzPaint();
   $('#tzp').insertAdjacentHTML('afterbegin', `<div class="result${stars < 2 ? ' meh' : ''}"><div class="big">${v} 字/分・正確率 ${acc}%</div>
     <div class="stars" style="font-size:1.3rem">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
-    <p class="small" style="margin:4px 0 10px">${stars === 3 ? '很棒！可以進下一課了。' : acc < 95 ? '先求準再求快：每個字的鍵一起按、一起放。' : `正確率很好，再練幾次，速度到 ${goal} 字/分就拿滿三顆星。`}</p>
+    <p class="small" style="margin:4px 0 10px">${stars === 3 ? '很棒！可以進下一課了。' : acc < 95 ? '先求準再求快：每個字的鍵一起按、一起放。' : starTip(acc, v, goal, '字/分')}</p>
     <div class="row"><button class="btn primary" id="tzagain">再練一次（Enter）</button>${next && stars >= 2 ? `<button class="btn" id="tznext">下一課：${esc(next.t)}</button>` : ''}</div></div>`);
   $('#tzagain').onclick = () => tzStart(d.l);
   if ($('#tznext')) $('#tznext').onclick = () => { S.tz.cur = idx + 1; save(); tzStart(next); };
@@ -1715,9 +1796,8 @@ function tzCheckReport() {
 }
 document.addEventListener('keydown', e => {
   if (!TZS.on || (!TZS.d && !TZS.chk)) return;
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  const t = document.activeElement?.tagName; if (t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return;
-  if (TZS.d?.done) { if (e.key === 'Enter') { e.preventDefault(); tzStart(TZS.d.l); } return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || onCtrl(e)) return;
+  if (TZS.d?.done) { if (e.key === 'Enter' && !e.repeat) { e.preventDefault(); tzStart(TZS.d.l); } else if (e.key === ' ') e.preventDefault(); return; }
   if (e.key === 'Process' || e.isComposing) {
     e.preventDefault();
     const m = '偵測到中文輸入法：請切換成英文輸入（Windows 按 Shift，Mac 按 Caps Lock 或 Ctrl＋空白鍵）。';
@@ -1729,7 +1809,7 @@ document.addEventListener('keydown', e => {
   if (e.repeat) return;
   if (TZS.sealed && !TZS.held.size) { TZS.cur.clear(); TZS.peak.clear(); TZS.sealed = false; }
   if (TZS.sealed) return;   // 「放開第一個鍵就送出」：還有鍵按著時，新的鍵不算
-  if (TZS.d && !TZS.d.t0) TZS.d.t0 = Date.now();
+  if (TZS.d && !TZS.d.t0) { TZS.d.t0 = Date.now(); seeBox($('#tzp')); }
   TZS.held.add(e.code); TZS.cur.add(e.code);
   if (TZS.held.size > TZS.peak.size) TZS.peak = new Set(TZS.held);
   $(`#tzp .k[data-c="${e.code}"]`)?.classList.add('held');
@@ -2177,6 +2257,15 @@ const ART_PUNCT = /[\p{P}\p{S}]/u;
 // 比對時把全形、半形標點和彎引號看成同一個（輸入法設定不同，打出來的標點可能不一樣）
 const ART_FOLD = { '，': ',', '；': ';', '：': ':', '？': '?', '！': '!', '（': '(', '）': ')', '“': '"', '”': '"', '‘': "'", '’': "'", '—': '-', '–': '-', '－': '-', '　': ' ' };
 const artFold = c => ART_FOLD[c] || c;
+const ART_OWN = 30, ART_LINK = 10;   // 自己貼的最多幾篇、從白紙六法帶過來的最多留幾篇
+const BPMF = /[\u3105-\u3129ˉˊˇˋ˙]/g;   // 還沒選好字的注音
+/** 打到一半（20 字以上）：要換頁、換篇、改設定之前先問一聲 */
+function artBusy() {
+  if (!AR || !AR.t0 || AR.done) return false;
+  return (AR.exam ? ($('#exIn')?.value.length || 0) : AR.ins.reduce((s, x) => s + x.value.length, 0)) >= 20;
+}
+const artOk = () => !artBusy() || confirm('這篇打到一半，繼續的話，已經打的字不會留下來。確定嗎？');
+addEventListener('beforeunload', e => { if (artBusy()) { e.preventDefault(); e.returnValue = ''; } });
 let AR = null;   // 目前這一回：{ it, lang, np, rows, ins, cur, t0, done, timer, comp }
 function artStop() { if (AR?.timer) clearInterval(AR.timer); clearTimeout(AR?.sct); if (AR?.onrs) removeEventListener('resize', AR.onrs); }
 function artLeave() { artStop(); AR = null; document.documentElement.classList.remove('art-on'); }
@@ -2237,7 +2326,7 @@ function art() {
     </div>
     <div id="artList"></div>
     <div id="artRun"></div>${foot()}`;
-  $$('[data-tab]').forEach(b => b.onclick = () => { S.art.tab = b.dataset.tab; save(); art(); });
+  $$('[data-tab]').forEach(b => b.onclick = () => { if (!artOk()) return; S.art.tab = b.dataset.tab; save(); art(); });
   artList();
   const cur = artGet(S.art.cur);
   const pick = cur && (tab === 'own' ? cur.own : cur.lang === tab && !cur.own) ? cur : tab === 'own' ? S.art.own[0] : artOrder(tab)[0];
@@ -2246,7 +2335,7 @@ function art() {
 function artList() {
   const tab = S.art.tab || 'zh', box = $('#artList');
   const card = a => { const r = S.art.rec[a.id], u = a.lang === 'en' ? 'WPM' : '字/分';
-    const meta = [a.own ? '' : a.g, a.a, `${artSize(a)} ${artUnit(a)}`].filter(Boolean).map(esc).join('・');
+    const meta = [a.own || String(a.a).startsWith(a.g) ? '' : a.g, a.a, `${artSize(a)} ${artUnit(a)}`].filter(Boolean).map(esc).join('・');
     return `<button type="button" class="ls${a.id === AR?.it.id ? ' cur' : ''}" data-art="${esc(a.id)}"><b>${esc(a.t)}</b><span>${meta}</span>${r ? `<span>最佳 ${r.best} ${u}・正確率 ${r.acc}%</span>` : ''}</button>`; };
   if (tab === 'own') {
     box.innerHTML = `<div class="card"><h2>貼上自己的文章</h2>
@@ -2259,12 +2348,14 @@ function artList() {
       const s = $('#ownS').value.replace(/\r/g, '').trim();
       if (!s) { $('#ownMsg').textContent = '先貼上一段文字。'; return; }
       if (s.length > 3000) { $('#ownMsg').textContent = `太長了（${s.length} 字），請分成幾段，每段 3000 字以內。`; return; }
+      if (S.art.own.filter(x => !x.from).length >= ART_OWN) { $('#ownMsg').textContent = `已經存了 ${ART_OWN} 篇，先在下面刪掉不練的，再貼新的。`; return; }
+      if (!artOk()) return;
       const zh = /[\u3400-\u9fff\u3100-\u312f]/.test(s);
       const a = { id: 'own-' + Date.now().toString(36), own: 1, lang: zh ? 'zh' : 'en', t: $('#ownT').value.trim() || s.replace(/\s+/g, ' ').slice(0, 12) + (s.length > 12 ? '…' : ''), a: '自己的文章', s };
-      S.art.own.unshift(a); S.art.own = S.art.own.slice(0, 10); S.art.cur = a.id; save(); art();
+      S.art.own.unshift(a); S.art.cur = a.id; save(); art();
     };
     $$('[data-del]', box).forEach(b => b.onclick = () => {
-      if (!confirm('刪除這篇文章和它的紀錄？')) return;
+      if (!confirm('刪除這篇文章和它的紀錄？') || !artOk()) return;
       const id = b.dataset.del; S.art.own = S.art.own.filter(a => a.id !== id); delete S.art.rec[id];
       if (S.art.cur === id) S.art.cur = null; save(); art();
     });
@@ -2275,7 +2366,7 @@ function artList() {
       return L.length ? `<h2 class="art-g">${name}<span>${L.length} 篇</span></h2><div class="lessons">${L.map(card).join('')}</div>` : '';
     }).join('');
   }
-  $$('[data-art]', box).forEach(b => b.onclick = () => { const a = artGet(b.dataset.art); S.art.cur = a.id; save(); artStart(a); $('#artRun').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $$('[data-art]', box).forEach(b => b.onclick = () => { if (!artOk()) return; const a = artGet(b.dataset.art); if (!a) return art(); S.art.cur = a.id; save(); artStart(a); $('#artRun').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 }
 /** 依版面寬度把文章切成一行一行；每行底下有自己的輸入格，所以原文和打的字會對齊 */
 const ART_CLOSE = /[，。、；：？！」』）》〉】…—,.;:?!)]/, ART_OPEN = /[「『（《〈【(]/;
@@ -2300,6 +2391,11 @@ function artRows(it, np, maxW, font) {
           let carry = '';
           while (cur.length > 1 && ART_OPEN.test(cur.slice(-1))) { carry = cur.slice(-1) + carry; cur = cur.slice(0, -1); }
           rows.push(cur); cur = carry;
+        } else if (cur.length > 2 && ART_CLOSE.test(ch) && wd(cur + ch) > maxW) {
+          // 連著三個標點（像」，」）會超出格子：把最後一個字連同後面的標點帶到下一行
+          let k = cur.length - 1; while (k > 0 && ART_CLOSE.test(cur[k])) k--;
+          if (k > 0 && ART_OPEN.test(cur[k - 1])) k--;
+          if (k > 0) { rows.push(cur.slice(0, k)); cur = cur.slice(k); }
         }
         cur += ch;
       }
@@ -2320,7 +2416,7 @@ const artCounts = c => !/\s/.test(c) && !(AR.np && ART_PUNCT.test(c));
 function artModeRow(o) {
   return `<label class="small">模式 <select id="artMode"><option value="row"${o.mode !== 'exam' ? ' selected' : ''}>逐行對齊練習</option><option value="exam"${o.mode === 'exam' ? ' selected' : ''}>技能檢定模式</option></select></label>`;
 }
-function artModeBind(it) { $('#artMode').onchange = e => { S.art.opt.mode = e.target.value; save(); artStart(it); }; }
+function artModeBind(it) { $('#artMode').onchange = e => { if (!artOk()) { e.target.value = S.art.opt.mode === 'exam' ? 'exam' : 'row'; return; } S.art.opt.mode = e.target.value; save(); artStart(it); }; }
 function artStart(it) {
   artStop();
   const o = S.art.opt, en = it.lang === 'en', np = !en && o.np;
@@ -2340,8 +2436,8 @@ function artStart(it) {
     <div class="art-rows${en ? ' en' : ''}" id="artRows" aria-label="要打的文章，每一行底下打一行"></div>
     <div id="artRes"></div></div>`;
   artModeBind(it);
-  $('#artTime').onchange = e => { o.time = +e.target.value; save(); artStart(it); };
-  $('#artNp') && ($('#artNp').onchange = e => { o.np = e.target.checked; save(); artStart(it); });
+  $('#artTime').onchange = e => { if (!artOk()) { e.target.value = +o.time || 0; return; } o.time = +e.target.value; save(); artStart(it); };
+  $('#artNp') && ($('#artNp').onchange = e => { if (!artOk()) { e.target.checked = !!o.np; return; } o.np = e.target.checked; save(); artStart(it); });
   $('#artLive').onchange = e => { o.live = e.target.checked; save(); AR.rows.forEach((_, i) => artDrawRow(i)); };
   $('#artRe').onclick = () => artStart(it);
   $('#artSub').onclick = () => { if (artTotals().typed) artFinish(); else AR.ins[AR.cur]?.focus(); };
@@ -2356,11 +2452,11 @@ function artStart(it) {
   box.innerHTML = AR.rows.map((r, i) => `<div class="art-row" id="arw${i}"><div class="art-src ctext" id="ars${i}"></div><input class="art-ri" data-i="${i}" aria-label="第 ${i + 1} 行" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${i === AR.rows.length - 1 ? 'done' : 'next'}"></div>`).join('');
   AR.ins = $$('.art-ri', box);
   AR.ins.forEach((inp, i) => {
-    inp.addEventListener('compositionstart', () => { AR.comp = true; });
+    inp.addEventListener('compositionstart', () => { AR.comp = true; artTick(); });   // 從按下第一個注音就開始計時，不是等第一次選好字
     inp.addEventListener('compositionend', () => { AR.comp = false; artRowInput(i); });
     inp.oninput = () => { if (!AR.comp) artRowInput(i); };
     inp.onfocus = () => artFocus(i);
-    inp.onpaste = e => { e.preventDefault(); artHint('這裡不能貼上，要自己打喔。'); };
+    inp.onpaste = inp.ondrop = e => { e.preventDefault(); artHint('這裡不能貼上，要自己打喔。'); };
     inp.onkeydown = e => artKey(e, i);
   });
   AR.onrs = () => { clearTimeout(AR.rst); AR.rst = setTimeout(() => { if (AR && !AR.t0 && !AR.done && Math.abs($('#artRows').clientWidth - AR.w) > 4) artStart(AR.it); }, 250); };
@@ -2407,12 +2503,14 @@ function artKey(e, i) {
   else if (e.key === 'Backspace' && i > 0 && inp.selectionStart === 0 && inp.selectionEnd === 0) { e.preventDefault(); artGo(i - 1, 'end'); }
   else if (e.key === ' ' && AR.lang === 'en' && !last && atEnd && artRowTyped(inp.value).length >= AR.rows[i].t.length) { e.preventDefault(); artGo(i + 1, 0); }
 }
+function artTick() {   // 開始計時
+  if (!AR || AR.t0 || AR.done) return;
+  AR.t0 = Date.now();
+  AR.timer = setInterval(() => { if (!AR || AR.done) return; artStat(); if (AR.limit && (Date.now() - AR.t0) / 1000 >= AR.limit) artFinish(true); }, 250);
+}
 function artRowInput(i) {
   if (!AR || AR.done) return;
-  if (!AR.t0) {
-    AR.t0 = Date.now();
-    AR.timer = setInterval(() => { if (!AR || AR.done) return; artStat(); if (AR.limit && (Date.now() - AR.t0) / 1000 >= AR.limit) artFinish(true); }, 250);
-  }
+  artTick();
   const inp = AR.ins[i], v = inp.value, R = AR.rows[i], en = AR.lang === 'en';
   const atEnd = inp.selectionStart === v.length;
   if (i < AR.rows.length - 1 && atEnd) {
@@ -2462,6 +2560,7 @@ function artStat() {
 }
 function artFinish(timeUp) {
   if (!AR || AR.done) return; AR.done = true; clearInterval(AR.timer);
+  if (timeUp && AR.comp) { const x = AR.ins[AR.cur]; x.value = x.value.replace(BPMF, ''); }   // 時間到時還沒選好字的注音，不算打錯
   const en = AR.lang === 'en', { T, last, all } = artTotals();
   AR.ins.forEach(inp => { inp.disabled = true; }); document.activeElement?.blur?.(); artHint('');
   const sec = Math.max(1, Math.min(AR.limit || Infinity, (Date.now() - (AR.t0 || Date.now())) / 1000));
@@ -2479,7 +2578,7 @@ function artFinish(timeUp) {
   const full = last === AR.rows.length - 1 && T[last].length >= AR.rows[last].t.length;
   const acc = Math.round(right / Math.max(1, typedN, cmpN) * 1000) / 10;
   const spd = Math.round(en ? right / 5 / (sec / 60) : right / (sec / 60));
-  const rec = S.art.rec[AR.it.id], isNew = !rec || spd > rec.best;
+  const rec = S.art.rec[AR.it.id], counts = artCountsRec(full, timeUp, sec), isNew = counts && (!rec || spd > rec.best);
   if (isNew) S.art.rec[AR.it.id] = { best: spd, acc }; save();
   AR.rows.forEach((r, i) => {
     const d = sts[i]; let k = 0;
@@ -2494,7 +2593,7 @@ function artFinish(timeUp) {
   const u = en ? 'WPM' : '字/分';
   const tip = acc < 95 ? '正確率還沒到 95%：先放慢一點，把字打對，速度會自己跟上來。' : spd < (en ? 35 : 40) ? '正確率很穩，可以試著加快節奏，或改用限時模式挑戰。' : '又快又準！可以換一篇更長的文章，或用 5 分鐘限時測驗看看。';
   $('#artRes').innerHTML = `<div class="result${acc < 95 ? ' meh' : ''}"><div class="big">${spd} ${u}・正確率 ${acc}%</div>
-    <p class="small" style="margin:4px 0 6px">${timeUp ? '時間到。' : ''}打了 ${typedN} ${en ? '字元' : '字'}${full ? '（整篇打完）' : `，全文 ${all} ${en ? '字元' : '字'}`}，錯 ${wrong} 個，用時 ${artClock(sec)}。${isNew && rec ? '　🎉 這篇的新紀錄！' : ''}</p>
+    <p class="small" style="margin:4px 0 6px">${timeUp ? '時間到。' : ''}打了 ${typedN} ${en ? '字元' : '字'}${full ? '（整篇打完）' : `，全文 ${all} ${en ? '字元' : '字'}`}，錯 ${wrong} 個，用時 ${artClock(sec)}。${isNew && rec ? '　🎉 這篇的新紀錄！' : ''}${counts ? '' : ART_SHORT}</p>
     <p class="small" style="margin:0 0 10px">${anyErr ? '原文裡紅底是打錯的字（滑鼠移上去看你打成什麼），波浪底線是漏打的字。' : ''}${tip}</p>
     <div class="row"><button class="btn primary" id="artAgain">再打一次</button>${artNext() ? `<button class="btn" id="artNext">下一篇：${esc(artNext().t)}</button>` : ''}</div></div>`;
   $('#artAgain').onclick = () => artStart(AR.it);
@@ -2502,6 +2601,9 @@ function artFinish(timeUp) {
   artList();
   $('#artRes').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
+// 打完整篇、時間到、或打滿一分鐘才列入最佳紀錄；只打幾個字就交卷，換算出來的速度不準
+const artCountsRec = (full, timeUp, sec) => !!(full || timeUp || sec >= 60);
+const ART_SHORT = '<br>這次沒打完、也不到一分鐘，不列入最佳紀錄。';
 function artNext() {
   if (!AR) return null;
   const list = AR.it.own ? S.art.own : artOrder(AR.lang), i = list.findIndex(a => a.id === AR.it.id);
@@ -2568,7 +2670,7 @@ function artExam(it) {
       </aside>
     </div>
     <div id="artRes"></div></div>`;
-  $('#artETime').onchange = e => { o.etime = +e.target.value; save(); artStart(it); };
+  $('#artETime').onchange = e => { if (!artOk()) { e.target.value = +o.etime || 10; return; } o.etime = +e.target.value; save(); artStart(it); };
   artModeBind(it);
   const ta = $('#exIn');
   const insTab = () => {
@@ -2577,11 +2679,11 @@ function artExam(it) {
     ta.value = ta.value.slice(0, a) + '\t' + ta.value.slice(b); ta.setSelectionRange(a + 1, a + 1);
     artExGo(); artExInput();
   };
-  ta.addEventListener('compositionstart', () => { AR.comp = true; });
+  ta.addEventListener('compositionstart', () => { AR.comp = true; artExGo(); });
   ta.addEventListener('compositionend', () => { AR.comp = false; artExInput(); });
   ta.oninput = () => { if (!AR.comp) artExInput(); };
   ta.onkeydown = e => { if (e.key === 'Tab' && !e.isComposing && e.keyCode !== 229 && !e.shiftKey) { e.preventDefault(); insTab(); } };
-  ta.onpaste = e => { e.preventDefault(); $('#exCnt').textContent = '這裡不能貼上，要自己打喔。'; };
+  ta.onpaste = ta.ondrop = e => { e.preventDefault(); $('#exCnt').textContent = '這裡不能貼上，要自己打喔。'; };
   $('#exTab').onclick = () => { ta.focus(); insTab(); };
   $('#exSub').onclick = () => { if (ta.value.trim()) artExFinish(); else ta.focus(); };
   $('#exRe').onclick = () => artStart(it);
@@ -2619,6 +2721,7 @@ function artExInput() {
 }
 function artExFinish(timeUp) {
   if (!AR || AR.done) return; AR.done = true; clearInterval(AR.timer);
+  if (timeUp && AR.comp) { const x = $('#exIn'); x.value = x.value.replace(BPMF, ''); }
   const X = AR.exam, en = AR.lang === 'en', T = artExTyped(), ta = $('#exIn');
   ta.disabled = true; ta.blur();
   const sec = Math.max(1, Math.min(AR.limit, (Date.now() - (AR.t0 || Date.now())) / 1000));
@@ -2634,14 +2737,14 @@ function artExFinish(timeUp) {
   });
   const wrong = typedN - right, acc = Math.round(right / Math.max(1, typedN) * 1000) / 10;
   const spd = Math.round(en ? right / 5 / (sec / 60) : right / (sec / 60));
-  const rec = S.art.rec[AR.it.id], isNew = !rec || spd > rec.best;
+  const rec = S.art.rec[AR.it.id], counts = artCountsRec(T.length >= X.E.length, timeUp, sec), isNew = counts && (!rec || spd > rec.best);
   if (isNew) S.art.rec[AR.it.id] = { best: spd, acc }; save();
   // 考選部五等電腦打字的算法：每分鐘 30 字 60 分，多 1 字加 0.4 分，少 1 字扣 2 分（這裡用「每分鐘打對的字數」來算，只供參考）
   const score = Math.max(0, Math.min(100, Math.round((spd >= 30 ? 60 + (spd - 30) * 0.4 : 60 - (30 - spd) * 2) * 10) / 10));
   const firstBad = T.findIndex((c, i) => X.E[i] === undefined || artFold(c) !== artFold(X.E[i]));
   const fb = firstBad >= 0 && X.map[firstBad] ? X.map[firstBad].l + 1 : 0;
   $('#artRes').innerHTML = `<div class="result${acc < 95 ? ' meh' : ''}"><div class="big">${spd} ${en ? 'WPM' : '字/分'}・正確率 ${acc}%</div>
-    <p class="small" style="margin:4px 0 6px">${timeUp ? '時間到。' : ''}打了 ${typedN} ${en ? '字元' : '字'}，打對 ${right}，錯 ${wrong} 個，用時 ${artClock(sec)}。${isNew && rec ? '　🎉 這篇的新紀錄！' : ''}</p>
+    <p class="small" style="margin:4px 0 6px">${timeUp ? '時間到。' : ''}打了 ${typedN} ${en ? '字元' : '字'}，打對 ${right}，錯 ${wrong} 個，用時 ${artClock(sec)}。${isNew && rec ? '　🎉 這篇的新紀錄！' : ''}${counts ? '' : ART_SHORT}</p>
     ${en ? '' : `<p class="small" style="margin:0 0 6px">照考選部打字測驗的算法（每分鐘 30 字 60 分，多 1 字加 0.4 分），參考分數 <b>${score}</b> 分。實際考試錯字另外扣分，以考試公告為準。</p>`}
     <p class="small" style="margin:0 0 10px">${fb ? `從第 ${fb} 行開始出現第一個錯。原文裡紅底是打錯的字（滑鼠移上去看你打成什麼）${wrongCtl ? '，行首或行尾的紅框是少按或多按了 Tab、Enter' : ''}。` : '全部打對！'}</p>
     <div class="row"><button class="btn primary" id="artAgain">再考一次</button>${artNext() ? `<button class="btn" id="artNext">下一篇：${esc(artNext().t)}</button>` : ''}</div></div>`;
@@ -2663,15 +2766,18 @@ function artLink() {
     const zh = /[\u3400-\u9fff\u3100-\u312f]/.test(s);
     a = { id: 'own-' + Date.now().toString(36), own: 1, from: 'liufa', lang: zh ? 'zh' : 'en', t: (q.get('t') || '').trim().slice(0, 40) || s.slice(0, 12), a: '從白紙六法帶過來', s };
     own.unshift(a);
-    while (own.length > 10) { let i = own.length - 1; while (i > 0 && !own[i].from) i--; own.splice(i || own.length - 1, 1); }   // 滿 10 篇：先拿掉舊的帶過來的，自己貼的留著
+    own.filter(x => x.from).slice(ART_LINK).forEach(x => { own.splice(own.indexOf(x), 1); delete S.art.rec[x.id]; });   // 帶過來的只留最近 10 篇（隨時可以再帶）；自己貼的都不動
   }
   S.art.cur = a.id; S.art.tab = 'own'; save(); return true;
 }
+let lastHash = location.hash;
 function route() {
+  if (!artOk()) { history.replaceState(null, '', lastHash || '#art'); return; }   // 按了取消：留在原來那一篇
+  if (D?.keys && !D.done) save();   // 練到一半離開，弱點鍵的紀錄也留著
   D = null; brLeave(); cjLeave(); tzLeave(); artLeave();
   const linked = artLink(), p = location.hash.replace('#', '') || 'home';
   $$('#nav a').forEach(a => a.classList.toggle('on', a.dataset.p === p));
-  (PAGES[p] || home)(); window.scrollTo(0, 0);
+  lastHash = location.hash; (PAGES[p] || home)(); window.scrollTo(0, 0);
   if (linked) setTimeout(() => $('#artRun')?.scrollIntoView({ block: 'start' }), 80);
 }
 addEventListener('hashchange', route);
@@ -2689,7 +2795,7 @@ function home() {
       <a class="step" href="#pad"><span class="n">第三步</span><b>數字鍵盤</b>右邊的九宮格，記帳、報表必備。<div class="p">已過關 ${doneCount(L_PAD)}/${L_PAD.length} 課</div></a>
       <a class="step" href="#zy"><span class="n">第四步</span><b>注音鍵位</b>37 個注音符號和聲調在哪個鍵。<div class="p">已過關 ${doneCount(L_ZY)}/${L_ZY.length} 課</div></a>
       <a class="step" href="#zh"><span class="n">第五步</span><b>中打</b>用你自己的注音輸入法，分「ㄅ半（自己選字）」和「新注音（自動選字）」兩種練法。<div class="p">${S.zh ? `最佳 ${S.zh.best} 字/分` : '還沒練過'}</div></a>
-      <a class="step" href="#art"><span class="n">第六步</span><b>文章練習</b>分 200 字、500 字、800 字以上：古文、法條、公文、英文，原文一行、下面打一行，打到哪自動捲到哪；也可以貼上自己的文章。<div class="p">${Object.keys(S.art.rec).length ? `已練 ${Object.keys(S.art.rec).length} 篇` : '還沒練過'}</div></a>
+      <a class="step" href="#art"><span class="n">第六步</span><b>文章練習</b>從 200 字到 1,200 字以上：古文、法條、公文、英文，原文一行、下面打一行，打到哪自動捲到哪；也可以貼上自己的文章。<div class="p">${Object.keys(S.art.rec).length ? `已練 ${Object.keys(S.art.rec).length} 篇` : '還沒練過'}</div></a>
       <a class="step" href="#cj"><span class="n">另外</span><b>倉頡</b>不用會念，看字形打字：24 個字根、鍵位，再一步一步練拆字。<div class="p">已過關 ${L_CJ.filter(l => S.cj.l[l.id]?.stars >= 2).length}/${L_CJ.length} 課</div></a>
       <a class="step" href="#tz"><span class="n">另外</span><b>同按注音</b>一個字的注音一起按，附鍵盤體檢。<div class="p">已過關 ${L_TZ.filter(l => S.tz.l[l.id]?.stars >= 2).length}/${L_TZ.length} 課</div></a>
       <a class="step" href="#br"><span class="n">另外</span><b>點字</b>S D F J K L 六鍵當點字機，學國語點字；視障朋友可以開語音模式。<div class="p">已過關 ${L_BR.filter(l => S.br.l[l.id]?.stars >= 2).length}/${L_BR.length} 課</div></a>
@@ -2733,14 +2839,14 @@ function drawWeak(mode) {
   box.innerHTML = `<div class="row"><b>反覆練習</b><span class="muted small">點下面鍵盤圖上的任何一個鍵，就會開始只練那個鍵。</span></div>
     ${w.length ? `<div class="row" style="margin-top:6px"><span class="small">你最弱的鍵：</span>${w.map(x => `<span class="btn small" style="cursor:default">${esc(keyLabel(mode, x.code))} <span class="muted">${x.acc}%・${(x.ms / 1000).toFixed(1)} 秒</span></span>`).join('')}<button class="btn small primary" id="wgo">加強這幾個鍵</button></div>`
       : '<p class="small muted" style="margin:4px 0 0">多練幾課之後，這裡會自動找出你最常按錯、最慢的鍵，一鍵產生加強練習。</p>'}`;
-  $('#wgo') && ($('#wgo').onclick = () => startDrill(customLesson(mode, w.map(x => x.code), '弱點鍵加強')));
+  $('#wgo') && ($('#wgo').onclick = () => { startDrill(customLesson(mode, w.map(x => x.code), '弱點鍵加強')); seeBox($('#drill')); });
 }
 function drawList() {
   const box = $('#lsl'); if (!box || !D && !S.cur) return;
   const mode = (D?.l || lessonOf(S.cur)).mode;
   const ls = LESSONS.filter(l => l.mode === mode), first = ls.findIndex(l => !(S.l[l.id]?.stars >= 2));
   box.innerHTML = ls.map((l, i) => `<button type="button" class="ls${l.id === (D?.l.id || S.cur) ? ' cur' : ''}" data-l="${l.id}"${first >= 0 && i > first ? ' style="opacity:.6"' : ''}><span>第 ${i + 1} 課 ${starsOf(l.id)}${i === first ? ' <b style="display:inline;color:var(--seal)">← 建議</b>' : ''}</span><b>${esc(l.t)}</b>${S.l[l.id] ? `<span>最佳 ${S.l[l.id].best} ${esc(S.l[l.id].unit || '')}</span>` : ''}</button>`).join('');
-  $$('.ls', box).forEach(b => b.onclick = () => { S.cur = b.dataset.l; save(); drawList(); startDrill(lessonOf(b.dataset.l)); });
+  $$('.ls', box).forEach(b => b.onclick = () => { S.cur = b.dataset.l; save(); drawList(); startDrill(lessonOf(b.dataset.l)); seeBox($('#drill')); });
 }
 
 /* ================= 中打：用自己的輸入法 ================= */
@@ -2793,6 +2899,8 @@ function zh() {
   $('#zset').onchange = () => { S.zhSet = $('#zset').value; S.zhItem = 0; save(); fillItems(); zStart(); };
   $('#zitem').onchange = () => { S.zhItem = +$('#zitem').value; save(); zStart(); };
   $('#zre').onclick = zStart;
+  $('#zin').addEventListener('compositionend', () => $('#zin').oninput());
+  $('#zin').onpaste = $('#zin').ondrop = e => { e.preventDefault(); const x = $('#zhint'); x.hidden = false; x.textContent = '這裡不能貼上，要自己打喔。'; };
   fillItems(); zStart();
 }
 function zStart() {
@@ -2801,11 +2909,11 @@ function zStart() {
   Z = { target, mode, t0: 0, done: false };
   $('#ztarget').innerHTML = esc(target); $('#zres').innerHTML = '';
   const inp = $('#zin'); inp.value = ''; inp.disabled = false; inp.focus();
-  inp.oninput = () => {
+  inp.oninput = e => {
     if (Z.done) return;
     if (!Z.t0 && inp.value) Z.t0 = Date.now();
-    const v = inp.value.replace(/\s/g, '');
-    if (Z.mode === 'bpm') $('#ztarget').innerHTML = markLive(Z.target, v);
+    const v = inp.value.replace(/\s/g, '').replace(BPMF, '');   // 還沒選好字的注音先不算，免得每個字都先紅一下
+    if (Z.mode === 'bpm' && !e?.isComposing) $('#ztarget').innerHTML = markLive(Z.target, v);
     const sec = Z.t0 ? (Date.now() - Z.t0) / 1000 : 0;
     $('#zstat').innerHTML = `已打 <b>${v.length}</b>/${Z.target.replace(/\s/g, '').length} 字${sec > 2 ? `　速度 <b>${Math.round(v.length / (sec / 60))}</b> 字/分` : ''}`;
     // 不自動結束：打到最後一個字就提示按 Enter 交卷，讓人有機會改錯
@@ -2873,6 +2981,17 @@ function help() {
 
 /* ================= 更新紀錄 ================= */
 const LOG = [
+  ['2026/12/29', ['同時開兩個分頁練習，後存的會把先存的紀錄蓋掉，現在兩邊會合在一起；瀏覽器空間滿了、紀錄存不進去時會告訴你',
+    '自己貼的文章，第 11 篇起會默默刪掉最舊的，現在可以存 30 篇，不會自己不見',
+    '文章的計時改成從按下第一個注音就開始（以前等第一次選好字才開始，速度會偏高）；只打幾個字就交卷，不列入最佳紀錄',
+    '文章打到一半，按到別頁、別篇、改設定或重新整理，會先問你',
+    '改正 7 個倉頡字碼（鋼、瑋、瑄、皙、煲、錕、煒）、點字「知識」的聲調、同按注音裡的行政程序法第 4 條',
+    '開始打的時候，題目和鍵盤圖會一起捲到畫面上；數字鍵盤的題目改成橫排',
+    '數字鍵盤最後一鍵是 Enter 的課，成績不會再一閃就不見；按住鍵不放只算一次',
+    'Caps Lock 開著、或忘了切成英文輸入時會提醒，不算打錯',
+    '紙片雨的「中文字」從 40 個字變成 147 個字，剛結束時多按到空白鍵也不會跳過成績',
+    '中打不能貼上了；ㄅ半還沒選好字時，不會先整排變紅',
+    '夜讀館配上白底大字時，成績和提示的字看得清楚了']],
   ['2026/12/29', ['左上角的 LOGO 改成連到白紙系列首頁，會開新分頁，打到一半的文章不會中斷；要回打字首頁，按選單的「首頁」']],
   ['2026/12/24', ['和白紙六法接起來：在六法的法條頁按「⌨ 練打字」，那一條會帶過來當文章，直接開始打']],
   ['2026/12/18', ['新增打字遊戲：「紙片雨」在字掉到底前打掉它（英文單字、注音符號、中文字打注音），「打字賽跑」和三個電腦對手比誰先打完（中文、英文），最高分記在這台裝置']],
@@ -2902,12 +3021,12 @@ function logPage() {
     ${days.map(x => `<div class="card log-day"><h2>${esc(x.d)}</h2><ul class="small">${x.items.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>`).join('')}
     ${foot()}`;
 }
-const foot = () => `<div class="foot">白紙打字是「白紙系列」的一員：<a href="https://keigo733-nn.github.io/">白紙書房・白紙六法・白紙手邊・白紙技檢 →</a>　・　<a href="#log">更新紀錄（${LOG[0][0].slice(5)}）</a><br>
+const foot = () => `<div class="foot">白紙打字是「白紙系列」的一員：<a href="https://keigo733-nn.github.io/">看看其他白紙工具 →</a>　・　<a href="#log">更新紀錄（${LOG[0][0].slice(5)}）</a><br>
   練習紀錄只存在這台裝置的瀏覽器裡，不會送到任何地方；網站只計算匿名的瀏覽人數。<br>
   by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow思考路徑</a>。覺得有用，歡迎<a href="https://www.youtube.com/@YellowDebug?sub_confirmation=1" target="_blank" rel="noopener">訂閱</a>或用「超級感謝」支持。</div>`;
 route();
 </script>
-<script src="game.js?v=1"></script>
+<script src="game.js?v=2"></script>
 <script>
 /* 大字高對比：記在這台裝置（localStorage 的 bz-big：dark 黑底黃字、light 白底黑字），右上角 🎨 配色選單裡的「大字畫面」開關 */
 (function () {

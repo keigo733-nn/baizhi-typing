@@ -7,11 +7,10 @@
 if (typeof PAGES === 'undefined') return;
 
 const GK = 'bzgame:v1';
-const R = (() => { try { return JSON.parse(localStorage.getItem(GK)) || {}; } catch (e) { return {}; } })();
+const GS = bzStore(GK), R = GS.data, keep = GS.save;   // 跟練習紀錄用同一套存法：兩個分頁會合在一起
 R.rain ||= {}; R.race ||= {};
 if (R.kb === undefined) R.kb = true;
 if (R.zyh === undefined) R.zyh = true;
-const keep = () => { try { localStorage.setItem(GK, JSON.stringify(R)); } catch (e) {} };
 const q = (s, r = document) => r.querySelector(s), qa = (s, r = document) => [...r.querySelectorAll(s)];
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const any = a => a[Math.random() * a.length | 0];
@@ -122,7 +121,8 @@ function zyCode(sym) { return (typeof ZY !== 'undefined' && ZY[sym]) || ZYMAP_FA
 const ZYMAP_FALLBACK = { 'ㄅ': 'Digit1', 'ㄉ': 'Digit2', 'ˇ': 'Digit3', 'ˋ': 'Digit4', 'ㄓ': 'Digit5', 'ˊ': 'Digit6', '˙': 'Digit7', 'ㄚ': 'Digit8', 'ㄞ': 'Digit9', 'ㄢ': 'Digit0', 'ㄦ': 'Minus', 'ㄆ': 'KeyQ', 'ㄊ': 'KeyW', 'ㄍ': 'KeyE', 'ㄐ': 'KeyR', 'ㄔ': 'KeyT', 'ㄗ': 'KeyY', 'ㄧ': 'KeyU', 'ㄛ': 'KeyI', 'ㄟ': 'KeyO', 'ㄣ': 'KeyP', 'ㄇ': 'KeyA', 'ㄋ': 'KeyS', 'ㄎ': 'KeyD', 'ㄑ': 'KeyF', 'ㄕ': 'KeyG', 'ㄘ': 'KeyH', 'ㄨ': 'KeyJ', 'ㄜ': 'KeyK', 'ㄠ': 'KeyL', 'ㄤ': 'Semicolon', 'ㄈ': 'KeyZ', 'ㄌ': 'KeyX', 'ㄏ': 'KeyC', 'ㄒ': 'KeyV', 'ㄖ': 'KeyB', 'ㄙ': 'KeyN', 'ㄩ': 'KeyM', 'ㄝ': 'Comma', 'ㄡ': 'Period', 'ㄥ': 'Slash', 'ˉ': 'Space' };
 const ZYMAP = ZYMAP_FALLBACK;
 const ZYCH_LIST = (() => {
-  const src = (typeof ZYCH === 'string' && ZYCH.length > 100) ? ZYCH : '我ㄨㄛˇ 你ㄋㄧˇ 他ㄊㄚ 的ㄉㄜ˙ 是ㄕˋ 不ㄅㄨˋ 人ㄖㄣˊ 在ㄗㄞˋ 有ㄧㄡˇ 大ㄉㄚˋ 來ㄌㄞˊ 上ㄕㄤˋ 國ㄍㄨㄛˊ 到ㄉㄠˋ 說ㄕㄨㄛ 年ㄋㄧㄢˊ 要ㄧㄠˋ 下ㄒㄧㄚˋ 生ㄕㄥ 家ㄐㄧㄚ 學ㄒㄩㄝˊ 小ㄒㄧㄠˇ 心ㄒㄧㄣ 天ㄊㄧㄢ 好ㄏㄠˇ 書ㄕㄨ 考ㄎㄠˇ 讀ㄉㄨˊ 白ㄅㄞˊ 紙ㄓˇ 打ㄉㄚˇ 字ㄗˋ 雨ㄩˇ 風ㄈㄥ 山ㄕㄢ 花ㄏㄨㄚ 魚ㄩˊ 貓ㄇㄠ 狗ㄍㄡˇ 車ㄔㄜ';
+  if (typeof ZYCH !== 'undefined' && Array.isArray(ZYCH) && ZYCH.length > 100) return ZYCH.map(c => ({ hz: c.h, zs: /[ˊˇˋ˙]/.test(c.z[c.z.length - 1]) ? [...c.z] : [...c.z, 'ˉ'] })).filter(x => x.zs.every(s => ZYMAP[s]));
+  const src = '我ㄨㄛˇ 你ㄋㄧˇ 他ㄊㄚ 的ㄉㄜ˙ 是ㄕˋ 不ㄅㄨˋ 人ㄖㄣˊ 在ㄗㄞˋ 有ㄧㄡˇ 大ㄉㄚˋ 來ㄌㄞˊ 上ㄕㄤˋ 國ㄍㄨㄛˊ 到ㄉㄠˋ 說ㄕㄨㄛ 年ㄋㄧㄢˊ 要ㄧㄠˋ 下ㄒㄧㄚˋ 生ㄕㄥ 家ㄐㄧㄚ 學ㄒㄩㄝˊ 小ㄒㄧㄠˇ 心ㄒㄧㄣ 天ㄊㄧㄢ 好ㄏㄠˇ 書ㄕㄨ 考ㄎㄠˇ 讀ㄉㄨˊ 白ㄅㄞˊ 紙ㄓˇ 打ㄉㄚˇ 字ㄗˋ 雨ㄩˇ 風ㄈㄥ 山ㄕㄢ 花ㄏㄨㄚ 魚ㄩˊ 貓ㄇㄠ 狗ㄍㄡˇ 車ㄔㄜ';
   return src.trim().split(/\s+/).map(w => {
     const hz = [...w][0], zs = [...w].slice(1);
     if (!/[ˊˇˋ˙]/.test(zs[zs.length - 1])) zs.push('ˉ');
@@ -288,7 +288,7 @@ function makeItem() {
       const syms = Array.from({ length: n }, () => any(pool));
       it = { seq: syms.map(zyCode), show: syms };
     } else {
-      const x = any(ZYCH_LIST);
+      const x = any(R.zyh ? ZYCH_LIST : ZYCH_LIST.filter(c => !'了和地都還行長沒中分好看子會過說的兩作發要為'.includes(c.hz)));   // 不顯示注音時，不出有好幾種念法的字
       it = { seq: x.zs.map(zyCode), show: x.zs, hz: x.hz };
     }
     if (!firsts.has(it.seq[0]) || tries === 13) return it;
@@ -382,7 +382,7 @@ function clear(s) {
 }
 function banner(t) { const F = q('#gField'); q('.gm-banner', F)?.remove(); F.insertAdjacentHTML('beforeend', `<div class="gm-banner">${h(t)}</div>`); }
 function end() {
-  G.running = false; cancelAnimationFrame(G.raf);
+  G.running = false; G.endAt = performance.now(); cancelAnimationFrame(G.raf);
   const m = G.mode, old = R.rain[m]?.best || 0, isNew = G.score > old;
   if (isNew) { R.rain[m] = { best: G.score, lv: G.lv }; keep(); }
   const acc = G.keys ? Math.round(G.good / G.keys * 100) : 0, min = Math.max(G.t / 60, 1 / 60);
@@ -400,6 +400,8 @@ function rainKey(e) {
   if (!G || G.kind !== 'rain') return;
   if (!q('#gField')) { leave(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.repeat) { if (e.key.length === 1) e.preventDefault(); return; }
+  if (onCtrl(e) && /^(BUTTON|A)$/.test(document.activeElement.tagName) && document.activeElement.id !== 'gGo') return;
   const tag = document.activeElement?.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') { if (!(tag === 'INPUT' && document.activeElement.type === 'checkbox')) return; }
   if (!q('#skPop')?.hidden) return;
@@ -407,11 +409,12 @@ function rainKey(e) {
   if (!G.running || G.paused) {
     if (e.key === ' ' || e.key === 'Enter') {
       if (tag === 'BUTTON' && e.key === 'Enter') return;
+      if (!G.running && G.endAt && performance.now() - G.endAt < 1200) { e.preventDefault(); return; }   // 空白鍵也是一聲：剛結束時多按到的不算，成績才看得到
       e.preventDefault(); G.running ? pause(false) : begin();
     }
     return;
   }
-  if (e.key === 'Process' || e.isComposing || e.keyCode === 229) { e.preventDefault(); say(IME_MSG); return; }
+  if (e.key === 'Process' || e.isComposing || e.keyCode === 229 || (G.mode === 'en' && e.key.length === 1 && e.key > '\u007f')) { e.preventDefault(); say(IME_MSG); return; }
   if (e.key === 'Backspace') { e.preventDefault(); if (G.lock) { G.lock.i = 0; paint(G.lock); G.lock.el.classList.remove('lock'); G.lock = null; } return; }
   let tok = null;
   if (G.mode === 'en') { if (e.key.length === 1 && /[a-z]/i.test(e.key)) tok = e.key.toLowerCase(); }
