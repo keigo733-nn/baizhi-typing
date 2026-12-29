@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>白紙打字｜免費線上打字練習：英打、注音、倉頡、點字、文章，從指法開始</title>
-<meta name="description" content="免費線上打字練習：手指位置教學、英打、數字鍵、數字鍵盤、注音鍵位，以及ㄅ半（自己選字）與新注音（自動選字）兩種中打練習、倉頡字根和拆字、同按注音、國語點字（鍵盤當點字機，含語音模式）。還有文章打字練習：古文、法條、公文、英文短文，分 200、500、800 字以上，可做中文打字速度測試，看每分鐘幾字和正確率。另有大字高對比畫面，不用下載、不用註冊。">
+<title>免費打字練習｜中文打字測驗、英打、注音、打字遊戲｜白紙打字</title>
+<meta name="description" content="免費線上打字練習：英打、數字、注音鍵位、中文打字（ㄅ半和新注音）、倉頡、同按注音、國語點字，從手指位置教起。還有文章打字練習（古文、法條、公文、英文短文）、中文打字速度測驗、技能檢定模式和打字遊戲，看每分鐘幾字和正確率。另有大字高對比畫面，不用下載、不用註冊。">
 <link rel="canonical" href="https://keigo733-nn.github.io/baizhi-typing/">
 <meta property="og:site_name" content="白紙系列">
-<meta property="og:title" content="白紙打字｜免費線上打字練習：英打、注音、倉頡、點字、文章，從指法開始">
-<meta property="og:description" content="從手指位置學起：英打、數字、注音、ㄅ半和新注音中打、倉頡、同按注音、國語點字，還有文章打字練習、中文打字速度測試和大字高對比畫面。免費、不用下載、不用註冊。">
+<meta property="og:title" content="免費打字練習｜中文打字測驗、英打、注音、打字遊戲｜白紙打字">
+<meta property="og:description" content="免費線上打字練習，從手指位置學起：英打、注音、中文打字、倉頡、點字，還有文章練習、打字速度測驗和打字遊戲。不用下載、不用註冊。">
 <meta property="og:url" content="https://keigo733-nn.github.io/baizhi-typing/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_TW">
@@ -416,7 +416,8 @@ try{var bg=localStorage.getItem("bz-big");if(bg==="dark"||bg==="light")document.
   <button class="sk-btn" id="skBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="skPop" title="換配色、大字畫面">🎨<span>配色</span></button>
 </div></header>
 <div class="skpop" id="skPop" hidden role="dialog" aria-label="配色與大字"></div>
-<main class="wrap" id="view"></main>
+<main class="wrap" id="view"><h1>免費打字練習：從手指位置開始，一步一步練起來</h1>
+<p class="muted">英打、注音、中文打字、倉頡都能練，也有打字速度測驗和打字遊戲，不用下載、不用註冊。每一課都會告訴你「下一個鍵用哪根手指」，眼睛看螢幕、不看鍵盤，慢慢就會變成手指的記憶。</p></main>
 <script>
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -2785,8 +2786,8 @@ const starsOf = id => { const r = S.l[id]; return r ? `<span class="stars">${'�
 const doneCount = ls => ls.filter(l => S.l[l.id]?.stars >= 2).length;
 function home() {
   const touch = matchMedia('(pointer:coarse)').matches && !matchMedia('(pointer:fine)').matches;
-  $('#view').innerHTML = `<h1>從手指位置開始，一步一步把打字練起來。</h1>
-    <p class="muted">不用下載、不用註冊。每一課都會告訴你「下一個鍵用哪根手指」，眼睛看螢幕、不看鍵盤，慢慢就會變成手指的記憶。</p>
+  $('#view').innerHTML = `<h1>免費打字練習：從手指位置開始，一步一步練起來</h1>
+    <p class="muted">英打、注音、中文打字、倉頡都能練，也有打字速度測驗和打字遊戲，不用下載、不用註冊。每一課都會告訴你「下一個鍵用哪根手指」，眼睛看螢幕、不看鍵盤，慢慢就會變成手指的記憶。</p>
     ${touch ? '<p class="warn">打字練習需要實體鍵盤。手機、平板請接上藍牙鍵盤，或改用電腦開啟。</p>' : ''}
     ${today()}
     <div class="path">
@@ -2981,6 +2982,7 @@ function help() {
 
 /* ================= 更新紀錄 ================= */
 const LOG = [
+  ['2026/12/29', ['首頁開頭寫清楚這裡可以練什麼：英打、注音、中文打字、倉頡、速度測驗、打字遊戲']],
   ['2026/12/29', ['同時開兩個分頁練習，後存的會把先存的紀錄蓋掉，現在兩邊會合在一起；瀏覽器空間滿了、紀錄存不進去時會告訴你',
     '自己貼的文章，第 11 篇起會默默刪掉最舊的，現在可以存 30 篇，不會自己不見',
     '文章的計時改成從按下第一個注音就開始（以前等第一次選好字才開始，速度會偏高）；只打幾個字就交卷，不列入最佳紀錄',
