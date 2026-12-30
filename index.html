@@ -2982,6 +2982,7 @@ function help() {
 
 /* ================= 更新紀錄 ================= */
 const LOG = [
+  ['2026/12/30', ['每一頁最下面加上許願板：少了什麼、哪裡不好用，寫一張貼給館長']],
   ['2026/12/29', ['首頁開頭寫清楚這裡可以練什麼：英打、注音、中文打字、倉頡、速度測驗、打字遊戲']],
   ['2026/12/29', ['同時開兩個分頁練習，後存的會把先存的紀錄蓋掉，現在兩邊會合在一起；瀏覽器空間滿了、紀錄存不進去時會告訴你',
     '自己貼的文章，第 11 篇起會默默刪掉最舊的，現在可以存 30 篇，不會自己不見',
@@ -3024,6 +3025,7 @@ function logPage() {
     ${foot()}`;
 }
 const foot = () => `<div class="foot">白紙打字是「白紙系列」的一員：<a href="https://keigo733-nn.github.io/">看看其他白紙工具 →</a>　・　<a href="#log">更新紀錄（${LOG[0][0].slice(5)}）</a><br>
+  📌 <a href="https://keigo733-nn.github.io/wish/?from=typing" target="_blank" rel="noopener">許願板</a>：少了什麼、哪裡不好用，寫一張貼給館長<br>
   練習紀錄只存在這台裝置的瀏覽器裡，不會送到任何地方；網站只計算匿名的瀏覽人數。<br>
   by <a href="https://www.youtube.com/@YellowDebug" target="_blank" rel="noopener">Yellow思考路徑</a>。覺得有用，歡迎<a href="https://www.youtube.com/@YellowDebug?sub_confirmation=1" target="_blank" rel="noopener">訂閱</a>或用「超級感謝」支持。</div>`;
 route();
